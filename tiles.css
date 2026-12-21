@@ -11,8 +11,8 @@ body[data-view=tiles]{background:radial-gradient(ellipse at 40% 0,#2b3020,transp
 
 .builder-preview{border:1px solid #70774b;background:#2b3422;padding:12px 16px;color:#eee1bb;margin:0 0 18px}.builder-preview a{color:#dfc77d;margin-left:10px}.builder-link{white-space:nowrap;text-decoration:none}@media(max-width:650px){.header-right{flex-wrap:wrap;justify-content:flex-end;gap:8px}.builder-link{font-size:12px}}
 
-/* The first light is an explicit start action, centred on the visible screen. */
-[data-view=tiles] #dark-message{position:fixed;inset:0;z-index:40;display:grid;place-items:center;max-width:none;margin:0;padding:20px;background:#040a0566;border:0;pointer-events:none;transform:none}
+/* The first light is an explicit start action, centred inside the game window. */
+[data-view=tiles] #dark-message{position:absolute;inset:0;z-index:40;display:grid;place-items:center;max-width:none;margin:0;padding:20px;background:#040a0566;border:0;pointer-events:none;transform:none}
 [data-view=tiles] #dark-message[hidden]{display:none}
 .start-card{width:min(100%,430px);padding:25px 24px 20px;background:#111b13f5;border:1px solid #a89c60;box-shadow:0 15px 75px #000b;text-align:center;pointer-events:auto}
 [data-view=tiles] .start-card h2{font-size:27px;margin:8px 0 10px}
@@ -26,3 +26,7 @@ body[data-view=tiles]{background:radial-gradient(ellipse at 40% 0,#2b3020,transp
 @media(max-width:740px){[data-view=tiles] .start-card{padding:20px 16px;width:min(100%,360px)}[data-view=tiles] .start-card h2{font-size:23px}[data-view=tiles] .start-card p{font-size:14px}.start-light{min-height:85px;font-size:27px}}
 @media(max-height:600px){[data-view=tiles] .masthead{height:64px}[data-view=tiles] .identity small{display:none}[data-view=tiles] main{padding-top:12px}[data-view=tiles] .page-title{margin-bottom:12px}[data-view=tiles] .page-title .eyebrow,[data-view=tiles] .page-title .intro{display:none}[data-view=tiles] h1{font-size:24px}[data-view=tiles] .control-bar{display:flex;padding:8px;gap:12px}[data-view=tiles] .spell-button{min-height:40px;padding:7px 10px}[data-view=tiles] .spell-button img{width:24px;height:24px}[data-view=tiles] .spell-button small{display:none}.dpad{grid-template-columns:32px 32px 32px;grid-template-rows:28px 28px;gap:2px}.interact-button{min-height:38px;padding:7px 9px;width:auto;font-size:11px}[data-view=tiles] .list-button{font-size:11px}[data-view=tiles] .start-card{padding:12px 18px;width:min(100%,420px)}[data-view=tiles] .start-card .tiny-sigil{display:none}[data-view=tiles] .start-card h2{font-size:23px;margin:0 0 6px}[data-view=tiles] .start-card p{margin:6px 0 10px}.start-light{min-height:70px;padding:8px 18px}[data-view=tiles] .start-card .start-keyboard{margin-top:9px}}
 @media(max-height:600px){[data-view=tiles] .control-bar{flex-wrap:nowrap;overflow-x:auto}[data-view=tiles] .control-bar>*{flex-shrink:0}[data-view=tiles] .list-button{white-space:nowrap}}
+
+[data-view=tiles] .viewport{container-type:size;container-name:game}
+@container game (max-height:320px){.start-card{padding:12px 16px}.start-card .tiny-sigil{display:none}[data-view=tiles] .start-card h2{font-size:21px;margin:0 0 6px}[data-view=tiles] .start-card p{font-size:13px;margin:6px 0 10px}.start-light{min-height:64px;padding:8px 14px;font-size:25px}.start-light img{width:36px;height:36px}[data-view=tiles] .start-card .start-keyboard{font-size:11px;margin:9px 0 0}}
+@container game (max-height:230px){.start-card{padding:10px 14px}[data-view=tiles] .start-card h2,[data-view=tiles] .start-card .start-keyboard{display:none}[data-view=tiles] .start-card p{margin:0 0 8px}}

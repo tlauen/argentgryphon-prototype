@@ -10,10 +10,11 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
     await page.goto(base+'prototype-2.html');await page.waitForFunction(()=>document.body.dataset.artReady==='true');await page.evaluate(()=>document.fonts.ready);
     const layout=await page.evaluate(()=>{
       const b=document.getElementById('start-light').getBoundingClientRect(),c=document.getElementById('scene'),r=c.getBoundingClientRect(),controls=document.querySelector('.control-bar').getBoundingClientRect();
-      return {buttonX:b.x+b.width/2,buttonY:b.y+b.height/2,width:c.width,height:c.height,cssWidth:r.width,cssHeight:r.height,controlsBottom:controls.bottom,overflow:document.documentElement.scrollWidth>innerWidth};
+      return {buttonX:b.x+b.width/2,buttonY:b.y+b.height/2,buttonTop:b.top,buttonBottom:b.bottom,sceneX:r.x+r.width/2,sceneY:r.y+r.height/2,sceneTop:r.top,sceneBottom:r.bottom,width:c.width,height:c.height,cssWidth:r.width,cssHeight:r.height,controlsBottom:controls.bottom,overflow:document.documentElement.scrollWidth>innerWidth};
     });
-    assert.ok(Math.abs(layout.buttonX-width/2)<2,JSON.stringify({width,height,...layout}));
-    assert.ok(Math.abs(layout.buttonY-height/2)<70,JSON.stringify({width,height,...layout}));
+    assert.ok(Math.abs(layout.buttonX-layout.sceneX)<2,JSON.stringify({width,height,...layout}));
+    assert.ok(Math.abs(layout.buttonY-layout.sceneY)<70,JSON.stringify({width,height,...layout}));
+    assert.ok(layout.buttonTop>=layout.sceneTop&&layout.buttonBottom<=layout.sceneBottom,'the start button stays inside the game window');
     assert.equal(layout.overflow,false);
     assert.ok(layout.controlsBottom<=height+2,JSON.stringify({width,height,...layout}));
     const scale=width<=740?1:1.5;

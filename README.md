@@ -293,7 +293,7 @@ og import, ugyldige filer, lagring ved ny lasting, statuar, nullstilling og mobi
 ## First light and screen sizing
 
 Prototype 02 opens with a large **Utevo lux** start button in the centre of the
-visible screen. Clicking/tapping it or pressing **L** lights the archive and enables
+game window. Clicking/tapping it or pressing **L** lights the archive and enables
 movement. The prompt stays gone when the light is later switched off. The normal
 light toggle remains next to the movement controls.
 
