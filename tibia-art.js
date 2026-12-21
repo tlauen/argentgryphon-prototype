@@ -2,7 +2,7 @@
 /* Load only the selected, unchanged PNGs supplied by the user. Native multi-tile
    objects are assembled bottom-right first, in their original 32 px coordinates. */
 window.tibiaArtReady = (async () => {
-  const revision = '25';
+  const revision = '29';
   const response = await fetch('data/tibia-art.json?v=' + revision);
   if (!response.ok) throw new Error('Tibia sprite manifest could not be loaded.');
   const manifest = await response.json();
@@ -61,7 +61,18 @@ window.tibiaArtReady = (async () => {
     composed.set(key, canvas);
     return canvas;
   }
+  function animationFrame(name,facing,elapsed){
+    const animation=manifest.animations?.[name];if(!animation)return 0;
+    const frames=animation.frames[facing]||animation.frames.south;
+    // Start with the alternate walking pose; pose zero is the resting pose.
+    return (1+Math.floor(Math.max(0,elapsed)/animation.frameDurationMs))%frames.length;
+  }
   function outfit(name, facing, frame = 0) {
+    const animation=manifest.animations?.[name];
+    if(animation){
+      const frames=animation.frames[facing]||animation.frames.south;
+      return extraImages.get(frames[((frame%frames.length)+frames.length)%frames.length]);
+    }
     const specification = manifest.outfits[name];
     const direction = { north: 0, east: 1, south: 2, west: 3 }[facing] ?? 2;
     const key = [name, direction, frame % specification.dimensions[6]].join(':');
@@ -85,7 +96,7 @@ window.tibiaArtReady = (async () => {
     return canvas;
   }
   const art = Object.freeze({
-    item, outfit,
+    item, outfit, animationFrame,
     bookURL(seed) {
       const id = manifest.books[((seed % manifest.books.length) + manifest.books.length) % manifest.books.length];
       if (!bookURLs.has(id)) bookURLs.set(id, images.get(id).toDataURL('image/png'));

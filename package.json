@@ -10,7 +10,8 @@
     "test:builder": "node tests/builder.cjs",
     "test:start": "node tests/start-screen.cjs",
     "test:scene": "node tests/scene-details.cjs",
-    "test:lighting": "node tests/light-and-depth.cjs"
+    "test:lighting": "node tests/light-and-depth.cjs",
+    "test:character": "node tests/character-animation.cjs"
   },
   "devDependencies": {
     "playwright": "1.66.1"

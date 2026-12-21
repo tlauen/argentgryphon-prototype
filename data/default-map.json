@@ -137,7 +137,7 @@
         "wing": "left"
       },
       {
-        "kind": "floor",
+        "kind": "standingLight",
         "ground": "floorLight"
       },
       {
@@ -160,7 +160,7 @@
         "carpet": "carpetTopRight"
       },
       {
-        "kind": "floor",
+        "kind": "standingLight",
         "ground": "floorDark"
       },
       {
@@ -4907,7 +4907,7 @@
         "wing": "left"
       },
       {
-        "kind": "standingLight",
+        "kind": "floor",
         "ground": "floorLight"
       },
       {
@@ -4933,7 +4933,7 @@
         "carpet": "carpetRight"
       },
       {
-        "kind": "standingLight",
+        "kind": "floor",
         "ground": "floorDark"
       },
       {

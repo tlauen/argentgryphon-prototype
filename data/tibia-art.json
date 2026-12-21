@@ -812,50 +812,6 @@
     }
   },
   "outfits": {
-    "traveller": {
-      "sourceOutfit": 128,
-      "dimensions": [
-        1,
-        1,
-        2,
-        4,
-        1,
-        1,
-        1
-      ],
-      "sprites": [
-        3413,
-        3513,
-        3416,
-        3516,
-        3410,
-        3510,
-        3419,
-        3519
-      ],
-      "colours": {
-        "head": [
-          145,
-          104,
-          64
-        ],
-        "body": [
-          102,
-          135,
-          75
-        ],
-        "legs": [
-          102,
-          86,
-          59
-        ],
-        "feet": [
-          75,
-          57,
-          39
-        ]
-      }
-    },
     "archivist": {
       "sourceOutfit": 9,
       "sourceSprite": 3606,
@@ -968,14 +924,6 @@
     "03316.png": "ee66f309a1a9a1ab5ce7537c2f7dab497df75d1473ac8c232f2d79b560fc3df4",
     "03317.png": "4a5cd9d85e7d4ed3f06cf422ec7f22354e5d63fee764843d728d26ec1dcf79a1",
     "03318.png": "2e9a331db734bb28cba9597df7e4767659da718d948bf16eadbed83f38d5bdde",
-    "03410.png": "fa10c1e9227b8a5f5ac3d3140343a57a32c98786c395eb4aeacd5b60d7f7e709",
-    "03413.png": "ff6d76a0feac0542526c6b77aa122f2f2411525629c9b39c58a869c93a2d6952",
-    "03416.png": "519751e5dc9236835e03c7cb2ce022061f5be46423b4ef1d4c8887b4ad6433b1",
-    "03419.png": "ba2f4baa9a1ba3cd111c276c3e3ea132efaf1264ff5b875af28875ea3eda8be2",
-    "03510.png": "20e05b05e0283d5fa258c9033bdc81daaadf53037c9de13e06c46edf3fe59b91",
-    "03513.png": "b08ce95c5b51e044d4339085e74ad05cde4c171b93a109a2a2efc1036ae3b28b",
-    "03516.png": "5170b6f61b87d4a5874e9e766e6d5a43337a8ed97e4015f252c31486c9062554",
-    "03519.png": "28cc570bd2bb67a567eaa88500ae4606ab55630c265e4a4663c5c9edb05891c3",
     "03606.png": "60b4f6799c8384e871c5c755c5229044f5d975d4076626c719a75782d1284d4d",
     "07476.png": "a0d076aac6f217f0768a04e6bdd9d2370c9bce90e02aea624fb1c1e9d8c423a8",
     "07477.png": "f159f0e4bf11d184b263e98885d937966a0835cc5dcae09461c92d43586934ea",
@@ -1105,14 +1053,6 @@
       3316,
       3317,
       3318,
-      3410,
-      3413,
-      3416,
-      3419,
-      3510,
-      3513,
-      3516,
-      3519,
       3606,
       7476,
       7477,
@@ -1145,6 +1085,70 @@
       "file": "assets/griffin-banner-east.png",
       "source": "User-supplied east64.png",
       "sha256": "d3c58491ea551abe3ebffb2d65ed5c5fc9b5ecb5f5f57299bb144b91259e8aca"
+    },
+    "traveller-north-1": {
+      "file": "assets/character-animation/nord1.png",
+      "source": "User-supplied karakter animasjon/nord1.png",
+      "sha256": "ea76b8a83fc4496663d045de5823500909ea84a31738a667612f645e3fea883c"
+    },
+    "traveller-north-2": {
+      "file": "assets/character-animation/nord2.png",
+      "source": "User-supplied karakter animasjon/nord2.png",
+      "sha256": "7c3129864b67fc07920d3108af81d0f7b58a89d7f9c63b92c391244b622ed050"
+    },
+    "traveller-south-1": {
+      "file": "assets/character-animation/sor1.png",
+      "source": "User-supplied karakter animasjon/sor1.png",
+      "sha256": "b7910803155b72dedbddc2e8ce8f2a10cc7d5ad136aa84dece53592eb1f37251"
+    },
+    "traveller-south-2": {
+      "file": "assets/character-animation/sor2.png",
+      "source": "User-supplied karakter animasjon/sor2.png",
+      "sha256": "e54ce03cc620e27e6d37b0a029cb1639eaa336dba1c733598ee8554c708ec05e"
+    },
+    "traveller-east-1": {
+      "file": "assets/character-animation/aust1.png",
+      "source": "User-supplied karakter animasjon/aust1.png",
+      "sha256": "b81072bc40f68ea625f77cfa6b122f589e55b7129be2212c7fb9d42ac7e80312"
+    },
+    "traveller-east-2": {
+      "file": "assets/character-animation/aust2.png",
+      "source": "User-supplied karakter animasjon/aust2.png",
+      "sha256": "f9b084bfca7f624d4b1421f8ac00467ba1269edecf33e7972c3236d8f6c0fed0"
+    },
+    "traveller-west-1": {
+      "file": "assets/character-animation/vest1.png",
+      "source": "User-supplied karakter animasjon/vest1.png",
+      "sha256": "96ae4ad2368174436151c49bb80d65863f68fd790e26cb771ad3b339a2fee7ad"
+    },
+    "traveller-west-2": {
+      "file": "assets/character-animation/vest2.png",
+      "source": "User-supplied karakter animasjon/vest2.png",
+      "sha256": "f7b96ed704ecd61d275c1705dae2463369afc9f92e415680f17b20280b79949e"
+    }
+  },
+  "animations": {
+    "traveller": {
+      "source": "User-provided character animation PNG frames; GIF timing is 210 ms per frame.",
+      "frameDurationMs": 210,
+      "frames": {
+        "north": [
+          "traveller-north-1",
+          "traveller-north-2"
+        ],
+        "south": [
+          "traveller-south-1",
+          "traveller-south-2"
+        ],
+        "east": [
+          "traveller-east-1",
+          "traveller-east-2"
+        ],
+        "west": [
+          "traveller-west-1",
+          "traveller-west-2"
+        ]
+      }
     }
   }
 }

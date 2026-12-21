@@ -170,7 +170,7 @@ has a separate regression test, `npm test`.
 
 ## User-selected Tibia art
 
-Prototype 02 uses 118 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
+Prototype 02 uses 110 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
 The original PNGs are copied unchanged and remain in `assets/tibia/`, with source-file
 SHA-256 values in `data/tibia-art.json`. Only the selected files are included, rather
 than the entire sprite collection.
@@ -180,14 +180,15 @@ than the entire sprite collection.
 - Walls: the older white plaster and brown timber set (`00053`–`00068`, selected parts).
 - Bookcases: the south-facing `03166`–`03175` family, assembled from native left,
   middle and right sections.
-- Traveller: the original standing outfit and four directional colour masks. The standing
-  pose is used throughout movement; position changes by whole tiles without a walking
-  animation.
+- Traveller: the eight unchanged PNG frames from the supplied `karakter animasjon`
+  folder, two for each direction. Each frame lasts 210 ms, matching the supplied GIFs.
+  Movement advances in four visible 8 px steps per tile; the first supplied pose is
+  used while standing. Reduced motion keeps that pose and moves directly by tiles.
 - Desks, chairs, lamps, plants, wall hangings and inventory books also use supplied art.
 
 `atlas.png` packs the selected PNGs without rescaling or changing their pixels, so normal
 scene startup fetches one image instead of dozens. Composition uses native 32 px cells
-and bottom-right object anchors. Outfit colours are applied with the original dye mask;
+and bottom-right object anchors. The supplied character-animation PNGs are rendered unchanged;
 source PNGs are never overwritten. Metadata records the selected source sprite numbers
 and item/outfit identifiers for an implementer to review.
 
@@ -215,7 +216,7 @@ GitHub Pages nor normal visitors need to run this development command.
   to use the existing demo rank rules.
 - Two entrance display tables carry the original Argent Gryphon shield (`00296`)
   unchanged and at its native pixel size. There is no wall-mounted adaptation.
-  The traveller retains the selected standing pose during movement.
+  The traveller uses the user-supplied two-frame animation in all four directions.
 
 The sprite manifest and atlas requests are revisioned together to prevent old cached
 art from being mixed with a newly deployed scene.
@@ -314,7 +315,8 @@ blir lagra i kartfila og følgjer med ved flytting, angre, import og førehandsv
 
 `data/default-map.json` er kartfila brukaren leverte 21. desember 2026
 (`argent-bibliotek-2026-12-21 (2).json`). Seinare er to ståande lys lagde til
-ved inngangen, på (11,31) og (16,31). Nordveggen i gangen har eitt banner på
+ved statuen i nordenden, på (11,1) og (16,1). Dei to lysa vart flytta frå
+(11,31) og (16,31), som igjen er vanlege golvruter. Nordveggen har eitt banner på
 (14,0), rett bak statuen; dei to tidlegare nordbannera er fjerna. `library-map.js`
 lastar og validerer henne før spelet og byggjaren startar. Både den offentlege
 prototypen, ein ny byggjekladd og **Hent standardkartet** bruker denne fila.
@@ -361,3 +363,19 @@ kjelde, med varme glødar og svak flakking (av ved redusert rørsle).
 gåing bak statuen og at kvar lyskjeldefamilie gir målbar lysauke på golvet når
 Utevo lux er av. Ei gyldig lokal førehandsvising kan starte utan standardkartet
 frå nettet; standardkartlastaren prøver på nytt ved korte nettverksfeil.
+
+## Figuren sine eigne animasjonar
+
+`assets/character-animation/` inneheld `nord1/2.png`, `sor1/2.png`,
+`aust1/2.png` og `vest1/2.png`, kopierte uendra frå brukarens mappe
+`karakter animasjon`. Filreferansar, SHA-256 og GIF-timing (210 ms per ramme) er
+registrerte i `data/tibia-art.json`. Ingen fargemaske eller omfarging blir brukt.
+Dei gamle native figur- og maskerammene er fjerna frå atlaset.
+
+Gåsyklusen held fram gjennom fleire steg. Stopp og blokkert vegg gir første
+ramme, og rolleendringar nullstiller rørsla. Det visuelle steget er delt i fire
+8 px hopp for ei mindre glatt rørsle. Namnet **Archivist** blir teikna over mannen
+i svart kappe i same stil som **Traveller**.
+
+`npm run test:character` kontrollerer filintegritet, begge rammene i kvar retning,
+pikselsteg, ståpositur, kollisjon, namneetikettar og dei flytta lysa i nord.
