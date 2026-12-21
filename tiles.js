@@ -73,7 +73,7 @@
   function walkable(x, y) {
     const t = tile(x, y);
     const statue=t?.kind==='statuePart'?ArchiveMap.statueAnchor(map,x,y):null;
-    return t && t.ground!=='void' && (t.kind === 'floor' || t.kind === 'chair' || gateOpen(t) || (statue&&y<statue.y));
+    return t && t.ground!=='void' && (t.kind === 'floor' || t.kind === 'chair' || gateOpen(t) || Boolean(statue));
   }
   function interactive(t) {
     return t && (Boolean(t.board)||['shelf','desk','lectern','gate','archivist','statue','statuePart'].includes(t.kind));

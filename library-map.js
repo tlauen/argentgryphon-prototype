@@ -122,7 +122,7 @@ window.ArchiveMap = (() => {
     else if (t.kind === 'archivist') g.drawImage(art.outfit('archivist','south'),p.x,p.y-6);
   }
     function drawObjects(objects,time,drawPlayer=()=>{}){
-      const sorted=objects.slice().sort((a,b)=>a.y-b.y);
+      const sorted=objects.slice().sort((a,b)=>a.y-b.y||a.x-b.x);
       for(let i=0;i<sorted.length;){
         let end=i+1;while(end<sorted.length&&sorted[end].y===sorted[i].y)end++;
         const row=sorted.slice(i,end);

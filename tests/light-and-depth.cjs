@@ -16,13 +16,16 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   // Walk along the clear aisle, then onto the upper part of the statue footprint.
   await p.keyboard.press('w');await p.keyboard.press('d');let guard=0;while((await p.evaluate(()=>libraryWorld.position)).y>1&&guard++<40)await p.keyboard.press('w');await p.keyboard.press('a');
   assert.deepEqual(await p.evaluate(()=>libraryWorld.position),{x:14,y:1},'the player can walk behind the statue');
-  assert.equal(await p.evaluate(()=>libraryWorld.inspectCell(14,1).walkable),true);assert.equal(await p.evaluate(()=>libraryWorld.inspectCell(13,2).walkable),false,'the pedestal remains solid');
-  const order=await p.evaluate(async()=>{
+  assert.equal(await p.evaluate(()=>libraryWorld.inspectCell(14,1).walkable),true);assert.equal(await p.evaluate(()=>libraryWorld.inspectCell(14,2).walkable),false,'the pedestal anchor remains solid');
+  const captureOrder=()=>p.evaluate(async()=>{
     const c=document.getElementById('scene').getContext('2d'),draw=c.drawImage.bind(c),statue=TibiaArt.item('statue'),poses=['north','east','south','west'].flatMap(d=>[0,1].map(frame=>TibiaArt.outfit('traveller',d,frame)));const calls=[];
     c.drawImage=(image,...args)=>{if(image===statue)calls.push('statue');if(poses.includes(image))calls.push('player');return draw(image,...args)};await new Promise(r=>setTimeout(r,90));c.drawImage=draw;return calls;
-  });assert.ok(order.includes('player')&&order.includes('statue'));assert.ok(order.lastIndexOf('statue')>order.lastIndexOf('player'),'the statue overlaps the player behind it');
+  });const order=await captureOrder();assert.ok(order.includes('player')&&order.includes('statue'));assert.ok(order.lastIndexOf('statue')>order.lastIndexOf('player'),'the statue overlaps the player behind it');
   await p.keyboard.press('a');assert.deepEqual(await p.evaluate(()=>libraryWorld.position),{x:13,y:1},'both upper footprint tiles are passable');
-  await p.screenshot({path:path.join(os.tmpdir(),'argent-behind-statue.png'),fullPage:true});await p.close();
+  await p.screenshot({path:path.join(os.tmpdir(),'argent-behind-statue.png'),fullPage:true});
+  await p.keyboard.press('s');await p.waitForTimeout(250);assert.deepEqual(await p.evaluate(()=>libraryWorld.position),{x:13,y:2},'the left overlap tile is passable');
+  const leftOrder=await captureOrder();assert.ok(leftOrder.includes('player')&&leftOrder.lastIndexOf('statue')>leftOrder.lastIndexOf('player'),'the statue also covers the player on its left side');
+  await p.screenshot({path:path.join(os.tmpdir(),'argent-left-of-statue.png'),fullPage:true});await p.close();
   const readings={};
   for(const source of ['none','candle','standingLight','wallLampEast','wallLampSouth']){
     const context=await browser.newContext({viewport:{width:1100,height:850},reducedMotion:'reduce'});

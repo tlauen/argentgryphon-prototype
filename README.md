@@ -204,9 +204,9 @@ GitHub Pages nor normal visitors need to run this development command.
 - The east-room bookcase and plant sit against the outer wall at x=26. All five
   eastern thresholds at x=19 are clear, including directly after each door.
 - Table lights use the two native `00395` / `00396` frames (source item 2918).
-- The end-of-hall statue combines `00531`–`00534` (source item 2027). Its two lower
-  cells form a solid pedestal; the upper two cells can be walked behind and the
-  statue is drawn over the traveller there.
+- The end-of-hall statue combines `00531`–`00534` (source item 2027). Only its anchor
+  tile forms the solid pedestal. Its upper and left overlap tiles are walkable,
+  and the statue is drawn over the traveller there.
 - Outside cells use the supplied `00136`–`00151` void set, instead of solid black.
 - Wall lamps use the requested south-facing `02968`–`02971` and east-facing
   `02973`–`02975` frames. Standing lights use `02664` between the doors.
@@ -353,8 +353,9 @@ og austbanneret 16 mot høgre for å kompensere for lufta i dei leverte 64 px-bi
 Alle veggflater på ei rad blir teikna før pynten på rada. Byggjar og spel deler
 den same teiknerekkjefølgja. Bileta er framleis uendra.
 
-Det er mogleg å gå på dei øvre rutene i statuefotavtrykket. Den nedre sokkelen
-blokkerer framleis, og djupnesorteringa legg statuen framfor spelaren bak han.
+Det er mogleg å gå på dei øvre rutene og venstreruta i statuefotavtrykket. Berre
+sjølve ankerruta i sokkelen blokkerer. Djupnesortering etter rad og deretter kolonne
+legg statuen framfor spelaren både bak og til venstre for han.
 Stearinlys på bord, ståande lys og begge retningar av vegglamper lyser no opp
 omgivnadene uavhengig av Utevo lux. Ein felles mørkemaske blir lyst opp av kvar
 kjelde, med varme glødar og svak flakking (av ved redusert rørsle).
