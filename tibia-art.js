@@ -2,7 +2,7 @@
 /* Load only the selected, unchanged PNGs supplied by the user. Native multi-tile
    objects are assembled bottom-right first, in their original 32 px coordinates. */
 window.tibiaArtReady = (async () => {
-  const revision = '14';
+  const revision = '16';
   const response = await fetch('data/tibia-art.json?v=' + revision);
   if (!response.ok) throw new Error('Tibia sprite manifest could not be loaded.');
   const manifest = await response.json();
@@ -72,12 +72,36 @@ window.tibiaArtReady = (async () => {
       // Dye multiplies the native shading; PNG source files are never rewritten.
       const context = canvas.getContext('2d');
       const data = context.getImageData(0, 0, canvas.width, canvas.height);
+      // The supplied walking frames have a neutral shirt, while the standing
+      // pose already has a red shirt. Match its brightest dyed red swatch so
+      // starting to walk does not change the traveller's clothes.
+      let walkingBody=null;
+      if(frame%specification.dimensions[6]!==0){
+        const standing=layer(specification,0,direction,0).getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+        const standingMask=layer(specification,1,direction,0).getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+        let brightest=-1;
+        for(let i=0;i<standing.length;i+=4){
+          if(!standingMask[i+3]||standingMask[i]<=127||standingMask[i+1]>127)continue;
+          const brightness=Math.max(standing[i],standing[i+1],standing[i+2]);
+          if(brightness>brightest){brightest=brightness;walkingBody=specification.colours.body.map((dye,c)=>standing[i+c]*dye/255);}
+        }
+        // Some standing sprites have the red coat baked into the source and no
+        // red dye region at all. Preserve that original coat colour as well.
+        if(!walkingBody){
+          for(let i=0;i<standing.length;i+=4){
+            if(!standing[i+3]||standing[i]<=standing[i+1]*1.5||standing[i]<=standing[i+2]*1.5)continue;
+            const redness=standing[i]-Math.max(standing[i+1],standing[i+2]);
+            if(redness>brightest){brightest=redness;walkingBody=[standing[i],standing[i+1],standing[i+2]];}
+          }
+        }
+      }
       const mask = layer(specification, 1, direction, frame).getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
       for (let i = 0; i < data.data.length; i += 4) {
         if (!mask[i + 3]) continue;
         const part = mask[i] > 127 && mask[i + 1] > 127 ? 'head' : mask[i] > 127 ? 'body' : mask[i + 1] > 127 ? 'legs' : 'feet';
         const colour = specification.colours[part];
-        for (let channel = 0; channel < 3; channel++) data.data[i + channel] = Math.round(data.data[i + channel] * colour[channel] / 255);
+        const brightness=Math.max(data.data[i],data.data[i+1],data.data[i+2]);
+        for (let channel = 0; channel < 3; channel++) data.data[i + channel] = Math.round(part==='body'&&walkingBody ? brightness*walkingBody[channel]/255 : data.data[i + channel] * colour[channel] / 255);
       }
       context.putImageData(data, 0, 0);
     }
