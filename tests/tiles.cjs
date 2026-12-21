@@ -13,6 +13,11 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   await page.evaluate(()=>document.fonts.ready);
   assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:14,y:33});
   assert.ok((await page.evaluate(()=>TibiaArt.fileCount)) > 50);
+  assert.ok(await page.evaluate(()=>[10,18].every(x=>{
+    const door=libraryWorld.inspectCell(x,28);
+    return door.kind==='gate'&&door.rank===null&&door.walkable;
+  })));
+
   assert.equal(await page.locator('#light').getAttribute('aria-pressed'),'false');
   await page.screenshot({path:path.join(screenshotDir,'argent-tiles-dark.png'),fullPage:true});
   await page.locator('#light').click();await page.waitForTimeout(1000);
@@ -90,6 +95,6 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   assert.equal(await touch.locator('#reader-book').textContent(),'Gray Butchers');
   await touch.close();
   assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
-  console.log(JSON.stringify({result:'PASS',checks:['original sprite atlas loaded','native book graphics','dark entry','light spell','keyboard after button focus','four-way movement','furniture collision','lectern reader','click-to-walk pathfinding','walk into open side room','shelf catalogue','public chapter reader','physical gate collision','rank opens gate','rank revocation returns to aisle','all eastern thresholds clear','walk through eastern doorway','two candle frames','search','no empty gap above controls at four desktop widths','canvas matches taller stage','mobile canvas and layout','touch controls','mobile touch events and reader','no JavaScript errors','no failed requests']},null,2));
+  console.log(JSON.stringify({result:'PASS',checks:['original sprite atlas loaded','public doors present and permanently open','native book graphics','dark entry','light spell','keyboard after button focus','four-way movement','furniture collision','lectern reader','click-to-walk pathfinding','walk into open side room','shelf catalogue','public chapter reader','physical gate collision','rank opens gate','rank revocation returns to aisle','all eastern thresholds clear','walk through eastern doorway','two candle frames','search','no empty gap above controls at four desktop widths','canvas matches taller stage','mobile canvas and layout','touch controls','mobile touch events and reader','no JavaScript errors','no failed requests']},null,2));
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

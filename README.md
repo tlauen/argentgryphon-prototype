@@ -170,7 +170,7 @@ has a separate regression test, `npm test`.
 
 ## User-selected Tibia art
 
-Prototype 02 uses 94 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
+Prototype 02 uses 91 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
 The original PNGs are copied unchanged and remain in `assets/tibia/`, with source-file
 SHA-256 values in `data/tibia-art.json`. Only the selected files are included, rather
 than the entire sprite collection.
@@ -206,10 +206,12 @@ GitHub Pages nor normal visitors need to run this development command.
 - The end-of-hall statue combines `00531`–`00534` (source item 2027). Its full four-cell
   footprint blocks walking, including the upper part of the pedestal.
 - Outside cells use the supplied `00136`–`00151` void set, instead of solid black.
-- The older gold wall lamp uses source item 2927 (`00525` / `00526`).
-- No matching complete metal gate pair was identified confidently. The user-approved
-  fallback is the older timber door set: source items 1698/1699, including `00558`
-  in the closed leaf, with the matching open frame. Gate permissions are unchanged.
+- Wall lamps use the original fixed, hangable lamp (source item 5019), with the
+  `00284` / `00285` light frames. The previously used portable candelabrum is removed.
+- Door frames use the white plaster / brown timber family: source items 1628
+  (closed) and 1630 (open). The incorrectly selected bamboo-frame family is removed.
+  Public-room door objects are present and permanently open; restricted rooms continue
+  to use the existing demo rank rules.
 - The Argent Gryphon shield (`00296`) and walking-frame animation remain deferred
   at the user's explicit request. No wall-mounted shield adaptation has been added.
 

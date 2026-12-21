@@ -59,7 +59,7 @@
           }
         }
         const gateX = wing === 'left' ? 10 : 18;
-        setTile(gateX, cy, section ? 'gate' : 'floor', { section, wing, rank: requiredRank(section, wing) });
+        setTile(gateX, cy, 'gate', { section, wing, rank: requiredRank(section, wing) });
         for (const y of [cy - 2, cy + 2]) {
           for (let x = start + 2; x < end - 1; x++) setTile(x, y, 'shelf', { section, wing });
         }
