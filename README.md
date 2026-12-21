@@ -1,6 +1,10 @@
 # The Argent Library — interactive concept prototype
 
-A local, standalone proposal for a first-person medieval library for argentgryphon.com.
+A standalone proposal for a first-person medieval library for argentgryphon.com.
+
+Public preview: https://tlauen.github.io/argentgryphon-prototype/
+
+Source: https://github.com/tlauen/argentgryphon-prototype
 The interface is English to match the existing site. No build system or framework is required.
 
 ## Run
@@ -68,7 +72,7 @@ prototype or lift the renderer and styling into the current site.
    Oathsworn and Chevalier (also admitting Silverheart). Individual volumes still require their own server permissions.
 6. Keep a list/catalogue alternative and check keyboard, touch and performance on target devices.
 7. Review asset/content permissions before publication, then integrate into the site's
-   existing deployment. This prototype has not been published.
+   existing deployment. The public review prototype is hosted separately on GitHub Pages.
 
 Changing a demo rank can animate/open the corresponding gate but never supplies private
 text. Even a demo Warden sees only public texts and sealed book metadata.
@@ -90,8 +94,7 @@ Public snapshots downloaded 2026-12-21:
   procedural pixel drawings, not downloaded Tibia book sprites.
 
 Existing site content, crest and Tibia assets retain their respective owners' rights.
-The public GitHub project had no declared licence when checked. This is an unpublished
-review concept, not a licence grant for the source material.
+The public GitHub project had no declared licence when checked. This is a review concept, not a licence grant for the source material.
 
 ## Verification
 
@@ -118,7 +121,10 @@ system temporary directory, or `ARGENT_SCREENSHOT_DIR` when supplied.
 The runtime uses relative asset and data URLs and works under a repository subpath.
 The `.nojekyll` file allows GitHub Pages to serve these static files directly.
 
-For a repository named `argentgryphon`:
+This prototype uses the public repository `tlauen/argentgryphon-prototype`, with `main`
+and `/ (root)` as the GitHub Pages source. The existing library repository remains private.
+
+To reproduce this setup:
 
 1. Put `index.html`, `style.css`, `app.js`, `.nojekyll`, `assets/` and `data/` in the
    repository root, preserving any existing work elsewhere in the repository.
