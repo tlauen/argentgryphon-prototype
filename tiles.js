@@ -44,7 +44,9 @@
   let hasStarted = false;
   let route = [];
   let pendingInspection = null;
-  const STEP_MS=210;
+  const STEP_MS=210,HASTE_STEP_MS=120;
+  let haste=false,movementDuration=STEP_MS;
+  const stepDuration=()=>haste?HASTE_STEP_MS:STEP_MS;
   let lastStep = 0;
   let lastMoveAt=-Infinity,walkStarted=0;
   let stepFrom={x:player.x,y:player.y};
@@ -53,7 +55,7 @@
     stepFrom={x:player.x,y:player.y};lastMoveAt=-Infinity;walkStarted=0;
   }
   let previousFrame = 0;
-  let spellSpokenUntil = 0;
+  let spellSpokenUntil = 0,spellSpokenText='';
   let worldSpeech = null;
   let lastLight = state.light;
   let highlighted = null;
@@ -163,7 +165,7 @@
       return false;
     }
     if(!player.moving)walkStarted=now;
-    stepFrom={x:player.x,y:player.y};lastMoveAt=now;
+    stepFrom={x:player.x,y:player.y};lastMoveAt=now;movementDuration=stepDuration();
     player.x = x;
     player.y = y;
     player.moving = true;
@@ -178,7 +180,7 @@
   }
   function refreshHUD() {
     if(state.light&&!hasStarted){
-      hasStarted=true;route=[];keys.clear();
+      hasStarted=true;route=[];keys.clear();$('haste').disabled=false;
       $('dark-message').hidden=true;document.body.dataset.started='true';
       if(document.activeElement===$('start-light'))scene.focus({preventScroll:true});
     }
@@ -191,7 +193,7 @@
     $('interact').querySelector('span').textContent = describe(nearestObject());
     $('scene-note').textContent = performance.now() < noticeUntil ? notice : state.light ? 'Tap the floor to walk · E to read nearby books' : 'The archive is dark. Cast Utevo lux to find your way.';
     if (lastLight !== state.light) {
-      if (state.light) spellSpokenUntil = performance.now() + 2200;
+      if (state.light){spellSpokenText='Utevo lux!';spellSpokenUntil=performance.now()+2200;}
       lastLight = state.light;
     }
     if (lastRole !== state.role) {
@@ -221,6 +223,15 @@
   $('move-east').addEventListener('click', () => { route = []; move(1, 0); });
   $('interact').addEventListener('click', () => inspect());
   $('start-light').addEventListener('click',()=>{if(!state.light)castLight()});
+  function castHaste(){
+    if(!hasStarted)return;
+    haste=!haste;
+    $('haste').setAttribute('aria-pressed',String(haste));
+    $('haste-status').textContent=haste?'HASTE IS ACTIVE':'WALK FASTER';
+    if(haste){spellSpokenText='Utani hur!';spellSpokenUntil=performance.now()+2200;}
+    say(haste?'Utani hur! You move faster.':'Haste wears off.');
+  }
+  $('haste').addEventListener('click',castHaste);
   const movement = { w:[0,-1], ArrowUp:[0,-1], s:[0,1], ArrowDown:[0,1], a:[-1,0], ArrowLeft:[-1,0], d:[1,0], ArrowRight:[1,0] };
   document.addEventListener('keydown', e => {
     if (document.querySelector('dialog[open]') || e.target.matches('input,select,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -234,6 +245,7 @@
     }
     if (key === 'e' && !e.repeat) { e.preventDefault(); inspect(); }
     if (key === 'l' && !e.repeat) { e.preventDefault(); castLight(); }
+    if (key === 'h' && !e.repeat) { e.preventDefault(); castHaste(); }
   });
   document.addEventListener('keyup', e => keys.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key));
   window.addEventListener('blur', () => keys.clear());
@@ -309,7 +321,7 @@
   // The traveller uses the supplied animation PNGs; the archivist keeps native art.
   function drawCharacter(c, x, y, facing, archivist = false) {
     if (!art) return;
-    const phase=!archivist&&player.moving&&!reduceMotion?art.animationFrame('traveller',facing,performance.now()-walkStarted):0;
+    const phase=!archivist&&player.moving&&!reduceMotion?art.animationFrame('traveller',facing,(performance.now()-walkStarted)*STEP_MS/stepDuration()):0;
     const sprite = art.outfit(archivist ? 'archivist' : 'traveller', facing, phase);
     c.drawImage(sprite, Math.round(x), Math.round(y));
   }
@@ -448,7 +460,7 @@
       g.fillStyle='#000b';g.fillRect(p.x-27,p.y-27,54,12);
       g.fillStyle='#c2d18d';g.fillText('Archivist',p.x,p.y-18);
     }
-    if(now<spellSpokenUntil){g.fillStyle='#000b';g.fillRect(pp.x-39,pp.y-45,78,13);g.fillStyle='#e5d17d';g.fillText('Utevo lux!',pp.x,pp.y-36)}
+    if(now<spellSpokenUntil){g.fillStyle='#000b';g.fillRect(pp.x-39,pp.y-45,78,13);g.fillStyle='#e5d17d';g.fillText(spellSpokenText,pp.x,pp.y-36)}
     if(near&&state.light){
       const p=screenPosition(near.x+.5,near.y);g.fillStyle='#111a10e6';g.fillRect(p.x-9,p.y-15,18,12);g.fillStyle='#e0ca83';g.fillText('E',p.x,p.y-6);
     }
@@ -462,7 +474,7 @@
     if(now-previousFrame<33)return;
     const delta=Math.min(50,now-previousFrame||33);previousFrame=now;
     if(document.querySelector('dialog[open]'))return;
-    if(now-lastStep>STEP_MS){
+    if(now-lastStep>Math.max(movementDuration,stepDuration())){
       const key=[...keys].find(k=>movement[k]);
       if(key){const [dx,dy]=movement[key];move(dx,dy,now);lastStep=now}
       else if(route.length){
@@ -472,12 +484,12 @@
     }
     // Collision and paths use tile coordinates; only the displayed position
     // glides. Keep the supplied two-frame gait running across consecutive steps.
-    const elapsed=Math.max(0,Math.min(1,(now-lastMoveAt)/STEP_MS));
+    const elapsed=Math.max(0,Math.min(1,(now-lastMoveAt)/movementDuration));
     // Four visible 8 px advances per tile keep the movement deliberately stepped.
     const progress=reduceMotion?1:Math.floor(elapsed*4)/4;
     player.drawX=stepFrom.x+(player.x-stepFrom.x)*progress;
     player.drawY=stepFrom.y+(player.y-stepFrom.y)*progress;
-    if(now-lastMoveAt>STEP_MS+90)player.moving=false;
+    if(now-lastMoveAt>movementDuration+90)player.moving=false;
     if(!route.length&&pendingInspection&&progress===1){const object=pendingInspection;pendingInspection=null;inspect(object);}
     $('scene-note').textContent=now<noticeUntil?notice:state.light?'Tap the floor to walk · E to read nearby books':'The archive is dark. Cast Utevo lux to find your way.';
     $('interact').querySelector('span').textContent=describe(nearestObject());

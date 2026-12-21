@@ -380,3 +380,18 @@ i svart kappe i same stil som **Traveller**.
 
 `npm run test:character` kontrollerer filintegritet, begge rammene i kvar retning,
 pikselsteg, ståpositur, kollisjon, namneetikettar og dei flytta lysa i nord.
+
+## Utani hur · haste
+
+Prototype 02 har ein eigen **Utani hur**-knapp ved lysspelet. Knappen eller **H**
+slår haste av/på etter at biblioteket er starta. Haste er uavhengig av Utevo lux
+og aukar både farten med tastane og trykk-for-å-gå. Vanleg steg er 210 ms, haste
+120 ms. Dei same leverte figurfilene og fire synlege pikselsteg blir brukte;
+gåsyklusen får tilsvarande høgare tempo. Eit pågåande steg beheld si eiga lengd,
+slik at byte av fart ikkje flyttar figuren bakover.
+
+`assets/haste.gif` er ikonet brukaren lenkja til:
+https://static.wikia.nocookie.net/tibia/images/d/dc/Haste.gif/revision/latest?cb=20111113182333&path-prefix=en&format=original
+Knappane er samla i ei eiga spellgruppe, med aktiv-status og «Utani hur!» over
+figuren ved aktivering. `npm run test:haste` kontrollerer ikon, aktivering, H,
+berøring, lys-uavhengigheit og målt fart med både tastar og klikkrute.
