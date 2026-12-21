@@ -73,6 +73,7 @@
     for(const y of [25,19,13,7])for(const x of [11,17])setTile(x,y,'standingLight');
     setTile(14,30,'lectern',{section:0,wing:'left'});
     setTile(16,32,'archivist');
+    for(const x of [12,17])setTile(x,32,'shieldTable');
     setTile(12,33,'plant');setTile(16,33,'plant');
     for(const [x,y]of [[13,1],[14,1],[13,2]])setTile(x,y,'statuePart');
     setTile(14,2,'statue');
@@ -371,6 +372,9 @@
       drawNative('table', p);
       g.drawImage(art.item(t.kind==='lectern'?'hallBook':'tableBook'),p.x-1,p.y-3,24,24);
       g.drawImage(art.item('candle',reduceMotion?0:Math.floor(time/300)),p.x+14,p.y-6,16,16);
+    } else if(t.kind==='shieldTable'){
+      drawNative('table',p);
+      drawNative('gryphonShield',{x:p.x,y:p.y-14});
     } else if (t.kind === 'chair') drawNative('chair', p);
     else if (t.kind === 'plant') {
       g.drawImage(art.item('pot'), p.x + 3, p.y + 8, 26, 26);

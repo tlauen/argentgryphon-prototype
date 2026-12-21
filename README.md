@@ -212,8 +212,9 @@ GitHub Pages nor normal visitors need to run this development command.
   (closed) and 1630 (open). The incorrectly selected bamboo-frame family is removed.
   Public-room door objects are present and permanently open; restricted rooms continue
   to use the existing demo rank rules.
-- The Argent Gryphon shield (`00296`) and walking-frame animation remain deferred
-  at the user's explicit request. No wall-mounted shield adaptation has been added.
+- Two entrance display tables carry the original Argent Gryphon shield (`00296`)
+  unchanged and at its native pixel size. There is no wall-mounted adaptation.
+  The traveller retains the selected standing pose during movement.
 
 The sprite manifest and atlas requests are revisioned together to prevent old cached
 art from being mixed with a newly deployed scene.

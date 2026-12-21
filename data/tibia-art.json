@@ -761,6 +761,21 @@
       "sprites": [
         1220
       ]
+    },
+    "gryphonShield": {
+      "sourceItem": 3433,
+      "dimensions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        296
+      ]
     }
   },
   "outfits": {
@@ -949,7 +964,8 @@
     "00377.png": "b61e44ff38cf11b76eadc29e013c441d45709700d3967190a9ad5d695a80a9dc",
     "00514.png": "6fa9cf914ff99b36112a49e1f0634a713cdbb55e9fc8f886ee5b6a55512a166e",
     "00522.png": "4378c4c63722f15ecaa4df836b638fde84e65a62bc17c9fb98d852b5f2e6e0ab",
-    "00523.png": "0b281616fa14a955b818b895e771f54f125b948de23bc62ea097db967eaf45c4"
+    "00523.png": "0b281616fa14a955b818b895e771f54f125b948de23bc62ea097db967eaf45c4",
+    "00296.png": "920a62f43679d6c83088835b63a1d3fdfe397d2777374a9087cd8f4bcc2483f5"
   },
   "atlas": {
     "file": "assets/tibia/atlas.png",
@@ -988,6 +1004,7 @@
       151,
       208,
       209,
+      296,
       375,
       376,
       377,
