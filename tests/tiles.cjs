@@ -11,6 +11,9 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   await page.goto(base+'prototype-2.html');
   await page.waitForFunction(()=>window.libraryWorld&&document.body.dataset.artReady==='true'&&document.getElementById('library-status').textContent.startsWith('13 OPEN'));
   await page.evaluate(()=>document.fonts.ready);
+  const standard=JSON.parse(await require('node:fs/promises').readFile(path.join(__dirname,'../data/default-map.json'),'utf8'));
+  const actualCells=await page.evaluate(({width,height})=>Array.from({length:height},(_,y)=>Array.from({length:width},(_,x)=>{const cell=libraryWorld.inspectCell(x,y);if(!cell)return null;const {walkable,wallSprite,floorSprite,...stored}=cell;return stored})),standard);
+  assert.ok(require('node:util').isDeepStrictEqual(actualCells,standard.cells),'the game uses every cell of the supplied standard map');
   assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:14,y:33});
   assert.ok((await page.evaluate(()=>TibiaArt.fileCount)) > 50);
   assert.ok(await page.evaluate(()=>[10,18].every(x=>{

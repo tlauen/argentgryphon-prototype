@@ -12,6 +12,8 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   await page.goto(base+'builder.html');await page.waitForFunction(()=>document.body.dataset.builderReady==='true');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   assert.ok(await page.evaluate(()=>ArchiveMapFile.canStart(ArchiveMapFile.validate(ArchiveMap.createDefault()))));
+  const standard=JSON.parse(await fs.readFile(path.join(__dirname,'../data/default-map.json'),'utf8'));
+  same(await page.evaluate(()=>ArchiveMap.createDefault()),standard,'builder starts from the supplied standard map');
   const draft=()=>page.evaluate(()=>JSON.parse(localStorage.getItem(ArchiveMapFile.draftKey)));
   async function choose(category,entry){await page.locator('#category').selectOption(category);await page.locator('[data-entry="'+entry+'"]').click()}
   async function at(x,y,p=page){
@@ -73,7 +75,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   await choose('decoration','statue');await click(3,34);map=await draft();assert.equal(map.cells[34][3].kind,'statue');assert.equal(map.cells[33][2].kind,'statuePart');
   await page.locator('[data-tool=move]').click();await click(3,34);await click(5,34);map=await draft();assert.equal(map.cells[34][5].kind,'statue');assert.equal(map.cells[33][4].kind,'statuePart');assert.equal(map.cells[33][2].kind,'floor');
   await page.locator('[data-tool=erase]').click();await click(4,33);map=await draft();assert.equal(map.cells[34][5].kind,'floor');assert.equal(map.cells[33][4].kind,'floor');
-  await page.locator('#restore').click();map=await draft();assert.deepEqual(map.spawn,{x:14,y:33});assert.equal(map.cells[28][0],null);
+  await page.locator('#restore').click();map=await draft();same(map,standard,'restore uses every cell of the new standard');assert.deepEqual(map.spawn,{x:14,y:33});assert.equal(map.cells[28][0],null);
   await page.locator('#undo').click();assert.deepEqual((await draft()).spawn,{x:0,y:28},'restoring the original can be undone');
   await page.screenshot({path:path.join(os.tmpdir(),'argent-builder-desktop.png'),fullPage:true});
   assert.deepEqual(errors,[]);

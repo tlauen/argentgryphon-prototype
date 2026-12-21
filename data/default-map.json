@@ -1,0 +1,5269 @@
+{
+  "format": "argent-library-map",
+  "version": 1,
+  "width": 29,
+  "height": 36,
+  "spawn": {
+    "x": 14,
+    "y": 33
+  },
+  "cells": [
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "left",
+        "wallPiece": "wallPost"
+      },
+      {
+        "kind": "wall",
+        "ground": "void"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "wallArt": "wallHangingSouth"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "wallArt": "banner"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "wallArt": "wallHangingSouth"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "wallArt": "banner"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "wallArt": "wallHangingSouth"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "left",
+        "wallPiece": "wallHorizontal"
+      },
+      {
+        "kind": "floor",
+        "ground": "void"
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left",
+        "wallPiece": "wallPost"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left",
+        "wallArt": "banner"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "statuePart",
+        "ground": "floorLight",
+        "carpet": "carpetTopLeft"
+      },
+      {
+        "kind": "statuePart",
+        "ground": "floorDark",
+        "carpet": "carpetTop"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetTopRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 0,
+        "wing": "left",
+        "wallPiece": "wallVertical"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left",
+        "wallPiece": "wallHorizontal"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right",
+        "wallArt": "banner"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "left",
+        "wallPiece": "wallHorizontal"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNW",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNE",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 4,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "shieldTable",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "statuePart",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "statue",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "shieldTable",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNW",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNE",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 4,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorEast",
+        "section": 4,
+        "wing": "left",
+        "board": {
+          "section": 4,
+          "wing": "left",
+          "rank": "oathsworn"
+        }
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 4,
+        "wing": "right",
+        "board": {
+          "section": 4,
+          "wing": "right",
+          "rank": "warden"
+        }
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 4,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "desk",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "gate",
+        "ground": "roomFloorEast",
+        "section": 4,
+        "wing": "left",
+        "rank": "oathsworn"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "gate",
+        "ground": "floorLight",
+        "section": 4,
+        "wing": "right",
+        "rank": "warden"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "desk",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 4,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "chair",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 4,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 4,
+        "wing": "right",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "chair",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 4,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSW",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSE",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 4,
+        "wing": "left",
+        "lampArt": "wallLampEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 4,
+        "wing": "right",
+        "lampArt": "wallLampEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSW",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSE",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 4,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left",
+        "wallArt": "banner"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 4,
+        "wing": "left"
+      },
+      {
+        "kind": "standingLight",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "standingLight",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left",
+        "wallPiece": "wallHorizontal"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right",
+        "wallArt": "banner"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 4,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 4,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNW",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNE",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 3,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "shieldTable",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "shieldTable",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNW",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNE",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 3,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorEast",
+        "section": 3,
+        "wing": "left",
+        "board": {
+          "section": 3,
+          "wing": "left",
+          "rank": "lorekeeper"
+        }
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 3,
+        "wing": "right",
+        "board": {
+          "section": 3,
+          "wing": "right",
+          "rank": "silverheart"
+        }
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 3,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "desk",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "gate",
+        "ground": "roomFloorEast",
+        "section": 3,
+        "wing": "left",
+        "rank": "lorekeeper"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "gate",
+        "ground": "floorLight",
+        "section": 3,
+        "wing": "right",
+        "rank": "silverheart"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "desk",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 3,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "chair",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 3,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 3,
+        "wing": "right",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "chair",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 3,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSW",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSE",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 3,
+        "wing": "left",
+        "lampArt": "wallLampEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 3,
+        "wing": "right",
+        "lampArt": "wallLampEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSW",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSE",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 3,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left",
+        "wallArt": "banner"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 3,
+        "wing": "left",
+        "wallArt": "wallHangingSouth"
+      },
+      {
+        "kind": "standingLight",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "standingLight",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right",
+        "wallArt": "banner"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 3,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 3,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNW",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNE",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 2,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "shieldTable",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "shieldTable",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNW",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNE",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 2,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorEast",
+        "section": 2,
+        "wing": "left",
+        "board": {
+          "section": 2,
+          "wing": "left",
+          "rank": "illuminated"
+        }
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 2,
+        "wing": "right",
+        "board": {
+          "section": 2,
+          "wing": "right",
+          "rank": "chevalier"
+        }
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 2,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "desk",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "gate",
+        "ground": "roomFloorEast",
+        "section": 2,
+        "wing": "left",
+        "rank": "illuminated"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "gate",
+        "ground": "floorLight",
+        "section": 2,
+        "wing": "right",
+        "rank": "chevalier"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "desk",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 2,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "chair",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 2,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 2,
+        "wing": "right",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "chair",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 2,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSW",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSE",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 2,
+        "wing": "left",
+        "lampArt": "wallLampEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 2,
+        "wing": "right",
+        "lampArt": "wallLampEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSW",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSE",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 2,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left",
+        "wallArt": "banner"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 2,
+        "wing": "left"
+      },
+      {
+        "kind": "standingLight",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "standingLight",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left",
+        "wallPiece": "wallHorizontal"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right",
+        "wallArt": "banner"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 2,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 2,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNW",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNE",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 1,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "shieldTable",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "shieldTable",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNW",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNE",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 1,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorEast",
+        "section": 1,
+        "wing": "left",
+        "board": {
+          "section": 1,
+          "wing": "left",
+          "rank": "companion"
+        }
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 1,
+        "wing": "right",
+        "board": {
+          "section": 1,
+          "wing": "right",
+          "rank": "companion"
+        }
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 1,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "desk",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "gate",
+        "ground": "roomFloorEast",
+        "section": 1,
+        "wing": "left",
+        "rank": "companion"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "gate",
+        "ground": "floorLight",
+        "section": 1,
+        "wing": "right",
+        "rank": "companion"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "desk",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 1,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "chair",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 1,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 1,
+        "wing": "right",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "chair",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 1,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSW",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSE",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 1,
+        "wing": "left",
+        "lampArt": "wallLampEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 1,
+        "wing": "right",
+        "lampArt": "wallLampEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSW",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSE",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 1,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left",
+        "wallArt": "banner"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "standingLight",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "standingLight",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left",
+        "wallPiece": "wallHorizontal"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right",
+        "wallArt": "banner"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 1,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 1,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNW",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNE",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 0,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "shieldTable",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "shieldTable",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNW",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorNorth",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorNE",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "roomFloorEast",
+        "section": 0,
+        "wing": "left",
+        "board": {
+          "section": 0,
+          "wing": "left",
+          "rank": null
+        }
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "right",
+        "board": {
+          "section": 0,
+          "wing": "right",
+          "rank": null
+        }
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "desk",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "gate",
+        "ground": "roomFloorEast",
+        "section": 0,
+        "wing": "left",
+        "rank": null
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "gate",
+        "ground": "floorLight",
+        "section": 0,
+        "wing": "right",
+        "rank": null
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "desk",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "chair",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "right",
+        "wallArt": "wallHangingEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorWest",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "chair",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorEast",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "roomFloorCentre",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSW",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSE",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 0,
+        "wing": "left",
+        "lampArt": "wallLampEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "lectern",
+        "ground": "floorLight",
+        "section": 0,
+        "wing": "left",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight",
+        "section": 0,
+        "wing": "right",
+        "lampArt": "wallLampEast"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSW",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "shelf",
+        "ground": "roomFloorSouth",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "floor",
+        "ground": "roomFloorSE",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "chair",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left",
+        "carpet": "carpetCentre",
+        "chairFacing": "north"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      {
+        "kind": "wall",
+        "ground": "void",
+        "section": 0,
+        "wing": "right"
+      },
+      null
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "wall",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "shieldTable",
+        "ground": "floorDark",
+        "section": 0,
+        "wing": "left"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "archivist",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "shieldTable",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight"
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "wall",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetCentre"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorDark"
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "wall",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetBottomLeft"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight",
+        "carpet": "carpetBottom"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark",
+        "carpet": "carpetBottomRight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorLight"
+      },
+      {
+        "kind": "floor",
+        "ground": "floorDark"
+      },
+      {
+        "kind": "wall",
+        "ground": "floorLight"
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "wall",
+        "ground": "void"
+      },
+      {
+        "kind": "wall",
+        "ground": "void"
+      },
+      {
+        "kind": "wall",
+        "ground": "void"
+      },
+      {
+        "kind": "wall",
+        "ground": "void"
+      },
+      {
+        "kind": "wall",
+        "ground": "void"
+      },
+      {
+        "kind": "wall",
+        "ground": "void"
+      },
+      {
+        "kind": "wall",
+        "ground": "void"
+      },
+      {
+        "kind": "wall",
+        "ground": "void"
+      },
+      {
+        "kind": "wall",
+        "ground": "void"
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  ]
+}

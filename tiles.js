@@ -2,11 +2,20 @@
 /* Prototype 02: a tile-based, oblique-overhead library using the user-supplied Tibia sprites.
    app.js supplies the public catalogue, sanitised reader and demo rank model.
    No game client, server protocol or proprietary game code is emulated. */
-(() => {
+(async () => {
   const scene = $('scene');
   const g = scene.getContext('2d', { alpha: false });
   const mapCanvas = $('minimap');
   const mapContext = mapCanvas.getContext('2d');
+  try{
+    await ArchiveMap.ready;
+    ArchiveMap.createDefault(); // Validate the shared standard before starting.
+  }catch(error){
+    $('dark-message').querySelector('h2').textContent='The library map could not be loaded.';
+    $('start-instruction').textContent='Please reload the page to try again.';
+    $('start-status').textContent=error.message;
+    return;
+  }
   const TILE = 32;
   const customPreview=new URLSearchParams(location.search).get('map')==='bygg';
   let previewError='';
@@ -22,7 +31,7 @@
   })();
   if(customPreview){
     const banner=document.createElement('p');banner.className='builder-preview';
-    banner.append(document.createTextNode(previewError?'Kartet kunne ikkje opnast: '+previewError+' Det opphavlege huset er vist. ':'Du prøver huset ditt. '));
+    banner.append(document.createTextNode(previewError?'Kartet kunne ikkje opnast: '+previewError+' Standardkartet er vist. ':'Du prøver huset ditt. '));
     const back=document.createElement('a');back.href='builder.html';back.textContent='← Tilbake til bygging';banner.append(back);
     document.getElementById('experience').before(banner);
   }

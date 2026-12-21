@@ -34,7 +34,10 @@
     {id:'archivist',category:'people',label:'Mannen i svart kappe',outfit:'archivist',kind:'archivist'},
     {id:'spawn',category:'people',label:'Start for spelaren',outfit:'traveller',spawn:true}
   ];
-  let map=M.createDefault(),tool='paint',selected=entries[0],art,renderer;
+  let map;
+  try{await M.ready;map=M.createDefault()}
+  catch{$('save-status').textContent='Standardkartet kunne ikkje lastast. Prøv å laste sida på nytt.';return}
+  let tool='paint',selected=entries[0],art,renderer;
   let undo=[],redo=[],stroke=null,painting=false,lastPoint=null,hover=null,moveSource=null,moveDrag=null,pan=null;
   let zoom=Number($('zoom').value),toastTimer,dirty=true,ready=false;
   const encode=()=>JSON.stringify(map);
@@ -56,7 +59,7 @@
     to.push(encode());setMap(F.validate(JSON.parse(from.pop())));persist();buttons();
   }
   try{const saved=localStorage.getItem(F.draftKey);if(saved){map=F.validate(JSON.parse(saved));$('save-status').textContent='Opna det lagra kartet ditt';}}
-  catch{message('Det lagra kartet kunne ikkje opnast. Det opphavlege huset er vist. Last inn ei kartfil dersom du har ei.');}
+  catch{message('Det lagra kartet kunne ikkje opnast. Standardkartet er vist. Last inn ei kartfil dersom du har ei.');}
   const cell=(x,y)=>map.cells[y]?.[x]||null;
   const inside=p=>p&&p.x>=0&&p.y>=0&&p.x<map.width&&p.y<map.height;
   function floorOf(t){
@@ -223,7 +226,7 @@
     if(delta){e.preventDefault();hover=hover||{...map.spawn};hover={x:Math.max(0,Math.min(map.width-1,hover.x+delta[0])),y:Math.max(0,Math.min(map.height-1,hover.y+delta[1]))};describe(hover);dirty=true;return}
     if(e.key==='Enter'||e.key===' '){e.preventDefault();const p=hover||map.spawn;if(tool==='move'){if(moveSource)moveTo(p);else if(cell(p.x,p.y)?.kind!=='floor')moveSource=statueAt(p)}else if(tool!=='pan'){begin();stamp(p);commit()}dirty=true}
   });
-  $('restore').addEventListener('click',()=>{endStroke();begin();setMap(M.createDefault());commit();message('Det opphavlege huset er henta. Du kan angre.');});
+  $('restore').addEventListener('click',()=>{endStroke();begin();setMap(M.createDefault());commit();message('Standardkartet er henta. Du kan angre.');});
   $('clear').addEventListener('click',()=>{
     endStroke();begin();const next={...map,cells:Array.from({length:map.height},()=>Array(map.width).fill(null))};next.cells[map.spawn.y][map.spawn.x]={kind:'floor',ground:'floorLight'};setMap(next);commit();message('Kartet er tømt. Ei golvrute ved startstaden er behalden. Du kan angre.');
   });
@@ -256,7 +259,7 @@
     context.fillStyle='#101b12dd';context.fillRect(start.x+2,start.y-12,29,12);context.fillStyle='#d8edc0';context.font='bold 8px monospace';context.textAlign='center';context.fillText('START',start.x+16,start.y-3);
     for(const [point,color]of [[moveSource,'#80d5f0'],[hover,'#ffe092']])if(point){context.strokeStyle=color;context.lineWidth=2;context.strokeRect((point.x+1)*32+1,(point.y+1)*32+1,30,30)}
   }
-  try{art=await window.tibiaArtReady;palette();resize();ready=true;document.body.dataset.builderReady='true';if($('save-status').textContent==='Opnar huset…')$('save-status').textContent='Det opphavlege huset er klart';}
+  try{art=await window.tibiaArtReady;palette();resize();ready=true;document.body.dataset.builderReady='true';if($('save-status').textContent==='Opnar huset…')$('save-status').textContent='Standardkartet er klart';}
   catch{message('Grafikken kunne ikkje lastast. Prøv å laste sida på nytt.');$('save-status').textContent='Grafikken kunne ikkje lastast';return}
   toolHelp();buttons();let lastFrame=0;
   function frame(time){requestAnimationFrame(frame);if(document.hidden)return;if(dirty||time-lastFrame>240){draw(time);lastFrame=time}}

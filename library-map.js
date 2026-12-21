@@ -8,78 +8,16 @@ window.ArchiveMap = (() => {
     if (wing === 'left') return ['','', 'illuminated', 'lorekeeper', 'oathsworn'][section];
     return ['', '', 'chevalier', 'silverheart', 'warden'][section];
   }
+  let standardMap;
+  const ready=fetch('data/default-map.json?v=22').then(response=>{
+    if(!response.ok)throw Error('Standardkartet kunne ikkje lastast.');
+    return response.json();
+  }).then(data=>{standardMap=data});
+  // Consumers show their own loading error; avoid an early unhandled rejection.
+  ready.catch(()=>{});
   function createDefault(){
-    const WIDTH=29,HEIGHT=36;
-    const map=Array.from({length:HEIGHT},()=>Array(WIDTH).fill(null));
-    const tile=(x,y)=>map[y]?.[x]||null;
-    const setTile=(x,y,kind,extra={})=>{map[y][x]={kind,...extra}};
-  function buildMap() {
-    // Central aisle and five paired rooms. Metadata stays on the floor and walls
-    // so their catalogue, trim and decorations follow the same room definition.
-    for(let y=0;y<HEIGHT;y++)for(let x=10;x<=18;x++){
-      setTile(x,y,x===10||x===18||y===0||y===HEIGHT-1?'wall':'floor');
-    }
-    roomCentres.forEach((cy,section)=>{
-      for(const wing of ['left','right']){
-        const start=wing==='left'?1:18,end=wing==='left'?10:27;
-        for(let y=cy-3;y<=cy+3;y++)for(let x=start;x<=end;x++){
-          const wall=x===start||x===end||y===cy-3||y===cy+3;
-          setTile(x,y,wall?'wall':'floor',{section,wing});
-        }
-        const gateX=wing==='left'?10:18;
-        setTile(gateX,cy,'gate',{section,wing,rank:requiredRank(section,wing)});
-        // Two continuous south-facing bookcase rows, with native left/middle/right ends.
-        for(const y of [cy-2,cy+2])for(let x=start+2;x<end-1;x++){
-          setTile(x,y,'shelf',{section,wing});
-        }
-        setTile(start+4,cy,'desk',{section,wing});
-        setTile(start+4,cy+1,'chair',{section,wing});
-        setTile(wing==='left'?start+1:end-1,cy+1,'plant',{section,wing});
-        // Both wall sprites are two tiles tall and anchored at the bottom.
-        // Keep their entire visible faces north/south of the doorway.
-        tile(gateX,cy-1).board={section,wing,rank:requiredRank(section,wing)};
-        tile(gateX,cy+2).lampArt='wallLampEast';
-      }
-    });
-    for(const y of [25,19,13,7])for(const x of [11,17])setTile(x,y,'standingLight');
-    setTile(14,30,'lectern',{section:0,wing:'left'});
-    setTile(16,32,'archivist');
-    for(const x of [12,17])setTile(x,32,'shieldTable');
-    setTile(12,33,'plant');setTile(16,33,'plant');
-    for(const [x,y]of [[13,1],[14,1],[13,2]])setTile(x,y,'statuePart');
-    setTile(14,2,'statue');
-    // Four wall ornaments in total, spaced along the hall rather than at every door.
-    for(const [x,y,name]of [[10,25,'wallHangingEast'],[19,19,'banner'],[10,13,'wallHangingSouth'],[19,7,'banner']]){
-      tile(x,y).wallArt=name;
-    }
-  }
-  function roomFloorAt(x,y,t) {
-    if(!t.wing)return null;
-    const start=t.wing==='left'?1:18,end=t.wing==='left'?10:27,cy=roomCentres[t.section];
-    if(x<=start||x>=end||y<=cy-3||y>=cy+3)return null;
-    const west=x===start+1,east=x===end-1,north=y===cy-2,south=y===cy+2;
-    const edge=north?(west?'NW':east?'NE':'North'):south?(west?'SW':east?'SE':'South'):west?'West':east?'East':'Centre';
-    return 'roomFloor'+edge;
-  }
-  function groundSpriteAt(x,y,t) {
-    // Native walls extend north and west of their anchor. Their exposed base
-    // belongs to the room on the inside; the outer south/east bases are outdoors.
-    if(y===0||y===HEIGHT-1||(t.wing&&(x===27||(y===31&&(x<10||x>18)))))return 'void';
-    const roomFloor=roomFloorAt(x,y,t);
-    if(roomFloor)return roomFloor;
-    if(t.wing&&t.kind==='wall'&&x!==10&&x!==18)return 'roomFloorCentre';
-    return (x+y)%2===0?'floorLight':'floorDark';
-  }
-    buildMap();
-    for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){
-      const t=tile(x,y);if(!t)continue;
-      t.ground=groundSpriteAt(x,y,t);
-      if(x>=13&&x<=15&&y>=1&&y<=34){
-        const edge=x===13?'Left':x===15?'Right':'';
-        t.carpet=y===1?'carpetTop'+edge:y===34?'carpetBottom'+edge:x===14?'carpetCentre':'carpet'+edge;
-      }
-    }
-    return {format:'argent-library-map',version:1,width:WIDTH,height:HEIGHT,spawn:{x:14,y:33},cells:map};
+    if(!standardMap)throw Error('Standardkartet er ikkje ferdig lasta.');
+    return ArchiveMapFile.validate(standardMap);
   }
   function wallSprite(map,x,y) {
     const tile=(x,y)=>map[y]?.[x]||null;
@@ -150,5 +88,5 @@ window.ArchiveMap = (() => {
   }
     return {drawGround,drawObject};
   }
-  return Object.freeze({TILE,roomCentres,createDefault,requiredRank,wallSprite,groundAt,createRenderer});
+  return Object.freeze({TILE,roomCentres,ready,createDefault,requiredRank,wallSprite,groundAt,createRenderer});
 })();

@@ -260,7 +260,7 @@ south/east wall bases and the exterior use void instead of hall checkerboard.
 ## Bygg ditt eige hus
 
 Opne `builder.html`, eller vel **Bygg huset** i prototype 2. Byggjaren opnar det
-opphavlege huset første gong og den lokale kladden din ved neste besøk.
+standardkartet første gong og den lokale kladden din ved neste besøk.
 
 1. Vel grafikk frå paletten og trykk eller dra over rutene. Golv og teppe er eit
    eige lag; du kan endre golvet utan å fjerne møblar eller veggar. Gult golv og
@@ -273,7 +273,7 @@ opphavlege huset første gong og den lokale kladden din ved neste besøk.
    bokhyller. Tilgang er framleis berre ei demonstrering av roller, ikkje Discord.
 5. **Prøv huset** opnar kladden i ei ny fane. Den vanlege prototypen er uendra.
    **Last ned kart** gir ei JSON-fil du kan sende vidare; **Opne kartfil** les henne
-   inn att. Import, tømming og henting av originalhuset kan angrast.
+   inn att. Import, tømming og henting av standardkartet kan angrast.
 
 Kladden blir lagra etter kvar handling i `localStorage` i denne nettlesaren.
 Nedlasting gir ei eiga kopi du kan ta vare på eller opne på ei anna maskin. Ingen
@@ -308,3 +308,11 @@ Byggjaren har eigne val for **Vegg · nord–sør**, **Vegg · aust–vest** og
 **Hjørnestolpe · nordvest** (native item 1283). Desse beheld den valde veggdelen
 uavhengig av naboveggane; det automatiske veggvalet finst framleis. `wallPiece`
 blir lagra i kartfila og følgjer med ved flytting, angre, import og førehandsvising.
+
+## Standardkart
+
+`data/default-map.json` er kartfila brukaren leverte 21. desember 2026
+(`argent-bibliotek-2026-12-21 (1).json`), kopiert utan endringar. `library-map.js`
+lastar og validerer henne før spelet og byggjaren startar. Både den offentlege
+prototypen, ein ny byggjekladd og **Hent standardkartet** bruker denne fila.
+Eksisterande lokale kladdar blir bevarte.
