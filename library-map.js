@@ -9,10 +9,19 @@ window.ArchiveMap = (() => {
     return ['', '', 'chevalier', 'silverheart', 'warden'][section];
   }
   let standardMap;
-  const ready=fetch('data/default-map.json?v=24').then(response=>{
-    if(!response.ok)throw Error('Standardkartet kunne ikkje lastast.');
-    return response.json();
-  }).then(data=>{standardMap=data});
+  async function loadStandard(){
+    for(let attempt=0;attempt<3;attempt++){
+      try{
+        const response=await fetch('data/default-map.json?v=24'+(attempt?'&retry='+attempt:''));
+        if(!response.ok)throw Error('Standardkartet kunne ikkje lastast.');
+        standardMap=await response.json();return;
+      }catch(error){
+        if(!(error instanceof TypeError)||attempt===2)throw error;
+        await new Promise(resolve=>setTimeout(resolve,120));
+      }
+    }
+  }
+  const ready=loadStandard();
   // Consumers show their own loading error; avoid an early unhandled rejection.
   ready.catch(()=>{});
   function createDefault(){
@@ -46,6 +55,23 @@ window.ArchiveMap = (() => {
     const side=west?'Left':east?'Right':'';
     return north?'carpetTop'+side:south?'carpetBottom'+side:side?'carpet'+side:'carpetCentre';
   }
+  function statueAnchor(map,x,y){
+    if(map[y]?.[x]?.kind==='statue')return {x,y};
+    if(map[y]?.[x]?.kind!=='statuePart')return null;
+    for(let ay=y;ay<=y+1;ay++)for(let ax=x;ax<=x+1;ax++)if(map[ay]?.[ax]?.kind==='statue')return {x:ax,y:ay};
+    return null;
+  }
+  function lightSources(map){
+    const sources=[];
+    for(let y=0;y<map.length;y++)for(let x=0;x<map[y].length;x++){
+      const t=map[y][x];if(!t)continue;
+      if(['desk','lectern'].includes(t.kind))sources.push({kind:'candle',x:x+.68,y:y-.05,radius:100});
+      if(t.kind==='standingLight')sources.push({kind:'standingLight',x:x+.5,y:y+.15,radius:140});
+      if(t.lampArt==='wallLampEast')sources.push({kind:'wallLampEast',x:x+.45,y:y-.65,radius:110});
+      if(t.lampArt==='wallLampSouth')sources.push({kind:'wallLampSouth',x:x-.35,y:y+.15,radius:110});
+    }
+    return sources;
+  }
   function createRenderer(art,g,map,screenPosition,gateOpen=()=>true,reduceMotion=false){
     const tile=(x,y)=>map[y]?.[x]||null;
     function drawGround(x,y,t){
@@ -58,13 +84,22 @@ window.ArchiveMap = (() => {
     // The bottom-right 32 px cell is the object's map anchor in the original art.
     g.drawImage(sprite, p.x - (sprite.width - TILE), p.y - (sprite.height - TILE));
   }
+  function drawWall(x,y,t){drawNative(wallSprite(map,x,y),screenPosition(x,y));}
+  function drawWallDecorations(x,y,t,time){
+    const p=screenPosition(x,y);
+    if(t.wallArt){
+      // These supplied 64 px images include 16 px of padding. Move the art
+      // onto the plaster face rather than the wall's top/edge.
+      const position=t.wallArt==='griffinBanner'?{x:p.x,y:p.y+16}:t.wallArt==='griffinBannerEast'?{x:p.x+16,y:p.y}:p;
+      drawNative(t.wallArt,position);
+    }
+    if(t.board)drawNative('roomBoard',p);
+    if(t.lampArt)drawNative(t.lampArt,p,reduceMotion?0:Math.floor(time/240));
+  }
   function drawObject(x, y, t, time) {
     const p = screenPosition(x, y);
     if(t.kind==='wall'){
-      drawNative(wallSprite(map,x,y),p);
-      if(t.wallArt)drawNative(t.wallArt,p);
-      if(t.board)drawNative('roomBoard',p);
-      if(t.lampArt)drawNative(t.lampArt,p,reduceMotion?0:Math.floor(time/240));
+      drawWall(x,y,t);drawWallDecorations(x,y,t,time);
     } else if(t.kind==='shelf'){
       const left=tile(x-1,y)?.kind==='shelf',right=tile(x+1,y)?.kind==='shelf';
       drawNative(!left?'shelfLeft':!right?'shelfRight':'shelfMiddle',p);
@@ -86,7 +121,21 @@ window.ArchiveMap = (() => {
     else if (t.kind === 'gate') drawNative(gateOpen(t) ? 'gateOpen' : 'gateClosed', p);
     else if (t.kind === 'archivist') g.drawImage(art.outfit('archivist','south'),p.x,p.y-6);
   }
-    return {drawGround,drawObject};
+    function drawObjects(objects,time,drawPlayer=()=>{}){
+      const sorted=objects.slice().sort((a,b)=>a.y-b.y);
+      for(let i=0;i<sorted.length;){
+        let end=i+1;while(end<sorted.length&&sorted[end].y===sorted[i].y)end++;
+        const row=sorted.slice(i,end);
+        // Finish neighbouring wall faces before hanging their decorations.
+        for(const o of row)if(o.t.kind==='wall')drawWall(o.x,o.y,o.t);
+        for(const o of row)if(o.t.kind==='wall')drawWallDecorations(o.x,o.y,o.t,time);
+        for(const o of row)if(o.t.kind!=='wall'){
+          if(o.t.kind==='player')drawPlayer(o);else drawObject(o.x,o.y,o.t,time);
+        }
+        i=end;
+      }
+    }
+    return {drawGround,drawObject,drawObjects};
   }
-  return Object.freeze({TILE,roomCentres,ready,createDefault,requiredRank,wallSprite,groundAt,createRenderer});
+  return Object.freeze({TILE,roomCentres,ready,createDefault,requiredRank,wallSprite,groundAt,statueAnchor,lightSources,createRenderer});
 })();

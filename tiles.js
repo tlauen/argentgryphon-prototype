@@ -5,30 +5,28 @@
 (async () => {
   const scene = $('scene');
   const g = scene.getContext('2d', { alpha: false });
+  const lightMask=document.createElement('canvas'),shade=lightMask.getContext('2d');
   const mapCanvas = $('minimap');
   const mapContext = mapCanvas.getContext('2d');
-  try{
-    await ArchiveMap.ready;
-    ArchiveMap.createDefault(); // Validate the shared standard before starting.
-  }catch(error){
-    $('dark-message').querySelector('h2').textContent='The library map could not be loaded.';
-    $('start-instruction').textContent='Please reload the page to try again.';
-    $('start-status').textContent=error.message;
-    return;
-  }
   const TILE = 32;
   const customPreview=new URLSearchParams(location.search).get('map')==='bygg';
-  let previewError='';
-  const mapData=(()=>{
-    if(!customPreview)return ArchiveMap.createDefault();
+  let previewError='',mapData;
+  if(customPreview){
     try{
       const saved=localStorage.getItem(ArchiveMapFile.previewKey);
       if(!saved)throw Error('Opne byggjesida og trykk «Prøv huset» først.');
-      const map=ArchiveMapFile.validate(JSON.parse(saved));
-      if(!ArchiveMapFile.canStart(map))throw Error('Startstaden i kartet må stå på eit ledig golvfelt.');
-      return map;
-    }catch(error){previewError=error.message;return ArchiveMap.createDefault();}
-  })();
+      mapData=ArchiveMapFile.validate(JSON.parse(saved));
+      if(!ArchiveMapFile.canStart(mapData))throw Error('Startstaden i kartet må stå på eit ledig golvfelt.');
+    }catch(error){previewError=error.message;mapData=null;}
+  }
+  if(!mapData){
+    try{await ArchiveMap.ready;mapData=ArchiveMap.createDefault();}
+    catch(error){
+      $('dark-message').querySelector('h2').textContent='The library map could not be loaded.';
+      $('start-instruction').textContent='Please reload the page to try again.';
+      $('start-status').textContent=error.message;return;
+    }
+  }
   if(customPreview){
     const banner=document.createElement('p');banner.className='builder-preview';
     banner.append(document.createTextNode(previewError?'Kartet kunne ikkje opnast: '+previewError+' Standardkartet er vist. ':'Du prøver huset ditt. '));
@@ -38,6 +36,7 @@
   const WIDTH=mapData.width,HEIGHT=mapData.height;
   const roomCentres=ArchiveMap.roomCentres;
   const map=mapData.cells;
+  const lightSources=ArchiveMap.lightSources(map);
   const player = { x: mapData.spawn.x, y: mapData.spawn.y, drawX: mapData.spawn.x, drawY: mapData.spawn.y, facing: 'north', moving: false };
   const camera = { x: 0, y: 0 };
   const keys = new Set();
@@ -66,7 +65,8 @@
   }
   function walkable(x, y) {
     const t = tile(x, y);
-    return t && t.ground!=='void' && (t.kind === 'floor' || t.kind === 'chair' || gateOpen(t));
+    const statue=t?.kind==='statuePart'?ArchiveMap.statueAnchor(map,x,y):null;
+    return t && t.ground!=='void' && (t.kind === 'floor' || t.kind === 'chair' || gateOpen(t) || (statue&&y<statue.y));
   }
   function interactive(t) {
     return t && (Boolean(t.board)||['shelf','desk','lectern','gate','archivist','statue','statuePart'].includes(t.kind));
@@ -283,7 +283,7 @@
     if(!hasStarted)return;
     scene.focus({ preventScroll: true });
     const point = boardAtPointer(e)||worldAtPointer(e), t = tile(point.x, point.y);
-    const object = interactive(t) ? { ...point, t } : null;
+    const object = interactive(t)&&!(t?.kind==='statuePart'&&walkable(point.x,point.y)) ? { ...point, t } : null;
     const targets = object ? [[0,-1],[-1,0],[1,0],[0,1]].map(([dx,dy])=>({x:point.x+dx,y:point.y+dy})).filter(p=>walkable(p.x,p.y)) : walkable(point.x,point.y) ? [point] : [];
     if (!targets.length) return;
     const path = findPath(targets);
@@ -373,6 +373,36 @@
     g.fillStyle='#e5d17d';
     lines.forEach((line,i)=>g.fillText(line,left+width/2,top+12+i*12));
   }
+  function drawLighting(time){
+    if(lightMask.width!==scene.width||lightMask.height!==scene.height){lightMask.width=scene.width;lightMask.height=scene.height;}
+    shade.globalCompositeOperation='source-over';shade.clearRect(0,0,scene.width,scene.height);
+    shade.fillStyle='#030a07ef';shade.fillRect(0,0,scene.width,scene.height);
+    function illuminate(x,y,radius,strength){
+      const gradient=shade.createRadialGradient(x,y,0,x,y,radius);
+      gradient.addColorStop(0,'rgba(0,0,0,'+strength+')');
+      gradient.addColorStop(.3,'rgba(0,0,0,'+(strength*.85)+')');
+      gradient.addColorStop(1,'rgba(0,0,0,0)');
+      shade.globalCompositeOperation='destination-out';shade.fillStyle=gradient;
+      shade.fillRect(x-radius,y-radius,radius*2,radius*2);
+    }
+    const traveller=screenPosition(player.drawX+.5,player.drawY+.4);
+    illuminate(traveller.x,traveller.y,state.light?265:45,state.light ? .98 : .18);
+    const visible=[];
+    for(const [index,light]of lightSources.entries()){
+      const p=screenPosition(light.x,light.y),r=light.radius;
+      if(p.x+r<0||p.y+r<0||p.x-r>scene.width||p.y-r>scene.height)continue;
+      const flicker=reduceMotion?1:1+Math.sin(time/170+index*2.3)*.025;
+      illuminate(p.x,p.y,r,.92*flicker);visible.push({p,r});
+    }
+    g.drawImage(lightMask,0,0);
+    g.save();g.globalCompositeOperation='screen';
+    for(const {p,r}of visible){
+      const glow=g.createRadialGradient(p.x,p.y,0,p.x,p.y,r*.8);
+      glow.addColorStop(0,'#ffaf481f');glow.addColorStop(.4,'#e49b3610');glow.addColorStop(1,'#b9661700');
+      g.fillStyle=glow;g.fillRect(p.x-r,p.y-r,r*2,r*2);
+    }
+    g.restore();
+  }
   function draw(time) {
     const viewX=scene.width/TILE,viewY=scene.height/TILE;
     camera.x=viewX>=WIDTH?(WIDTH-viewX)/2:Math.max(0,Math.min(WIDTH-viewX,player.drawX+.5-viewX/2));
@@ -393,21 +423,10 @@
     const objects=[];
     for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){const t=tile(x,y);if(t&&t.kind!=='floor')objects.push({x,y,t})}
     objects.push({x:player.drawX,y:player.drawY,t:{kind:'player'}});
-    objects.sort((a,b)=>a.y-b.y);
-    for(const o of objects){
-      if(o.t.kind==='player'){const p=screenPosition(o.x,o.y);drawCharacter(g,p.x,p.y-7,player.facing)}
-      else drawObject(o.x,o.y,o.t,time);
-    }
-    const centre=screenPosition(player.drawX+.5,player.drawY+.4);
-    // Light belongs to the traveller, so the illuminated area follows movement.
-    const radius=(state.light?265:80)*(scene.width<500?.78:1);
-    const darkness=g.createRadialGradient(centre.x,centre.y,16,centre.x,centre.y,radius);
-    darkness.addColorStop(0,state.light?'#030c0300':'#02090322');darkness.addColorStop(.5,state.light?'#0a120314':'#02090388');darkness.addColorStop(1,state.light?'#030b07bb':'#020703ed');
-    g.fillStyle=darkness;g.fillRect(0,0,scene.width,scene.height);
-    // Candle glows add warmth without making unlit rooms fully visible.
-    if(state.light){
-      const glow=g.createRadialGradient(centre.x,centre.y,0,centre.x,centre.y,radius*.7);glow.addColorStop(0,'#efc16b10');glow.addColorStop(1,'#efc16b00');g.fillStyle=glow;g.fillRect(0,0,scene.width,scene.height);
-    }
+    worldRenderer.drawObjects(objects,time,o=>{
+      const p=screenPosition(o.x,o.y);drawCharacter(g,p.x,p.y-7,player.facing);
+    });
+    drawLighting(time);
     const near=nearestObject();
     if(near&&state.light){const p=screenPosition(near.x,near.y);g.strokeStyle='#d7c57d';g.lineWidth=1;g.strokeRect(p.x+2,p.y+6,28,23)}
     // Nameplates and speech sit above the light mask, as in a classic RPG.
@@ -452,7 +471,10 @@
   window.tibiaArtReady.then(async loaded => {
     art = loaded;
     worldRenderer=ArchiveMap.createRenderer(art,g,map,screenPosition,gateOpen,reduceMotion);
-    await document.fonts.ready;resize(true);
+    // Font-face loading also resolves in background preview tabs, whereas
+    // waiting for the complete layout can keep those tabs uninitialised.
+    await Promise.all([document.fonts.load('18px Garamond'),document.fonts.load('24px Cinzel')]).catch(()=>{});
+    resize(true);
     drawPortrait();
     document.body.dataset.artReady = 'true';
     $('start-light').disabled=false;$('start-status').textContent='Click or tap to begin · or press L';

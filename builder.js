@@ -261,7 +261,9 @@
     if(!renderer)return;dirty=false;context.imageSmoothingEnabled=false;
     context.fillStyle='#0b110d';context.fillRect(0,0,canvas.width,canvas.height);
     for(let y=0;y<map.height;y++)for(let x=0;x<map.width;x++)renderer.drawGround(x,y,cell(x,y));
-    for(let y=0;y<map.height;y++)for(let x=0;x<map.width;x++){const t=cell(x,y);if(t&&t.kind!=='floor')renderer.drawObject(x,y,t,time)}
+    const objects=[];
+    for(let y=0;y<map.height;y++)for(let x=0;x<map.width;x++){const t=cell(x,y);if(t&&t.kind!=='floor')objects.push({x,y,t})}
+    renderer.drawObjects(objects,time);
     if($('grid').checked){
       context.strokeStyle='#dbdec026';context.lineWidth=1;context.beginPath();
       for(let x=0;x<=map.width;x++){context.moveTo((x+1)*32+.5,32);context.lineTo((x+1)*32+.5,(map.height+1)*32)}
