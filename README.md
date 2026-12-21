@@ -244,3 +244,6 @@ The larger-looking table has not replaced the selected Small Table in the game.
 The current table experiment uses sprite `00514` as the base, as requested, with
 a 24 px book on top (previously 12 px). The comparison page preserves the earlier
 three variants for reference.
+
+Room chairs use the requested north-facing `00522` (native item 2358), aligned
+south of each reading table. The previous green chair sprite is removed.

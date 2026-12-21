@@ -61,7 +61,7 @@
           setTile(x,y,'shelf',{section,wing});
         }
         setTile(start+4,cy,'desk',{section,wing});
-        setTile(start+5,cy+1,'chair',{section,wing});
+        setTile(start+4,cy+1,'chair',{section,wing});
         setTile(wing==='left'?start+1:end-1,cy+1,'plant',{section,wing});
         // Left of the doorway when approached from the aisle. The board hangs on
         // the wall; the wall remains a collision cell and a structural wall join.

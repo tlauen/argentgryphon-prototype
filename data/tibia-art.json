@@ -56,7 +56,7 @@
       ]
     },
     "chair": {
-      "sourceItem": 2378,
+      "sourceItem": 2358,
       "dimensions": [
         1,
         1,
@@ -67,7 +67,7 @@
         1
       ],
       "sprites": [
-        5808
+        522
       ]
     },
     "gateClosed": {
@@ -921,7 +921,6 @@
     "03516.png": "5170b6f61b87d4a5874e9e766e6d5a43337a8ed97e4015f252c31486c9062554",
     "03519.png": "28cc570bd2bb67a567eaa88500ae4606ab55630c265e4a4663c5c9edb05891c3",
     "03606.png": "60b4f6799c8384e871c5c755c5229044f5d975d4076626c719a75782d1284d4d",
-    "05808.png": "6ba6e1ff88a2fed13a6d0dcff8f49a8d8ffc9813022023d9b8275c1b190ffd72",
     "07476.png": "a0d076aac6f217f0768a04e6bdd9d2370c9bce90e02aea624fb1c1e9d8c423a8",
     "07477.png": "f159f0e4bf11d184b263e98885d937966a0835cc5dcae09461c92d43586934ea",
     "07478.png": "44968f35c8f3cdb48c0c9f66dd161a7cdef8512f1404c2551f266e6c06fbc239",
@@ -940,7 +939,8 @@
     "00375.png": "008f36836db7be9d6b3cc28940c20b94d2b028dbf5c1210e079c8e9a884abcde",
     "00378.png": "7d76fb95c04cfbd83fbd4617b7bda3f20f3f7be350ed12c0312c10fe9c41c429",
     "00377.png": "b61e44ff38cf11b76eadc29e013c441d45709700d3967190a9ad5d695a80a9dc",
-    "00514.png": "6fa9cf914ff99b36112a49e1f0634a713cdbb55e9fc8f886ee5b6a55512a166e"
+    "00514.png": "6fa9cf914ff99b36112a49e1f0634a713cdbb55e9fc8f886ee5b6a55512a166e",
+    "00522.png": "4378c4c63722f15ecaa4df836b638fde84e65a62bc17c9fb98d852b5f2e6e0ab"
   },
   "atlas": {
     "file": "assets/tibia/atlas.png",
@@ -990,6 +990,7 @@
       395,
       396,
       514,
+      522,
       531,
       532,
       533,
@@ -1047,7 +1048,6 @@
       3516,
       3519,
       3606,
-      5808,
       7476,
       7477,
       7478,
