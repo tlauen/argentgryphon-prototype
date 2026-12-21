@@ -21,6 +21,7 @@
   let lastStep = 0;
   let previousFrame = 0;
   let spellSpokenUntil = 0;
+  let archivistSpeech = null;
   let lastLight = state.light;
   let highlighted = null;
   let notice = '';
@@ -132,7 +133,9 @@
     pendingInspection = null;
     if(object.t.board){openRoomCatalogue(object.t.board);return;}
     if (object.t.kind === 'archivist') {
-      say('Archivist: “The outer shelves are yours to read. Rank opens the deeper rooms.”', 6500);
+      const text='The outer shelves are yours to read. Rank opens the deeper rooms.';
+      archivistSpeech={x:object.x,y:object.y,text,until:performance.now()+6500};
+      say('Archivist: “'+text+'”',6500);
       return;
     }
     if (object.t.kind === 'gate') {
@@ -388,6 +391,25 @@
     c.fillStyle='#e9d593';c.fillRect(player.x*5-1,player.y*5-1,6,6);
     c.fillStyle='#faf1cb';c.fillRect(player.x*5,player.y*5,3,3);
   }
+  function drawArchivistSpeech(now) {
+    if(!archivistSpeech||now>=archivistSpeech.until)return;
+    const {x,y,text}=archivistSpeech,p=screenPosition(x+.5,y);
+    const maxWidth=Math.min(250,scene.width-24),lines=[];
+    let line='';
+    for(const word of text.split(' ')){
+      const next=line?line+' '+word:word;
+      if(line&&g.measureText(next).width>maxWidth){lines.push(line);line=word;}
+      else line=next;
+    }
+    if(line)lines.push(line);
+    const width=Math.max(...lines.map(line=>g.measureText(line).width))+12;
+    const height=lines.length*12+6;
+    const left=Math.max(4,Math.min(scene.width-width-4,p.x-width/2));
+    const top=Math.max(4,p.y-36-height);
+    g.fillStyle='#000b';g.fillRect(left,top,width,height);
+    g.fillStyle='#e5d17d';
+    lines.forEach((line,i)=>g.fillText(line,left+width/2,top+12+i*12));
+  }
   function draw(time) {
     const viewX=scene.width/TILE,viewY=scene.height/TILE;
     camera.x=Math.max(0,Math.min(WIDTH-viewX,player.drawX+.5-viewX/2));
@@ -434,6 +456,7 @@
     if(near&&state.light){
       const p=screenPosition(near.x+.5,near.y);g.fillStyle='#111a10e6';g.fillRect(p.x-9,p.y-15,18,12);g.fillStyle='#e0ca83';g.fillText('E',p.x,p.y-6);
     }
+    drawArchivistSpeech(now);
     g.textAlign='left';
     drawMiniMap();
   }
