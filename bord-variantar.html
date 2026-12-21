@@ -4,5 +4,5 @@
 <figure><canvas id="small" width="96" height="96"></canvas><figcaption>1. Small Table</figcaption><small>Biletet du sende</small></figure>
 <figure><canvas id="large" width="96" height="96"></canvas><figcaption>2. 00375–00378</figcaption><small>Eit breiare bord. Dei to originale bordpara vekslar i visinga.</small></figure>
 <figure><canvas id="book" width="96" height="96"></canvas><figcaption>3. 00523</figcaption><small>Bordet du meinte</small></figure>
-</div><p><a href="prototype-2.html?v=10">Til biblioteket →</a></p></main><script src="tibia-art.js?v=18"></script><script>
+</div><p><a href="prototype-2.html?v=10">Til biblioteket →</a></p></main><script src="tibia-art.js?v=19"></script><script>
 window.tibiaArtReady.then(()=>{const art=window.TibiaArt;function draw(time){for(const id of ['small','large','book']){const c=document.getElementById(id).getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,96,96);const wide=id==='large';c.drawImage(art.item(wide?(Math.floor(time/2400)%2?'longTableAlternate':'longTable'):id==='book'?'table':'desk'),wide?16:32,32);c.drawImage(art.item('tableBook'),wide?39:31,29,24,24);c.drawImage(art.item('candle',Math.floor(time/300)),wide?56:46,26,16,16)}requestAnimationFrame(draw)}requestAnimationFrame(draw);window.variantsReady=true});</script></html>

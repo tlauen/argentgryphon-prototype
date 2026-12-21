@@ -8,11 +8,28 @@
   const mapCanvas = $('minimap');
   const mapContext = mapCanvas.getContext('2d');
   const TILE = 32;
-  const WIDTH = 29;
-  const HEIGHT = 36;
-  const roomCentres = [28, 22, 16, 10, 4];
-  const map = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill(null));
-  const player = { x: 14, y: 33, drawX: 14, drawY: 33, facing: 'north', moving: false };
+  const customPreview=new URLSearchParams(location.search).get('map')==='bygg';
+  let previewError='';
+  const mapData=(()=>{
+    if(!customPreview)return ArchiveMap.createDefault();
+    try{
+      const saved=localStorage.getItem(ArchiveMapFile.previewKey);
+      if(!saved)throw Error('Opne byggjesida og trykk «Prøv huset» først.');
+      const map=ArchiveMapFile.validate(JSON.parse(saved));
+      if(!ArchiveMapFile.canStart(map))throw Error('Startstaden i kartet må stå på eit ledig golvfelt.');
+      return map;
+    }catch(error){previewError=error.message;return ArchiveMap.createDefault();}
+  })();
+  if(customPreview){
+    const banner=document.createElement('p');banner.className='builder-preview';
+    banner.append(document.createTextNode(previewError?'Kartet kunne ikkje opnast: '+previewError+' Det opphavlege huset er vist. ':'Du prøver huset ditt. '));
+    const back=document.createElement('a');back.href='builder.html';back.textContent='← Tilbake til bygging';banner.append(back);
+    document.getElementById('experience').before(banner);
+  }
+  const WIDTH=mapData.width,HEIGHT=mapData.height;
+  const roomCentres=ArchiveMap.roomCentres;
+  const map=mapData.cells;
+  const player = { x: mapData.spawn.x, y: mapData.spawn.y, drawX: mapData.spawn.x, drawY: mapData.spawn.y, facing: 'north', moving: false };
   const camera = { x: 0, y: 0 };
   const keys = new Set();
   let art = null;
@@ -33,61 +50,13 @@
   function tile(x, y) {
     return map[y]?.[x] || null;
   }
-  function setTile(x, y, kind, extra = {}) {
-    if (x >= 0 && y >= 0 && x < WIDTH && y < HEIGHT) map[y][x] = { kind, ...extra };
-  }
-  function requiredRank(section, wing) {
-    if (section === 0) return null;
-    if (section === 1) return 'companion';
-    if (wing === 'left') return ['','', 'illuminated', 'lorekeeper', 'oathsworn'][section];
-    return ['', '', 'chevalier', 'silverheart', 'warden'][section];
-  }
-  function buildMap() {
-    // Central aisle and five paired rooms. Metadata stays on the floor and walls
-    // so their catalogue, trim and decorations follow the same room definition.
-    for(let y=0;y<HEIGHT;y++)for(let x=10;x<=18;x++){
-      setTile(x,y,x===10||x===18||y===0||y===HEIGHT-1?'wall':'floor');
-    }
-    roomCentres.forEach((cy,section)=>{
-      for(const wing of ['left','right']){
-        const start=wing==='left'?1:18,end=wing==='left'?10:27;
-        for(let y=cy-3;y<=cy+3;y++)for(let x=start;x<=end;x++){
-          const wall=x===start||x===end||y===cy-3||y===cy+3;
-          setTile(x,y,wall?'wall':'floor',{section,wing});
-        }
-        const gateX=wing==='left'?10:18;
-        setTile(gateX,cy,'gate',{section,wing,rank:requiredRank(section,wing)});
-        // Two continuous south-facing bookcase rows, with native left/middle/right ends.
-        for(const y of [cy-2,cy+2])for(let x=start+2;x<end-1;x++){
-          setTile(x,y,'shelf',{section,wing});
-        }
-        setTile(start+4,cy,'desk',{section,wing});
-        setTile(start+4,cy+1,'chair',{section,wing});
-        setTile(wing==='left'?start+1:end-1,cy+1,'plant',{section,wing});
-        // Both wall sprites are two tiles tall and anchored at the bottom.
-        // Keep their entire visible faces north/south of the doorway.
-        tile(gateX,cy-1).board={section,wing,rank:requiredRank(section,wing)};
-        tile(gateX,cy+2).lampArt='wallLampEast';
-      }
-    });
-    for(const y of [25,19,13,7])for(const x of [11,17])setTile(x,y,'standingLight');
-    setTile(14,30,'lectern',{section:0,wing:'left'});
-    setTile(16,32,'archivist');
-    for(const x of [12,17])setTile(x,32,'shieldTable');
-    setTile(12,33,'plant');setTile(16,33,'plant');
-    for(const [x,y]of [[13,1],[14,1],[13,2]])setTile(x,y,'statuePart');
-    setTile(14,2,'statue');
-    // Four wall ornaments in total, spaced along the hall rather than at every door.
-    for(const [x,y,name]of [[10,25,'wallHangingEast'],[19,19,'banner'],[10,13,'wallHangingSouth'],[19,7,'banner']]){
-      tile(x,y).wallArt=name;
-    }
-  }
+  const requiredRank=ArchiveMap.requiredRank;
   function gateOpen(t) {
     return t?.kind === 'gate' && canEnter(t.rank);
   }
   function walkable(x, y) {
     const t = tile(x, y);
-    return t && (t.kind === 'floor' || t.kind === 'chair' || gateOpen(t));
+    return t && t.ground!=='void' && (t.kind === 'floor' || t.kind === 'chair' || gateOpen(t));
   }
   function interactive(t) {
     return t && (Boolean(t.board)||['shelf','desk','lectern','gate','archivist'].includes(t.kind));
@@ -171,7 +140,7 @@
     return true;
   }
   function syncLocation() {
-    currentRoom = roomCentres.reduce((best, y, i) => Math.abs(y - player.y) < Math.abs(roomCentres[best] - player.y) ? i : best, 0);
+    currentRoom = customPreview ? (tile(player.x,player.y)?.section??0) : roomCentres.reduce((best, y, i) => Math.abs(y - player.y) < Math.abs(roomCentres[best] - player.y) ? i : best, 0);
     state.target = sections[currentRoom].z;
     updateUI();
   }
@@ -192,8 +161,11 @@
       lastRole = state.role;
       route = [];
       pendingInspection = null;
+      if(customPreview&&!walkable(player.x,player.y)){
+        player.x=mapData.spawn.x;player.y=mapData.spawn.y;player.drawX=player.x;player.drawY=player.y;
+      }
       // A rank change cannot leave a visitor trapped inside a newly sealed room.
-      if (player.x < 11 || player.x > 17) {
+      if (!customPreview && (player.x < 11 || player.x > 17)) {
         const wing = player.x < 11 ? 'left' : 'right';
         if (!canEnter(requiredRank(currentRoom, wing))) {
           player.x = 14;
@@ -318,82 +290,21 @@
   function screenPosition(x,y) {
     return {x:Math.round((x-camera.x)*TILE),y:Math.round((y-camera.y)*TILE)};
   }
-  function roomFloorAt(x,y,t) {
-    if(!t.wing)return null;
-    const start=t.wing==='left'?1:18,end=t.wing==='left'?10:27,cy=roomCentres[t.section];
-    if(x<=start||x>=end||y<=cy-3||y>=cy+3)return null;
-    const west=x===start+1,east=x===end-1,north=y===cy-2,south=y===cy+2;
-    const edge=north?(west?'NW':east?'NE':'North'):south?(west?'SW':east?'SE':'South'):west?'West':east?'East':'Centre';
-    return 'roomFloor'+edge;
-  }
-  function groundSpriteAt(x,y,t) {
-    // Native walls extend north and west of their anchor. Their exposed base
-    // belongs to the room on the inside; the outer south/east bases are outdoors.
-    if(y===0||y===HEIGHT-1||(t.wing&&(x===27||(y===31&&(x<10||x>18)))))return 'void';
-    const roomFloor=roomFloorAt(x,y,t);
-    if(roomFloor)return roomFloor;
-    if(t.wing&&t.kind==='wall'&&x!==10&&x!==18)return 'roomFloorCentre';
-    return (x+y)%2===0?'floorLight':'floorDark';
-  }
-  function drawGround(x,y,t) {
-    const p=screenPosition(x,y),ground=groundSpriteAt(x,y,t);
-    g.drawImage(art.item(ground,0,x,y),p.x,p.y);
-    if(x>=13&&x<=15&&y>=1&&y<=34){
-      const edge=x===13?'Left':x===15?'Right':'';
-      const name=y===1?'carpetTop'+edge:y===34?'carpetBottom'+edge:x===14?'carpetCentre':'carpet'+edge;
-      g.drawImage(art.item(name),p.x,p.y);
-    }
-  }
-  function wallSpriteAt(x,y) {
-    const joined=(x,y)=>['wall','gate'].includes(tile(x,y)?.kind);
-    const north=joined(x,y-1),south=joined(x,y+1),east=joined(x+1,y),west=joined(x-1,y);
-    // A south-west terminus has no western arm. A T-join opening east keeps its
-    // vertical face; the next horizontal tile supplies the eastward connection.
-    if(north&&east&&!west&&!south)return 'wallVertical';
-    if(north&&south&&east&&!west)return 'wallVertical';
-    return (north||south)&&(east||west)?'wallCorner':north||south?'wallVertical':'wallHorizontal';
-  }
-  function drawNative(name, p, frame = 0) {
-    const sprite = art.item(name, frame);
-    // The bottom-right 32 px cell is the object's map anchor in the original art.
-    g.drawImage(sprite, p.x - (sprite.width - TILE), p.y - (sprite.height - TILE));
-  }
-  function drawObject(x, y, t, time) {
-    const p = screenPosition(x, y);
-    if(t.kind==='wall'){
-      drawNative(wallSpriteAt(x,y),p);
-      if(t.wallArt)drawNative(t.wallArt,p);
-      if(t.board)drawNative('roomBoard',p);
-      if(t.lampArt)drawNative(t.lampArt,p,reduceMotion?0:Math.floor(time/240));
-    } else if(t.kind==='shelf'){
-      const left=tile(x-1,y)?.kind==='shelf',right=tile(x+1,y)?.kind==='shelf';
-      drawNative(!left?'shelfLeft':!right?'shelfRight':'shelfMiddle',p);
-    } else if (t.kind === 'desk' || t.kind === 'lectern') {
-      drawNative('table', p);
-      g.drawImage(art.item(t.kind==='lectern'?'hallBook':'tableBook'),p.x-1,p.y-3,24,24);
-      g.drawImage(art.item('candle',reduceMotion?0:Math.floor(time/300)),p.x+14,p.y-6,16,16);
-    } else if(t.kind==='shieldTable'){
-      drawNative('table',p);
-      drawNative('gryphonShield',{x:p.x,y:p.y-14});
-    } else if (t.kind === 'chair') drawNative('chair', p);
-    else if (t.kind === 'plant') {
-      g.drawImage(art.item('pot'), p.x + 3, p.y + 8, 26, 26);
-      g.drawImage(art.item('plant'), p.x, p.y - 8);
-    } else if (t.kind === 'banner') drawNative('banner', p);
-    else if (t.kind === 'statue') drawNative('statue', p);
-    else if(t.kind==='standingLight')drawNative('standingLight',p);
-    else if (t.kind === 'gate') drawNative(gateOpen(t) ? 'gateOpen' : 'gateClosed', p);
-    else if (t.kind === 'archivist') drawCharacter(g, p.x, p.y - 6, 'south', true);
-  }
+  let worldRenderer;
+  const groundSpriteAt=(x,y,t)=>ArchiveMap.groundAt(map,x,y,t);
+  const wallSpriteAt=(x,y)=>ArchiveMap.wallSprite(map,x,y);
+  const drawGround=(x,y,t)=>worldRenderer.drawGround(x,y,t);
+  const drawObject=(x,y,t,time)=>worldRenderer.drawObject(x,y,t,time);
   function drawMiniMap() {
-    const c=mapContext;c.clearRect(0,0,145,180);c.fillStyle='#10180f';c.fillRect(0,0,145,180);
+    const c=mapContext,scale=Math.min(145/WIDTH,180/HEIGHT);
+    c.clearRect(0,0,145,180);c.fillStyle='#10180f';c.fillRect(0,0,145,180);
     for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){
       const t=tile(x,y);if(!t)continue;
       c.fillStyle=t.kind==='wall'?'#343f2e':t.kind==='shelf'?'#627049':t.kind==='gate'?(gateOpen(t)?'#91a66e':'#b5894e'):'#4b573d';
-      c.fillRect(x*5,y*5,4,4);
+      c.fillRect(x*scale,y*scale,Math.max(1,scale-1),Math.max(1,scale-1));
     }
-    c.fillStyle='#e9d593';c.fillRect(player.x*5-1,player.y*5-1,6,6);
-    c.fillStyle='#faf1cb';c.fillRect(player.x*5,player.y*5,3,3);
+    c.fillStyle='#e9d593';c.fillRect(player.x*scale-1,player.y*scale-1,scale+1,scale+1);
+    c.fillStyle='#faf1cb';c.fillRect(player.x*scale,player.y*scale,Math.max(1,scale-2),Math.max(1,scale-2));
   }
   function drawArchivistSpeech(now) {
     if(!archivistSpeech||now>=archivistSpeech.until)return;
@@ -486,11 +397,12 @@
     $('interact').querySelector('span').textContent=describe(nearestObject());
     draw(now);
   }
-  buildMap();resize();syncLocation();
+  resize();syncLocation();
   new ResizeObserver(resize).observe(scene.parentElement);
   scene.setAttribute('aria-busy', 'true');
   window.tibiaArtReady.then(loaded => {
     art = loaded;
+    worldRenderer=ArchiveMap.createRenderer(art,g,map,screenPosition,gateOpen,reduceMotion);
     drawPortrait();
     document.body.dataset.artReady = 'true';
     scene.setAttribute('aria-busy', 'false');

@@ -776,6 +776,21 @@
       "sprites": [
         296
       ]
+    },
+    "chairSouth": {
+      "sourceItem": 2360,
+      "dimensions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        521
+      ]
     }
   },
   "outfits": {
@@ -965,7 +980,8 @@
     "00514.png": "6fa9cf914ff99b36112a49e1f0634a713cdbb55e9fc8f886ee5b6a55512a166e",
     "00522.png": "4378c4c63722f15ecaa4df836b638fde84e65a62bc17c9fb98d852b5f2e6e0ab",
     "00523.png": "0b281616fa14a955b818b895e771f54f125b948de23bc62ea097db967eaf45c4",
-    "00296.png": "920a62f43679d6c83088835b63a1d3fdfe397d2777374a9087cd8f4bcc2483f5"
+    "00296.png": "920a62f43679d6c83088835b63a1d3fdfe397d2777374a9087cd8f4bcc2483f5",
+    "00521.png": "6e2ec148581d2ed3204369c68c48c463a8336e0bfab16a56305c3464acecbdb2"
   },
   "atlas": {
     "file": "assets/tibia/atlas.png",
@@ -1012,6 +1028,7 @@
       395,
       396,
       514,
+      521,
       522,
       523,
       531,

@@ -170,7 +170,7 @@ has a separate regression test, `npm test`.
 
 ## User-selected Tibia art
 
-Prototype 02 uses 91 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
+Prototype 02 uses 114 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
 The original PNGs are copied unchanged and remain in `assets/tibia/`, with source-file
 SHA-256 values in `data/tibia-art.json`. Only the selected files are included, rather
 than the entire sprite collection.
@@ -178,8 +178,8 @@ than the entire sprite collection.
 - Floors: `00208.png` and `00209.png`, laid in a checkerboard; the red carpet is
   restored along the central aisle.
 - Walls: the older white plaster and brown timber set (`00053`–`00068`, selected parts).
-- Bookcases: the older, coarsely pixelled wooden case (`03223`, `03224`, `03227`, `03230`),
-  finished with the native south-end pieces (`03176`, `03229`, source item 2440).
+- Bookcases: the south-facing `03166`–`03175` family, assembled from native left,
+  middle and right sections.
 - Traveller: the original standing outfit and four directional colour masks. The standing
   pose is used throughout movement; position changes by whole tiles without a walking
   animation.
@@ -255,3 +255,36 @@ south, on both sides of the hall. No other boards or wall lamps are placed.
 The hall reading table uses book `01220`; room tables retain `00514`. Ground
 beneath the room-side wall bases matches the yellow room floor. Exposed outer
 south/east wall bases and the exterior use void instead of hall checkerboard.
+
+## Bygg ditt eige hus
+
+Opne `builder.html`, eller vel **Bygg huset** i prototype 2. Byggjaren opnar det
+opphavlege huset første gong og den lokale kladden din ved neste besøk.
+
+1. Vel grafikk frå paletten og trykk eller dra over rutene. Golv og teppe er eit
+   eige lag; du kan endre golvet utan å fjerne møblar eller veggar. Gult golv og
+   teppe har automatiske kantar. For gult golv kan du òg velje kantdelane sjølv.
+2. Bruk **Flytt** for å dra ein ting, eller trykk på tingen og deretter ei ledig
+   rute. **Fjern ting** beheld golvet. Statuen flyttar/fjernar alle fire rutene sine.
+3. Vel **Personar og start** for å flytte startstaden eller mannen i svart kappe.
+   Tavler, lamper og banner blir plasserte på eksisterande veggar.
+4. Under **Rom og tilgang** vel du samling, side og tilgang for nye dører og
+   bokhyller. Tilgang er framleis berre ei demonstrering av roller, ikkje Discord.
+5. **Prøv huset** opnar kladden i ei ny fane. Den vanlege prototypen er uendra.
+   **Last ned kart** gir ei JSON-fil du kan sende vidare; **Opne kartfil** les henne
+   inn att. Import, tømming og henting av originalhuset kan angrast.
+
+Kladden blir lagra etter kvar handling i `localStorage` i denne nettlesaren.
+Nedlasting gir ei eiga kopi du kan ta vare på eller opne på ei anna maskin. Ingen
+endringar blir sende til ein server eller skrivne til GitHub. På mobil bruker du
+**Dra kartet** for å sveipe utsnittet og storleikveljaren for å zoome.
+
+`library-map.js` byggjer originalkartet og teiknar spritane for både spelet og
+byggjaren. `map-file.js` validerer kartformatet `argent-library-map`, utgåve 1, med
+separate golv, teppe, ting, veggpynt og startstad. Importerte kart kan berre vise til
+kjende ressursar og samlingsmetadata; dei inneheld ikkje kode eller boktekstar.
+Standardkartet er 29 × 36 ruter, og import støttar opptil 64 × 64.
+
+`npm run test:builder` testar teikning, angre/gjer om, flytting, golv under møblar,
+startstad, tilgang i eiga førehandsvising, uendra offentleg prototype, nedlasting
+og import, ugyldige filer, lagring ved ny lasting, statuar, nullstilling og mobil.

@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node tests/browser.cjs",
     "test:tiles": "node tests/tiles.cjs",
-    "build:atlas": "node scripts/build-sprite-atlas.cjs"
+    "build:atlas": "node scripts/build-sprite-atlas.cjs",
+    "test:builder": "node tests/builder.cjs"
   },
   "devDependencies": {
     "playwright": "1.66.1"
