@@ -240,3 +240,7 @@ Reading tables use the supplied Small Table image unchanged, with book `00514`
 in place of the paper and the animated candle. `bord-variantar.html` compares that
 table, both native `00375`–`00378` table pairs, and the book alone at the same scale.
 The larger-looking table has not replaced the selected Small Table in the game.
+
+The current table experiment uses sprite `00514` as the base, as requested, with
+a 24 px book on top (previously 12 px). The comparison page preserves the earlier
+three variants for reference.
