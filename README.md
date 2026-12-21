@@ -232,7 +232,7 @@ controls directly below the game view. Layout checks cover 768, 820, 1024 and 14
 ## Room furnishings and table comparison
 
 Room floors use `02173`–`02181`, with separate edge and corner pieces. Southwest
-wall ends use the original corner. Four hall decorations combine the requested
+wall ends retain a full vertical wall; the neighbouring horizontal wall closes the corner. Four hall decorations combine the requested
 banner and wall-hanging families. Chalkboards `02964`/`02965` open a catalogue for
 the room beside them. The stationary archivist uses `03606`, away from the door.
 
@@ -250,3 +250,7 @@ south of each reading table. The previous green chair sprite is removed.
 
 Every doorway has one room-catalogue board to its north and one wall lamp to its
 south, on both sides of the hall. No other boards or wall lamps are placed.
+
+The hall reading table uses book `01220`; room tables retain `00514`. Ground
+beneath the room-side wall bases matches the yellow room floor. Exposed outer
+south/east wall bases and the exterior use void instead of hall checkerboard.

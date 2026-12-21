@@ -399,24 +399,6 @@
         2534
       ]
     },
-    "wallSouthWest": {
-      "sourceItem": 1283,
-      "dimensions": [
-        2,
-        2,
-        1,
-        1,
-        1,
-        1,
-        1
-      ],
-      "sprites": [
-        64,
-        63,
-        62,
-        61
-      ]
-    },
     "shelfLeft": {
       "sourceItem": 2435,
       "dimensions": [
@@ -764,6 +746,21 @@
       "sprites": [
         523
       ]
+    },
+    "hallBook": {
+      "sourceItem": 2821,
+      "dimensions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        1220
+      ]
     }
   },
   "outfits": {
@@ -851,10 +848,6 @@
     "00058.png": "6e3f8838876641586a199913044e05ca2d15625631f684c505ee127a4e4735c3",
     "00059.png": "577f89be62904f9d6e2e78527ffa5d4e07cf9a68d14a57a5e3a90135186ea989",
     "00060.png": "c0462710e7b5fbb1bfbe3048de7bf9f25f6b5c7860d527af18fd96ae945550e2",
-    "00061.png": "95575ee65fb00b8a5f8d336473443938f835338adccc1e6b2eb8ed0ed7acfc77",
-    "00062.png": "f5e228bdb88741b1a283c564f787971e2ab3d48884a0ba9da49e86f78d5163c9",
-    "00063.png": "fc11d901631d3413c8940cc710042dbae6be968a452a9f53012a3de7cd5eaa7f",
-    "00064.png": "5ec77ec54433b81cc0f978fe87ce2c62f8a3833d008290a88b021490b57741db",
     "00065.png": "5791c2e654495896d23f3164009b9294c4b647937df1d5ff2a1dde41a7a182c5",
     "00066.png": "31e2422f6d95c2757a4782f8bb073fa9de184913b029a5de46c71df3b31b68f7",
     "00067.png": "440587961b4ac7d5ee8398b78eca9054ec7a46765aeb88719e203702504fa457",
@@ -973,10 +966,6 @@
       58,
       59,
       60,
-      61,
-      62,
-      63,
-      64,
       65,
       66,
       67,

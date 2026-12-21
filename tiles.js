@@ -322,9 +322,18 @@
     const edge=north?(west?'NW':east?'NE':'North'):south?(west?'SW':east?'SE':'South'):west?'West':east?'East':'Centre';
     return 'roomFloor'+edge;
   }
+  function groundSpriteAt(x,y,t) {
+    // Native walls extend north and west of their anchor. Their exposed base
+    // belongs to the room on the inside; the outer south/east bases are outdoors.
+    if(y===0||y===HEIGHT-1||(t.wing&&(x===27||(y===31&&(x<10||x>18)))))return 'void';
+    const roomFloor=roomFloorAt(x,y,t);
+    if(roomFloor)return roomFloor;
+    if(t.wing&&t.kind==='wall'&&x!==10&&x!==18)return 'roomFloorCentre';
+    return (x+y)%2===0?'floorLight':'floorDark';
+  }
   function drawGround(x,y,t) {
-    const p=screenPosition(x,y),roomFloor=roomFloorAt(x,y,t);
-    g.drawImage(art.item(roomFloor||((x+y)%2===0?'floorLight':'floorDark')),p.x,p.y);
+    const p=screenPosition(x,y),ground=groundSpriteAt(x,y,t);
+    g.drawImage(art.item(ground,0,x,y),p.x,p.y);
     if(x>=13&&x<=15&&y>=1&&y<=34){
       const edge=x===13?'Left':x===15?'Right':'';
       const name=y===1?'carpetTop'+edge:y===34?'carpetBottom'+edge:x===14?'carpetCentre':'carpet'+edge;
@@ -336,7 +345,7 @@
     const north=joined(x,y-1),south=joined(x,y+1),east=joined(x+1,y),west=joined(x-1,y);
     // A south-west terminus has no western arm. A T-join opening east keeps its
     // vertical face; the next horizontal tile supplies the eastward connection.
-    if(north&&east&&!west&&!south)return 'wallSouthWest';
+    if(north&&east&&!west&&!south)return 'wallVertical';
     if(north&&south&&east&&!west)return 'wallVertical';
     return (north||south)&&(east||west)?'wallCorner':north||south?'wallVertical':'wallHorizontal';
   }
@@ -357,7 +366,7 @@
       drawNative(!left?'shelfLeft':!right?'shelfRight':'shelfMiddle',p);
     } else if (t.kind === 'desk' || t.kind === 'lectern') {
       drawNative('table', p);
-      g.drawImage(art.item('tableBook'),p.x-1,p.y-3,24,24);
+      g.drawImage(art.item(t.kind==='lectern'?'hallBook':'tableBook'),p.x-1,p.y-3,24,24);
       g.drawImage(art.item('candle',reduceMotion?0:Math.floor(time/300)),p.x+14,p.y-6,16,16);
     } else if (t.kind === 'chair') drawNative('chair', p);
     else if (t.kind === 'plant') {
@@ -471,6 +480,6 @@
     get position(){return {x:player.x,y:player.y}},
     get camera(){return {...camera}},
     get moving(){return player.moving||route.length>0},
-    inspectCell(x,y){const t=tile(x,y);return t?{...t,walkable:Boolean(walkable(x,y)),wallSprite:t.kind==='wall'?wallSpriteAt(x,y):null,floorSprite:roomFloorAt(x,y,t)}:null}
+    inspectCell(x,y){const t=tile(x,y);return t?{...t,walkable:Boolean(walkable(x,y)),wallSprite:t.kind==='wall'?wallSpriteAt(x,y):null,floorSprite:groundSpriteAt(x,y,t)}:null}
   });
 })();

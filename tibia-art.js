@@ -2,7 +2,7 @@
 /* Load only the selected, unchanged PNGs supplied by the user. Native multi-tile
    objects are assembled bottom-right first, in their original 32 px coordinates. */
 window.tibiaArtReady = (async () => {
-  const revision = '10';
+  const revision = '14';
   const response = await fetch('data/tibia-art.json?v=' + revision);
   if (!response.ok) throw new Error('Tibia sprite manifest could not be loaded.');
   const manifest = await response.json();
