@@ -2,7 +2,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
 const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\/?$/,'/');
 (async()=>{
   const browser=await chromium.launch({...(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH}:{}),headless:true});
-  const p=await browser.newPage({viewport:{width:1372,height:900},reducedMotion:'reduce'});await p.goto(base+'prototype-2.html');await p.waitForFunction(()=>document.body.dataset.artReady==='true');await p.locator('#start-light').click();
+  const p=await browser.newPage({viewport:{width:1372,height:900},reducedMotion:'reduce'});await p.goto(base+'prototype-2.html');await p.waitForFunction(()=>document.body.dataset.artReady==='true');await p.locator('#light').click();
   // Both banner directions fit their wall face, and neighbouring wall tiles are
   // complete before their decorations are drawn.
   const positions=await p.evaluate(()=>{
@@ -37,7 +37,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
       localStorage.setItem('argent-library-preview-v1',JSON.stringify(map));
     },source);
     if(source==='candle')await context.route('**/data/default-map.json*',route=>route.abort());
-    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'prototype-2.html?map=bygg');try{await page.waitForFunction(()=>document.body.dataset.artReady==='true')}catch(error){console.error(source,errors,await page.evaluate(()=>({data:{...document.body.dataset},status:document.getElementById('start-status').textContent,fonts:document.fonts.status})));throw error}await page.locator('#start-light').click();await page.locator('#light').click();await page.waitForTimeout(120);
+    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'prototype-2.html?map=bygg');try{await page.waitForFunction(()=>document.body.dataset.artReady==='true')}catch(error){console.error(source,errors,await page.evaluate(()=>({data:{...document.body.dataset},status:document.getElementById('start-status').textContent,fonts:document.fonts.status})));throw error}await page.locator('#light').click();await page.locator('#light').click();await page.waitForTimeout(120);
     readings[source]=await page.evaluate(()=>{const c=document.getElementById('scene'),cam=libraryWorld.camera,x=Math.round((3.5-cam.x)*32),y=Math.round((4.5-cam.y)*32);const pixels=c.getContext('2d').getImageData(x-3,y-3,6,6).data;let sum=0;for(let i=0;i<pixels.length;i+=4)sum+=(pixels[i]+pixels[i+1]+pixels[i+2])/3;return sum/(pixels.length/4)});
     if(source!=='none')assert.ok(readings[source]>readings.none+3,source+' illuminates nearby floor with Utevo lux off: '+JSON.stringify(readings));
     await context.close();

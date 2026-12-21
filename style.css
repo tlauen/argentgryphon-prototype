@@ -8,3 +8,12 @@
 @media(max-width:740px){.pixel-book{width:48px;height:48px;min-width:48px}}
 .prototype-switch{display:flex;align-items:center;border:1px solid #4a503b;padding:3px;gap:3px}.prototype-switch a{text-decoration:none;padding:8px 10px;font:10px monospace;color:#a3ac91}.prototype-switch a span{font:13px Garamond;margin-left:6px}.prototype-switch a[aria-current=page]{background:#4e563244;color:#d4ca9a}.prototype-switch a:hover{background:#4e563222}
 @media(max-width:740px){.header-right{gap:7px}.prototype-switch a{padding:7px}.prototype-switch a span{display:none}.header-right #help-open{font-size:0}.header-right #help-open span{font-size:16px;margin:0}}
+
+/* Centre the first-person entrance action within the game, at every size. */
+body:not([data-view=tiles]) #dark-message{inset:0;display:grid;place-items:center;pointer-events:none;transform:none;padding:20px}
+body:not([data-view=tiles]) #dark-message[hidden]{display:none}
+.entrance-card{position:relative;width:min(100%,310px);pointer-events:auto}
+.entrance-card p{position:absolute;bottom:100%;left:0;right:0;margin:0 0 16px;text-shadow:0 2px 5px #000}
+.entrance-light{display:flex;align-items:center;justify-content:center;gap:15px;width:100%;min-height:89px;padding:15px;color:#fff1bb;background:linear-gradient(#626332,#454c26);border:2px solid #e3cd81;box-shadow:0 0 25px #cdb75b2b;font-size:29px;text-align:left}
+.entrance-light img{width:48px;height:48px;image-rendering:pixelated}
+.entrance-light small{display:block;font:10px/1.6 monospace;letter-spacing:1px;color:#eee1a9;margin-top:5px}

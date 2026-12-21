@@ -3,7 +3,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
 (async()=>{
   const b=await chromium.launch({...(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH}:{}),headless:true});
   for(const [width,height]of [[1372,760],[1920,1080],[2744,1404],[390,844]]){
-    const p=await b.newPage({viewport:{width,height}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'prototype-2.html');await p.waitForFunction(()=>document.body.dataset.artReady==='true');await p.locator('#start-light').click();
+    const p=await b.newPage({viewport:{width,height}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'prototype-2.html');await p.waitForFunction(()=>document.body.dataset.artReady==='true');await p.locator('#light').click();
     const geometry=()=>p.locator('#scene').evaluate(c=>{const r=c.getBoundingClientRect();return [c.width,c.height,r.width,r.height]});const before=await geometry();
     if(width>740)assert.ok(before[2]/before[3]<=1.81,'desktop game window avoids a panoramic strip');
     await p.keyboard.press('w');await p.keyboard.press('w');await p.waitForTimeout(120);assert.deepEqual(await geometry(),before,'walking and changed interaction labels cannot resize the scene');

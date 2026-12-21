@@ -3,7 +3,7 @@
    Public source data is preserved in data/library.json. Private books are metadata stubs. */
 const $ = id => document.getElementById(id);
 const tileMode = document.body.dataset.view === 'tiles';
-const state = { started:false, light:false, brightness:0, position:1.5, target:1.5, role:'visitor', section:0, books:[], ranks:[], collection:null, wing:null, room:null, book:null, chapter:0 };
+const state = { started:tileMode, light:false, brightness:0, position:1.5, target:1.5, role:'visitor', section:0, books:[], ranks:[], collection:null, wing:null, room:null, book:null, chapter:0 };
 const sections = [
   {name:'The Open Shelves', subtitle:'STORIES FOR EVERY TRAVELLER', rank:null, z:3.5, mark:'♧', desc:'Legends, poetry and chronicles. These shelves are open to every traveller.'},
   {name:'The Companions’ Hall', subtitle:'COMPANION', rank:'companion', z:8.5, mark:'⚑', desc:'The ordinances of the Order, kept beyond the first iron gate.'},
@@ -61,6 +61,7 @@ function updateUI() {
 function castLight(){state.light=!state.light;if(state.light){$('light-flash').classList.remove('cast');void $('light-flash').offsetWidth;$('light-flash').classList.add('cast')}updateUI()}
 function walk(amount){if(tileMode){document.dispatchEvent(new CustomEvent('archive:walk',{detail:amount}));return;}state.target=Math.max(1.5,Math.min(25,state.target+amount));updateUI()}
 $('light').addEventListener('click',castLight);
+if(!tileMode)$('start-light').addEventListener('click',()=>{if(!state.light)castLight();$('scene').focus({preventScroll:true})});
 $('forward').addEventListener('click',()=>walk(1.4));$('back').addEventListener('click',()=>walk(-1.4));
 $('role').addEventListener('change',e=>{state.role=e.target.value;updateUI()});
 $('catalogue').addEventListener('click',()=>openCollection(null));

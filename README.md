@@ -294,17 +294,19 @@ og import, ugyldige filer, lagring ved ny lasting, statuar, nullstilling og mobi
 
 ## First light and screen sizing
 
-Prototype 02 opens with a large **Utevo lux** start button in the centre of the
-game window. Clicking/tapping it or pressing **L** lights the archive and enables
-movement. The prompt stays gone when the light is later switched off. The normal
-light toggle remains next to the movement controls.
+Prototype 02 starts immediately by candlelight, with **Utevo lux** switched off.
+Movement and **Utani hur** are available as soon as the graphics load. Utevo lux
+remains an optional light toggle next to the movement controls.
+
+The first-person view has a large **Utevo lux** button centred inside the game
+window. The entrance prompt stays gone when the light is later switched off.
 
 `tiles.js` measures the available screen height and the control bar, including when
 fonts load or the window changes size. Canvas pixel dimensions vary with both the
 width and height of the display; they are no longer fixed at 384 or 640 pixels wide.
 Large views can include void beyond the map edges. Short screens use a compact
-control row. `npm run test:start` checks the centred prompt, activation, movement
-gating, light toggling, live resizing and viewport fit at seven screen sizes.
+control row. `npm run test:start` checks the centred first-person prompt, immediate dark Tibia entry,
+light toggling, live resizing and viewport fit at seven screen sizes.
 
 Byggjaren har eigne val for **Vegg · nord–sør**, **Vegg · aust–vest** og
 **Hjørnestolpe · nordvest** (native item 1283). Desse beheld den valde veggdelen
@@ -395,3 +397,5 @@ https://static.wikia.nocookie.net/tibia/images/d/dc/Haste.gif/revision/latest?cb
 Knappane er samla i ei eiga spellgruppe, med aktiv-status og «Utani hur!» over
 figuren ved aktivering. `npm run test:haste` kontrollerer ikon, aktivering, H,
 berøring, lys-uavhengigheit og målt fart med både tastar og klikkrute.
+
+The traveller sits 6 native pixels higher and 3 pixels left on chair tiles; the nameplate and spell speech follow the same offset.

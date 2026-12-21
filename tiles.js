@@ -179,11 +179,6 @@
     updateUI();
   }
   function refreshHUD() {
-    if(state.light&&!hasStarted){
-      hasStarted=true;route=[];keys.clear();$('haste').disabled=false;
-      $('dark-message').hidden=true;document.body.dataset.started='true';
-      if(document.activeElement===$('start-light'))scene.focus({preventScroll:true});
-    }
     $('place-label').textContent = player.x < 11 ? 'THE WESTERN COLLECTION' : player.x > 17 ? 'THE EASTERN COLLECTION' : currentRoom ? sections[currentRoom].name.toUpperCase() : 'THE OUTER ARCHIVE';
     $('traveller-location').textContent = sections[currentRoom].name;
     $('depth-label').textContent = 'FLOOR I · VANDURA';
@@ -191,7 +186,7 @@
     $('shelf-left').hidden = $('shelf-right').hidden = true;
     $('back').disabled = $('forward').disabled = false;
     $('interact').querySelector('span').textContent = describe(nearestObject());
-    $('scene-note').textContent = performance.now() < noticeUntil ? notice : state.light ? 'Tap the floor to walk · E to read nearby books' : 'The archive is dark. Cast Utevo lux to find your way.';
+    $('scene-note').textContent = performance.now() < noticeUntil ? notice : state.light ? 'Tap the floor to walk · E to read nearby books' : 'Tap the floor to walk · L for light · E to inspect';
     if (lastLight !== state.light) {
       if (state.light){spellSpokenText='Utevo lux!';spellSpokenUntil=performance.now()+2200;}
       lastLight = state.light;
@@ -447,7 +442,7 @@
     const seatLift=tile(Math.round(player.drawX),Math.round(player.drawY))?.kind==='chair'?6:0;
     objects.push({x:player.drawX,y:player.drawY,t:{kind:'player'}});
     worldRenderer.drawObjects(objects,time,o=>{
-      const p=screenPosition(o.x,o.y);drawCharacter(g,p.x,p.y-7-seatLift,player.facing);
+      const p=screenPosition(o.x,o.y);drawCharacter(g,p.x-(seatLift?3:0),p.y-7-seatLift,player.facing);
     });
     drawLighting(time);
     const near=nearestObject();
@@ -455,7 +450,7 @@
     // Nameplates and speech sit above the light mask, as in a classic RPG.
     g.font='bold 8px monospace';g.textAlign='center';
     const pp=screenPosition(player.drawX+.5,player.drawY);
-    pp.y-=seatLift;
+    pp.x-=seatLift?3:0;pp.y-=seatLift;
     g.fillStyle='#000b';g.fillRect(pp.x-27,pp.y-27,54,12);g.fillStyle='#c2d18d';g.fillText('Traveller',pp.x,pp.y-18);
     g.fillStyle='#192b18';g.fillRect(pp.x-14,pp.y-15,28,3);g.fillStyle='#83ad5d';g.fillRect(pp.x-13,pp.y-15,26,2);
     for(const o of objects)if(o.t.kind==='archivist'){
@@ -494,7 +489,7 @@
     player.drawY=stepFrom.y+(player.y-stepFrom.y)*progress;
     if(now-lastMoveAt>movementDuration+90)player.moving=false;
     if(!route.length&&pendingInspection&&progress===1){const object=pendingInspection;pendingInspection=null;inspect(object);}
-    $('scene-note').textContent=now<noticeUntil?notice:state.light?'Tap the floor to walk · E to read nearby books':'The archive is dark. Cast Utevo lux to find your way.';
+    $('scene-note').textContent=now<noticeUntil?notice:state.light?'Tap the floor to walk · E to read nearby books':'Tap the floor to walk · L for light · E to inspect';
     $('interact').querySelector('span').textContent=describe(nearestObject());
     draw(now);
   }
@@ -511,8 +506,8 @@
     resize(true);
     drawPortrait();
     document.body.dataset.artReady = 'true';
-    $('start-light').disabled=false;$('start-status').textContent='Click or tap to begin · or press L';
-    if(document.activeElement===document.body)$('start-light').focus({preventScroll:true});
+    hasStarted=true;state.started=true;$('haste').disabled=false;
+    $('dark-message').hidden=true;document.body.dataset.started='true';
     scene.setAttribute('aria-busy', 'false');
     requestAnimationFrame(frame);
   }).catch(error => {

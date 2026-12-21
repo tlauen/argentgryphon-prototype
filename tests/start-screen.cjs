@@ -12,26 +12,26 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
       const b=document.getElementById('start-light').getBoundingClientRect(),c=document.getElementById('scene'),r=c.getBoundingClientRect(),controls=document.querySelector('.control-bar').getBoundingClientRect();
       return {buttonX:b.x+b.width/2,buttonY:b.y+b.height/2,buttonTop:b.top,buttonBottom:b.bottom,sceneX:r.x+r.width/2,sceneY:r.y+r.height/2,sceneTop:r.top,sceneBottom:r.bottom,width:c.width,height:c.height,cssWidth:r.width,cssHeight:r.height,controlsBottom:controls.bottom,overflow:document.documentElement.scrollWidth>innerWidth};
     });
-    assert.ok(Math.abs(layout.buttonX-layout.sceneX)<2,JSON.stringify({width,height,...layout}));
-    assert.ok(Math.abs(layout.buttonY-layout.sceneY)<70,JSON.stringify({width,height,...layout}));
-    assert.ok(layout.buttonTop>=layout.sceneTop&&layout.buttonBottom<=layout.sceneBottom,'the start button stays inside the game window');
+    assert.equal(await page.locator('#dark-message').isVisible(),false);
+    assert.equal(await page.locator('#light').getAttribute('aria-pressed'),'false');
     assert.equal(layout.overflow,false);
     assert.ok(layout.controlsBottom<=height+2,JSON.stringify({width,height,...layout}));
     const scale=width<=740?1:1.5;
     assert.ok(Math.abs(layout.width-layout.cssWidth/scale)<1);
     assert.ok(Math.abs(layout.height-layout.cssHeight/scale)<1);
     dimensions.push([layout.width,layout.height]);
-    await page.keyboard.press('w');assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:14,y:33},'movement waits for the light/start action');
-    await page.screenshot({path:path.join(os.tmpdir(),'argent-start-'+width+'.png'),fullPage:false});
-    if(width===390){await page.keyboard.press('l')}else await page.locator('#start-light').click();
-    assert.equal(await page.locator('#dark-message').isVisible(),false);
-    assert.equal(await page.locator('#light').getAttribute('aria-pressed'),'true');
-    await page.keyboard.press('w');assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:14,y:32});
-    await page.locator('#light').click();assert.equal(await page.locator('#dark-message').isVisible(),false,'switching the light off does not restart onboarding');
+    await page.keyboard.press('w');assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:14,y:32},'movement works immediately by candlelight');
+    await page.locator('#light').click();assert.equal(await page.locator('#light').getAttribute('aria-pressed'),'true');
+    await page.locator('#light').click();assert.equal(await page.locator('#dark-message').isVisible(),false);
     await page.close();
   }
   assert.equal(new Set(dimensions.map(d=>d.join('x'))).size,dimensions.length,'each viewport gets its own pixel dimensions');
   const page=await browser.newPage({viewport:{width:1280,height:900}});await page.goto(base+'prototype-2.html');await page.waitForFunction(()=>document.body.dataset.artReady==='true');
   const before=await page.locator('#scene').evaluate(c=>[c.width,c.height]);await page.setViewportSize({width:1600,height:1000});await page.waitForTimeout(120);const after=await page.locator('#scene').evaluate(c=>[c.width,c.height]);assert.notDeepEqual(after,before,'resizing updates the pixel window');
-  assert.deepEqual(errors,[]);await browser.close();console.log('PASS: centred start action, keyboard activation, input gating, light toggle, adaptive pixel dimensions, live resizing and viewport fit at seven screen sizes');
+  for(const width of [390,1280]){
+    const first=await browser.newPage({viewport:{width,height:900}});await first.goto(base);await first.evaluate(()=>document.fonts.ready);
+    const delta=await first.evaluate(()=>{const b=document.getElementById('start-light').getBoundingClientRect(),r=document.getElementById('scene').getBoundingClientRect();return [Math.abs(b.x+b.width/2-r.x-r.width/2),Math.abs(b.y+b.height/2-r.y-r.height/2)]});assert.ok(delta.every(n=>n<2),'first-person start is centred on the game');
+    await first.locator('#start-light').click();assert.equal(await first.locator('#dark-message').isVisible(),false);await first.locator('#light').click();assert.equal(await first.locator('#dark-message').isVisible(),false);await first.close();
+  }
+  assert.deepEqual(errors,[]);await browser.close();console.log('PASS: centred first-person start, immediate dark Tibia entry, light toggle, adaptive pixel dimensions, live resizing and viewport fit at seven screen sizes');
 })();

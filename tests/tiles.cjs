@@ -23,7 +23,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
 
   assert.equal(await page.locator('#light').getAttribute('aria-pressed'),'false');
   await page.screenshot({path:path.join(screenshotDir,'argent-tiles-dark.png'),fullPage:true});
-  await page.locator('#start-light').click();await page.waitForTimeout(1000);
+  await page.locator('#light').click();await page.waitForTimeout(1000);
   assert.equal(await page.locator('#light').getAttribute('aria-pressed'),'true');
   await page.keyboard.press('w');assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:14,y:32});
   await page.keyboard.press('w');assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:14,y:31});
@@ -91,7 +91,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   const touch=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   touch.on('pageerror',e=>errors.push(e.message));touch.on('requestfailed',r=>failed.push(r.url()));
   await touch.goto(base+'prototype-2.html');await touch.waitForFunction(()=>window.libraryWorld&&document.body.dataset.artReady==='true'&&document.getElementById('library-status').textContent.startsWith('13 OPEN'));
-  await touch.locator('#start-light').tap();await touch.locator('#forward').tap();
+  await touch.locator('#light').tap();await touch.locator('#forward').tap();
   assert.deepEqual(await touch.evaluate(()=>libraryWorld.position),{x:14,y:32});
   assert.equal(await touch.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await touch.locator('#catalogue').tap();await touch.locator('#search').fill('Gray Butchers');await touch.locator('.book-card').tap();
