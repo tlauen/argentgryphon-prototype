@@ -443,9 +443,11 @@
     for(const point of route){const p=screenPosition(point.x,point.y);box(g,p.x+14,p.y+14,3,3,'#d4bf7766')}
     const objects=[];
     for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){const t=tile(x,y);if(t&&t.kind!=='floor')objects.push({x,y,t})}
+    // Raise the traveller onto the seat, without changing collision or depth order.
+    const seatLift=tile(Math.round(player.drawX),Math.round(player.drawY))?.kind==='chair'?6:0;
     objects.push({x:player.drawX,y:player.drawY,t:{kind:'player'}});
     worldRenderer.drawObjects(objects,time,o=>{
-      const p=screenPosition(o.x,o.y);drawCharacter(g,p.x,p.y-7,player.facing);
+      const p=screenPosition(o.x,o.y);drawCharacter(g,p.x,p.y-7-seatLift,player.facing);
     });
     drawLighting(time);
     const near=nearestObject();
@@ -453,6 +455,7 @@
     // Nameplates and speech sit above the light mask, as in a classic RPG.
     g.font='bold 8px monospace';g.textAlign='center';
     const pp=screenPosition(player.drawX+.5,player.drawY);
+    pp.y-=seatLift;
     g.fillStyle='#000b';g.fillRect(pp.x-27,pp.y-27,54,12);g.fillStyle='#c2d18d';g.fillText('Traveller',pp.x,pp.y-18);
     g.fillStyle='#192b18';g.fillRect(pp.x-14,pp.y-15,28,3);g.fillStyle='#83ad5d';g.fillRect(pp.x-13,pp.y-15,26,2);
     for(const o of objects)if(o.t.kind==='archivist'){
