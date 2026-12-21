@@ -3,7 +3,7 @@
    Public source data is preserved in data/library.json. Private books are metadata stubs. */
 const $ = id => document.getElementById(id);
 const tileMode = document.body.dataset.view === 'tiles';
-const state = { light:false, brightness:0, position:1.5, target:1.5, role:'visitor', section:0, books:[], ranks:[], collection:null, wing:null, room:null, book:null, chapter:0 };
+const state = { started:false, light:false, brightness:0, position:1.5, target:1.5, role:'visitor', section:0, books:[], ranks:[], collection:null, wing:null, room:null, book:null, chapter:0 };
 const sections = [
   {name:'The Open Shelves', subtitle:'STORIES FOR EVERY TRAVELLER', rank:null, z:3.5, mark:'♧', desc:'Legends, poetry and chronicles. These shelves are open to every traveller.'},
   {name:'The Companions’ Hall', subtitle:'COMPANION', rank:'companion', z:8.5, mark:'⚑', desc:'The ordinances of the Order, kept beyond the first iron gate.'},
@@ -44,7 +44,9 @@ function updateUI() {
   }));
   $('light').setAttribute('aria-pressed',String(state.light));
   $('spell-status').textContent=state.light?'LIGHT IS ACTIVE':'CAST LIGHT';
-  $('dark-message').classList.toggle('vanish',state.light);
+  if(state.light)state.started=true;
+  $('dark-message').classList.toggle('vanish',state.started);
+  $('dark-message').hidden=state.started;
   $('place-label').textContent=closest===0?'THE OUTER ARCHIVE':sections[closest].name.toUpperCase();
   $('depth-label').textContent=`${closest===0?'ENTRANCE':'CHAMBER'} · ${String(closest+1).padStart(2,'0')}`;
   if(!tileMode){$('back').disabled=state.target<=1.5; $('forward').disabled=state.target>=25;}

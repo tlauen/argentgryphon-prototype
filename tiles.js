@@ -48,7 +48,7 @@
   let lastStep = 0;
   let previousFrame = 0;
   let spellSpokenUntil = 0;
-  let archivistSpeech = null;
+  let worldSpeech = null;
   let lastLight = state.light;
   let highlighted = null;
   let notice = '';
@@ -69,7 +69,7 @@
     return t && t.ground!=='void' && (t.kind === 'floor' || t.kind === 'chair' || gateOpen(t));
   }
   function interactive(t) {
-    return t && (Boolean(t.board)||['shelf','desk','lectern','gate','archivist'].includes(t.kind));
+    return t && (Boolean(t.board)||['shelf','desk','lectern','gate','archivist','statue','statuePart'].includes(t.kind));
   }
   function say(text, duration = 3200) {
     notice = text;
@@ -94,6 +94,7 @@
     if (!object) return 'Walk up to a shelf or a reading desk.';
     if(object.t.board)return 'Read the room catalogue';
     if (object.t.kind === 'archivist') return 'Speak to the archivist';
+    if(['statue','statuePart'].includes(object.t.kind))return 'Read the statue inscription';
     if (object.t.kind === 'gate') return gateOpen(object.t) ? 'Inspect the open gate' : rankName(object.t.rank) + ' gate · locked';
     if (object.t.kind === 'lectern') return 'Read the book on the table';
     return object.t.section === 0 ? 'Browse the nearby books' : 'Inspect the sealed volumes';
@@ -113,9 +114,18 @@
     route = [];
     pendingInspection = null;
     if(object.t.board){openRoomCatalogue(object.t.board);return;}
+    if(['statue','statuePart'].includes(object.t.kind)){
+      let anchor={x:object.x,y:object.y};
+      if(object.t.kind==='statuePart'){
+        for(let y=object.y;y<=object.y+1;y++)for(let x=object.x;x<=object.x+1;x++)if(tile(x,y)?.kind==='statue')anchor={x,y};
+      }
+      const text='Roderic Rivershaw, Founder & Keeper of Records';
+      worldSpeech={x:anchor.x-.5,y:anchor.y-1,text,until:performance.now()+9000};
+      say(text,9000);return;
+    }
     if (object.t.kind === 'archivist') {
       const text='The outer shelves are yours to read. Rank opens the deeper rooms.';
-      archivistSpeech={x:object.x,y:object.y,text,until:performance.now()+6500};
+      worldSpeech={x:object.x,y:object.y,text,until:performance.now()+6500};
       say('Archivist: “'+text+'”',6500);
       return;
     }
@@ -298,20 +308,28 @@
     const c=$('portrait').getContext('2d');c.clearRect(0,0,48,56);c.imageSmoothingEnabled=false;
     c.save();c.translate(0,4);c.scale(1.5,1.5);drawCharacter(c,0,0,'south');c.restore();
   }
-  function resize() {
-    const stage=scene.parentElement,controls=document.querySelector('.control-bar');
-    // Use document coordinates so scrolling does not resize the scene beneath
-    // the pointer. Leave room for the controls on the current screen.
+  let viewportSignature='';
+  function resize(force=false) {
+    const stage=scene.parentElement,experience=$('experience'),main=experience.closest('main');
+    const signature=[window.innerWidth,window.innerHeight,main.clientWidth].join(':');
+    // Walking changes labels, not the viewport. Ignore content/scroll-induced
+    // observer callbacks, including visual-viewport changes in browser sidebars.
+    if(force!==true&&signature===viewportSignature)return;
+    viewportSignature=signature;
+    experience.style.maxWidth='';
+    const controls=document.querySelector('.control-bar');
     const top=stage.getBoundingClientRect().top+window.scrollY;
-    const screenHeight=window.visualViewport?.height||window.innerHeight;
     const small=window.innerWidth<=740;
-    const minimum=128;
-    const heightCSS=Math.round(Math.max(minimum,screenHeight-top-controls.getBoundingClientRect().height-16));
-    if(stage.style.height!==heightCSS+'px')stage.style.height=heightCSS+'px';
-    const bounds=stage.getBoundingClientRect();
-    // Keep the sprites readable while letting wider/taller screens show more
-    // tiles. These are logical canvas pixels, independent of the device DPR.
-    const scale=small?1:1.5;
+    const controlsHeight=controls.getBoundingClientRect().height;
+    const heightCSS=Math.round(Math.max(128,window.innerHeight-top-controlsHeight-16));
+    if(!small){
+      const sidebar=document.querySelector('.archive-panel').getBoundingClientRect().width;
+      const available=experience.getBoundingClientRect().width;
+      experience.style.maxWidth=Math.min(available,Math.round(heightCSS*1.8+sidebar+2))+'px';
+    }
+    stage.style.height=heightCSS+'px';
+    experience.style.setProperty('--library-panel-height',(heightCSS+controlsHeight)+'px');
+    const bounds=stage.getBoundingClientRect(),scale=small?1:1.5;
     const width=Math.max(1,Math.round(bounds.width/scale));
     const height=Math.max(1,Math.round(bounds.height/scale));
     if(scene.width!==width||scene.height!==height){scene.width=width;scene.height=height;}
@@ -336,9 +354,9 @@
     c.fillStyle='#e9d593';c.fillRect(player.x*scale-1,player.y*scale-1,scale+1,scale+1);
     c.fillStyle='#faf1cb';c.fillRect(player.x*scale,player.y*scale,Math.max(1,scale-2),Math.max(1,scale-2));
   }
-  function drawArchivistSpeech(now) {
-    if(!archivistSpeech||now>=archivistSpeech.until)return;
-    const {x,y,text}=archivistSpeech,p=screenPosition(x+.5,y);
+  function drawWorldSpeech(now) {
+    if(!worldSpeech||now>=worldSpeech.until)return;
+    const {x,y,text}=worldSpeech,p=screenPosition(x+.5,y);
     const maxWidth=Math.min(250,scene.width-24),lines=[];
     let line='';
     for(const word of text.split(' ')){
@@ -350,7 +368,7 @@
     const width=Math.max(...lines.map(line=>g.measureText(line).width))+12;
     const height=lines.length*12+6;
     const left=Math.max(4,Math.min(scene.width-width-4,p.x-width/2));
-    const top=Math.max(4,p.y-36-height);
+    const top=Math.max(40,p.y-36-height);
     g.fillStyle='#000b';g.fillRect(left,top,width,height);
     g.fillStyle='#e5d17d';
     lines.forEach((line,i)=>g.fillText(line,left+width/2,top+12+i*12));
@@ -401,7 +419,7 @@
     if(near&&state.light){
       const p=screenPosition(near.x+.5,near.y);g.fillStyle='#111a10e6';g.fillRect(p.x-9,p.y-15,18,12);g.fillStyle='#e0ca83';g.fillText('E',p.x,p.y-6);
     }
-    drawArchivistSpeech(now);
+    drawWorldSpeech(now);
     g.textAlign='left';
     drawMiniMap();
   }
@@ -428,14 +446,13 @@
     draw(now);
   }
   resize();syncLocation();
-  const sizing=new ResizeObserver(resize);
-  for(const element of [scene.parentElement,document.querySelector('.control-bar'),document.querySelector('.page-title')])sizing.observe(element);
-  window.addEventListener('resize',resize);
-  window.visualViewport?.addEventListener('resize',resize);
+  new ResizeObserver(()=>resize()).observe(document.querySelector('main'));
+  window.addEventListener('resize',()=>resize());
   scene.setAttribute('aria-busy', 'true');
-  window.tibiaArtReady.then(loaded => {
+  window.tibiaArtReady.then(async loaded => {
     art = loaded;
     worldRenderer=ArchiveMap.createRenderer(art,g,map,screenPosition,gateOpen,reduceMotion);
+    await document.fonts.ready;resize(true);
     drawPortrait();
     document.body.dataset.artReady = 'true';
     $('start-light').disabled=false;$('start-status').textContent='Click or tap to begin · or press L';

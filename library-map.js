@@ -9,7 +9,7 @@ window.ArchiveMap = (() => {
     return ['', '', 'chevalier', 'silverheart', 'warden'][section];
   }
   let standardMap;
-  const ready=fetch('data/default-map.json?v=22').then(response=>{
+  const ready=fetch('data/default-map.json?v=24').then(response=>{
     if(!response.ok)throw Error('Standardkartet kunne ikkje lastast.');
     return response.json();
   }).then(data=>{standardMap=data});
@@ -74,7 +74,7 @@ window.ArchiveMap = (() => {
       g.drawImage(art.item('candle',reduceMotion?0:Math.floor(time/300)),p.x+14,p.y-6,16,16);
     } else if(t.kind==='shieldTable'){
       drawNative('table',p);
-      drawNative('gryphonShield',{x:p.x,y:p.y-14});
+      drawNative('gryphonShield',{x:p.x-4,y:p.y-10});
     } else if(t.kind==='table')drawNative('table',p);
     else if (t.kind === 'chair') drawNative(t.chairFacing==='south'?'chairSouth':'chair', p);
     else if (t.kind === 'plant') {

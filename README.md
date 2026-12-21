@@ -312,7 +312,28 @@ blir lagra i kartfila og følgjer med ved flytting, angre, import og førehandsv
 ## Standardkart
 
 `data/default-map.json` er kartfila brukaren leverte 21. desember 2026
-(`argent-bibliotek-2026-12-21 (1).json`), kopiert utan endringar. `library-map.js`
+(`argent-bibliotek-2026-12-21 (1).json`). Etter seinare ønske er dei 41 gamle
+veggbannera fjerna; veggar, golv og andre ting er bevarte. `library-map.js`
 lastar og validerer henne før spelet og byggjaren startar. Både den offentlege
 prototypen, ein ny byggjekladd og **Hent standardkartet** bruker denne fila.
 Eksisterande lokale kladdar blir bevarte.
+
+## Stødig spelrute, nye banner og statue
+
+Spelruta held storleiken medan spelaren går og tekstane endrar seg. Storleiken blir
+berre rekna på nytt ved endra nettlesarvindauge eller første ferdige fontlasting.
+Desktop-ruta har høgst 1,8 i breidd/høgd, og sidepanelet rullar innanfor same høgd
+som spelruta og kontrollane. Introduksjonen kjem ikkje att når lyset blir sløkt,
+heller ikkje i førstepersonsprototypen.
+
+Skjolda på bord er flytta fire originale pikslar sørover og fire mot venstre.
+`assets/griffin-banner.png` er den uendra PNG-fila brukaren leverte. Byggjaren
+tilbyr henne som veggpynt. Gamle banner er tekne bort frå standardkartet og frå
+paletten. Eksisterande nettlesarkladdar får ei eingongs, angrbar opprydding av
+berre dei gamle bannera.
+
+E ved statuen viser «Roderic Rivershaw, Founder & Keeper of Records» over statuen
+og i tekstfeltet. Heile fotavtrykket kan inspiserast. `tests/scene-details.cjs`
+kontrollerer stabil storleik, proporsjonar, lys, bannerryddejobben, skjolda og
+statueinnskrifta. Byggjartesten kontrollerer nytt banner i kartfil og førehandsvising,
+og at oppryddinga bevarer resten av kladden og kan angrast.

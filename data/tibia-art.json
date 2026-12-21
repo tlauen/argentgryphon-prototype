@@ -1135,6 +1135,11 @@
       "file": "assets/small-table.gif",
       "source": "https://images2.wikia.nocookie.net/tibia/en/images/archive/f/f5/20081222222446%21Small_Table.gif",
       "sha256": "4ee7d8dd45365d81e4263a52d123d6566d6680ebdb6f1b92009171456183e9c1"
+    },
+    "griffinBanner": {
+      "file": "assets/griffin-banner.png",
+      "source": "User-supplied griffin banner tibia.png",
+      "sha256": "0e370ac17e4c5008245ca636e572405cd05d03cdb8403065e1e12ae81ffebe00"
     }
   }
 }

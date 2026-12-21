@@ -7,7 +7,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   const dimensions=[],errors=[];
   for(const [width,height]of [[390,844],[390,650],[844,390],[768,600],[1280,720],[1920,1080],[2560,1440]]){
     const page=await browser.newPage({viewport:{width,height}});page.on('pageerror',e=>errors.push(e.message));
-    await page.goto(base+'prototype-2.html');await page.waitForFunction(()=>document.body.dataset.artReady==='true');await page.evaluate(()=>document.fonts.ready);
+    await page.goto(base+'prototype-2.html');try{await page.waitForFunction(()=>document.body.dataset.artReady==='true')}catch(error){console.error(await page.evaluate(()=>({viewport:[innerWidth,innerHeight],data:{...document.body.dataset},status:document.getElementById('start-status').textContent,fonts:document.fonts.status})),errors);throw error}await page.evaluate(()=>document.fonts.ready);
     const layout=await page.evaluate(()=>{
       const b=document.getElementById('start-light').getBoundingClientRect(),c=document.getElementById('scene'),r=c.getBoundingClientRect(),controls=document.querySelector('.control-bar').getBoundingClientRect();
       return {buttonX:b.x+b.width/2,buttonY:b.y+b.height/2,buttonTop:b.top,buttonBottom:b.bottom,sceneX:r.x+r.width/2,sceneY:r.y+r.height/2,sceneTop:r.top,sceneBottom:r.bottom,width:c.width,height:c.height,cssWidth:r.width,cssHeight:r.height,controlsBottom:controls.bottom,overflow:document.documentElement.scrollWidth>innerWidth};

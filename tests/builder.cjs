@@ -46,6 +46,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   assert.equal(await page.evaluate(()=>{const m=JSON.parse(localStorage.getItem(ArchiveMapFile.draftKey));return ArchiveMap.wallSprite(m.cells,0,26)}),'wallPost','neighbours do not override the chosen post');
   await page.locator('[data-tool=erase]').click();await click(0,26);await page.locator('#undo').click();assert.equal((await draft()).cells[26][0].wallPiece,'wallPost');
   await page.locator('[data-tool=move]').click();await click(0,25);await click(0,24);assert.equal((await draft()).cells[24][0].wallPiece,'wallVertical');await page.locator('#undo').click();
+  await choose('decoration','griffin-banner');await click(0,25);assert.equal((await draft()).cells[25][0].wallArt,'griffinBanner');
   await choose('people','spawn');await click(0,28);assert.deepEqual((await draft()).spawn,{x:0,y:28});
   const popupPromise=context.waitForEvent('page');await page.locator('#preview').click();const preview=await popupPromise;
   await preview.waitForFunction(()=>window.libraryWorld&&document.body.dataset.artReady==='true');
@@ -53,6 +54,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   assert.equal(await preview.evaluate(()=>libraryWorld.inspectCell(0,30).chairFacing),'south');
   assert.equal(await preview.evaluate(()=>libraryWorld.inspectCell(0,26).wallSprite),'wallPost');
   assert.equal(await preview.evaluate(()=>libraryWorld.inspectCell(0,25).wallSprite),'wallVertical');
+  assert.equal(await preview.evaluate(()=>libraryWorld.inspectCell(0,25).wallArt),'griffinBanner');
   assert.match(await preview.locator('.builder-preview').textContent(),/Du prøver huset ditt/);
   await preview.locator('#start-light').click();
   await preview.keyboard.press('s');assert.deepEqual(await preview.evaluate(()=>libraryWorld.position),{x:0,y:28},'custom gate blocks visitors');
@@ -80,6 +82,15 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   await page.screenshot({path:path.join(os.tmpdir(),'argent-builder-desktop.png'),fullPage:true});
   assert.deepEqual(errors,[]);
   await context.close();
+  const migration=await browser.newContext({viewport:{width:1100,height:900}});
+  const legacy=JSON.parse(JSON.stringify(standard));
+  for(const [x,y,name]of [[10,13,'wallHangingSouth'],[18,7,'banner'],[10,25,'wallHangingEast']])legacy.cells[y][x].wallArt=name;
+  await migration.addInitScript(map=>{if(!localStorage.getItem('seeded')){localStorage.setItem('argent-library-builder-v1',JSON.stringify(map));localStorage.setItem('seeded','1')}},legacy);
+  const migrated=await migration.newPage();await migrated.goto(base+'builder.html');await migrated.waitForFunction(()=>document.body.dataset.builderReady==='true');
+  const migratedMap=await migrated.evaluate(()=>JSON.parse(localStorage.getItem(ArchiveMapFile.draftKey)));
+  same(migratedMap,standard,'old banner cleanup preserves all walls, floors and other objects');
+  await migrated.locator('#undo').click();same(await migrated.evaluate(()=>JSON.parse(localStorage.getItem(ArchiveMapFile.draftKey))),legacy,'banner cleanup is undoable');
+  await migrated.reload();await migrated.waitForFunction(()=>document.body.dataset.builderReady==='true');same(await migrated.evaluate(()=>JSON.parse(localStorage.getItem(ArchiveMapFile.draftKey))),legacy,'cleanup runs only once and respects an undo');await migration.close();
   const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const phone=await mobile.newPage();phone.on('pageerror',e=>errors.push(e.message));await phone.goto(base+'builder.html');await phone.waitForFunction(()=>document.body.dataset.builderReady==='true');
   assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

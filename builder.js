@@ -26,9 +26,7 @@
     {id:'light',category:'decoration',label:'Ståande lys',sprite:'standingLight',kind:'standingLight'},
     {id:'lamp',category:'decoration',label:'Vegglampe · aust',sprite:'wallLampEast',decor:'lampArt',value:'wallLampEast'},
     {id:'lamp-south',category:'decoration',label:'Vegglampe · sør',sprite:'wallLampSouth',decor:'lampArt',value:'wallLampSouth'},
-    {id:'banner',category:'decoration',label:'Gryphon-banner',sprite:'banner',decor:'wallArt',value:'banner'},
-    {id:'hanging-east',category:'decoration',label:'Veggpynt · aust',sprite:'wallHangingEast',decor:'wallArt',value:'wallHangingEast'},
-    {id:'hanging-south',category:'decoration',label:'Veggpynt · sør',sprite:'wallHangingSouth',decor:'wallArt',value:'wallHangingSouth'},
+    {id:'griffin-banner',category:'decoration',label:'Griffin-banner · på vegg',sprite:'griffinBanner',decor:'wallArt',value:'griffinBanner'},
     {id:'plant',category:'decoration',label:'Plante',sprite:'plant',kind:'plant'},
     {id:'statue',category:'decoration',label:'Statue · 2 × 2 ruter',sprite:'statue',kind:'statue'},
     {id:'archivist',category:'people',label:'Mannen i svart kappe',outfit:'archivist',kind:'archivist'},
@@ -60,6 +58,20 @@
   }
   try{const saved=localStorage.getItem(F.draftKey);if(saved){map=F.validate(JSON.parse(saved));$('save-status').textContent='Opna det lagra kartet ditt';}}
   catch{message('Det lagra kartet kunne ikkje opnast. Standardkartet er vist. Last inn ei kartfil dersom du har ei.');}
+  // One-time cleanup of the old banners in existing browser drafts. It is a
+  // single undoable change and never clears walls, floors or other furniture.
+  try{
+    const key='argent-library-banner-cleanup-v24';
+    if(!localStorage.getItem(key)){
+      const before=encode();let removed=0;
+      for(const row of map.cells)for(const t of row){
+        if(t&&['banner','wallHangingEast','wallHangingSouth'].includes(t.wallArt)){delete t.wallArt;removed++;}
+        if(t?.kind==='banner'){t.kind='floor';removed++;}
+      }
+      if(removed){undo.push(before);persist();message('Dei gamle bannera er fjerna. Veggane er bevarte, og du kan angre.');}
+      localStorage.setItem(key,'1');
+    }
+  }catch{ /* The draft remains usable when browser storage is unavailable. */ }
   const cell=(x,y)=>map.cells[y]?.[x]||null;
   const inside=p=>p&&p.x>=0&&p.y>=0&&p.x<map.width&&p.y<map.height;
   function floorOf(t){

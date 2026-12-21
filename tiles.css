@@ -30,3 +30,19 @@ body[data-view=tiles]{background:radial-gradient(ellipse at 40% 0,#2b3020,transp
 [data-view=tiles] .viewport{container-type:size;container-name:game}
 @container game (max-height:320px){.start-card{padding:12px 16px}.start-card .tiny-sigil{display:none}[data-view=tiles] .start-card h2{font-size:21px;margin:0 0 6px}[data-view=tiles] .start-card p{font-size:13px;margin:6px 0 10px}.start-light{min-height:64px;padding:8px 14px;font-size:25px}.start-light img{width:36px;height:36px}[data-view=tiles] .start-card .start-keyboard{font-size:11px;margin:9px 0 0}}
 @container game (max-height:230px){.start-card{padding:10px 14px}[data-view=tiles] .start-card h2,[data-view=tiles] .start-card .start-keyboard{display:none}[data-view=tiles] .start-card p{margin:0 0 8px}}
+
+/* A stable, balanced game frame; walking labels cannot change its dimensions. */
+[data-view=tiles] main{max-width:1720px}
+[data-view=tiles] .experience{grid-template-rows:auto auto;margin-left:auto;margin-right:auto}
+[data-view=tiles] .control-bar{flex-wrap:nowrap;overflow-x:auto}
+[data-view=tiles] .control-bar>*{flex-shrink:0}
+[data-view=tiles] .interact-button{width:220px;min-width:0;flex:0 0 220px}
+[data-view=tiles] .interact-button span{white-space:nowrap}
+[data-view=tiles] .list-button{white-space:nowrap}
+[data-view=tiles] .traveller-card>div{min-width:0}
+[data-view=tiles] #traveller-location{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-view=tiles][data-started=true] #dark-message{display:none!important}
+@media(min-width:741px){[data-view=tiles] .archive-panel{height:var(--library-panel-height);max-height:var(--library-panel-height);overflow-y:auto}}
+@media(min-width:741px) and (max-width:1150px){[data-view=tiles] .interact-button{width:180px;flex-basis:180px}}
+@media(max-width:740px){[data-view=tiles] .interact-button{width:100%;flex:auto}}
+@media(max-width:740px) and (max-height:600px){[data-view=tiles] .interact-button{width:180px;flex:0 0 180px}}

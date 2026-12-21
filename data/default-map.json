@@ -32,28 +32,23 @@
       },
       {
         "kind": "wall",
-        "ground": "void",
-        "wallArt": "wallHangingSouth"
+        "ground": "void"
       },
       {
         "kind": "wall",
-        "ground": "void",
-        "wallArt": "banner"
+        "ground": "void"
       },
       {
         "kind": "wall",
-        "ground": "void",
-        "wallArt": "wallHangingSouth"
+        "ground": "void"
       },
       {
         "kind": "wall",
-        "ground": "void",
-        "wallArt": "banner"
+        "ground": "void"
       },
       {
         "kind": "wall",
-        "ground": "void",
-        "wallArt": "wallHangingSouth"
+        "ground": "void"
       },
       {
         "kind": "wall",
@@ -96,8 +91,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 4,
-        "wing": "left",
-        "wallArt": "banner"
+        "wing": "left"
       },
       {
         "kind": "wall",
@@ -192,8 +186,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 4,
-        "wing": "right",
-        "wallArt": "banner"
+        "wing": "right"
       },
       {
         "kind": "wall",
@@ -300,8 +293,7 @@
         "kind": "wall",
         "ground": "floorLight",
         "section": 4,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "shieldTable",
@@ -406,8 +398,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 4,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -729,8 +720,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 4,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -784,8 +774,7 @@
         "kind": "wall",
         "ground": "floorDark",
         "section": 4,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -822,8 +811,7 @@
         "kind": "wall",
         "ground": "floorDark",
         "section": 4,
-        "wing": "right",
-        "wallArt": "wallHangingEast"
+        "wing": "right"
       },
       {
         "kind": "floor",
@@ -1056,8 +1044,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 4,
-        "wing": "left",
-        "wallArt": "banner"
+        "wing": "left"
       },
       {
         "kind": "wall",
@@ -1149,8 +1136,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 4,
-        "wing": "right",
-        "wallArt": "banner"
+        "wing": "right"
       },
       {
         "kind": "wall",
@@ -1256,8 +1242,7 @@
         "kind": "wall",
         "ground": "floorLight",
         "section": 3,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "shieldTable",
@@ -1362,8 +1347,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 3,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -1685,8 +1669,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 3,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -1740,8 +1723,7 @@
         "kind": "wall",
         "ground": "floorDark",
         "section": 3,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -1778,8 +1760,7 @@
         "kind": "wall",
         "ground": "floorDark",
         "section": 3,
-        "wing": "right",
-        "wallArt": "wallHangingEast"
+        "wing": "right"
       },
       {
         "kind": "floor",
@@ -2012,8 +1993,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 3,
-        "wing": "left",
-        "wallArt": "banner"
+        "wing": "left"
       },
       {
         "kind": "wall",
@@ -2055,8 +2035,7 @@
         "kind": "wall",
         "ground": "floorDark",
         "section": 3,
-        "wing": "left",
-        "wallArt": "wallHangingSouth"
+        "wing": "left"
       },
       {
         "kind": "standingLight",
@@ -2105,8 +2084,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 3,
-        "wing": "right",
-        "wallArt": "banner"
+        "wing": "right"
       },
       {
         "kind": "wall",
@@ -2212,8 +2190,7 @@
         "kind": "wall",
         "ground": "floorLight",
         "section": 2,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "shieldTable",
@@ -2318,8 +2295,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 2,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -2641,8 +2617,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 2,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -2696,8 +2671,7 @@
         "kind": "wall",
         "ground": "floorDark",
         "section": 2,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -2734,8 +2708,7 @@
         "kind": "wall",
         "ground": "floorDark",
         "section": 2,
-        "wing": "right",
-        "wallArt": "wallHangingEast"
+        "wing": "right"
       },
       {
         "kind": "floor",
@@ -2968,8 +2941,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 2,
-        "wing": "left",
-        "wallArt": "banner"
+        "wing": "left"
       },
       {
         "kind": "wall",
@@ -3061,8 +3033,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 2,
-        "wing": "right",
-        "wallArt": "banner"
+        "wing": "right"
       },
       {
         "kind": "wall",
@@ -3168,8 +3139,7 @@
         "kind": "wall",
         "ground": "floorLight",
         "section": 1,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "shieldTable",
@@ -3274,8 +3244,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 1,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -3597,8 +3566,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 1,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -3652,8 +3620,7 @@
         "kind": "wall",
         "ground": "floorDark",
         "section": 1,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -3690,8 +3657,7 @@
         "kind": "wall",
         "ground": "floorDark",
         "section": 1,
-        "wing": "right",
-        "wallArt": "wallHangingEast"
+        "wing": "right"
       },
       {
         "kind": "floor",
@@ -3924,8 +3890,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 1,
-        "wing": "left",
-        "wallArt": "banner"
+        "wing": "left"
       },
       {
         "kind": "wall",
@@ -4017,8 +3982,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 1,
-        "wing": "right",
-        "wallArt": "banner"
+        "wing": "right"
       },
       {
         "kind": "wall",
@@ -4124,8 +4088,7 @@
         "kind": "wall",
         "ground": "floorLight",
         "section": 0,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "shieldTable",
@@ -4230,8 +4193,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 0,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -4553,8 +4515,7 @@
         "kind": "wall",
         "ground": "roomFloorCentre",
         "section": 0,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -4608,8 +4569,7 @@
         "kind": "wall",
         "ground": "floorDark",
         "section": 0,
-        "wing": "left",
-        "wallArt": "wallHangingEast"
+        "wing": "left"
       },
       {
         "kind": "floor",
@@ -4646,8 +4606,7 @@
         "kind": "wall",
         "ground": "floorDark",
         "section": 0,
-        "wing": "right",
-        "wallArt": "wallHangingEast"
+        "wing": "right"
       },
       {
         "kind": "floor",
