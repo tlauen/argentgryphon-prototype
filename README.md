@@ -241,9 +241,9 @@ in place of the paper and the animated candle. `bord-variantar.html` compares th
 table, both native `00375`–`00378` table pairs, and the book alone at the same scale.
 The larger-looking table has not replaced the selected Small Table in the game.
 
-The current table experiment uses sprite `00514` as the base, as requested, with
-a 24 px book on top (previously 12 px). The comparison page preserves the earlier
-three variants for reference.
+The selected reading table is `00523` (native item 2319). The book `00514` is
+drawn at 24 px, twice its former width and height. The comparison page shows all
+three table options with that book and candle.
 
 Room chairs use the requested north-facing `00522` (native item 2358), aligned
 south of each reading table. The previous green chair sprite is removed.

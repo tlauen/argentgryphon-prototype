@@ -359,7 +359,7 @@
       const left=tile(x-1,y)?.kind==='shelf',right=tile(x+1,y)?.kind==='shelf';
       drawNative(!left?'shelfLeft':!right?'shelfRight':'shelfMiddle',p);
     } else if (t.kind === 'desk' || t.kind === 'lectern') {
-      drawNative('tableBook', p);
+      drawNative('table', p);
       g.drawImage(art.item('tableBook'),p.x-1,p.y-3,24,24);
       g.drawImage(art.item('candle',reduceMotion?0:Math.floor(time/300)),p.x+14,p.y-6,16,16);
     } else if (t.kind === 'chair') drawNative('chair', p);

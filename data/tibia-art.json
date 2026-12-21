@@ -749,6 +749,21 @@
       "sprites": [
         514
       ]
+    },
+    "table": {
+      "sourceItem": 2319,
+      "dimensions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        523
+      ]
     }
   },
   "outfits": {
@@ -940,7 +955,8 @@
     "00378.png": "7d76fb95c04cfbd83fbd4617b7bda3f20f3f7be350ed12c0312c10fe9c41c429",
     "00377.png": "b61e44ff38cf11b76eadc29e013c441d45709700d3967190a9ad5d695a80a9dc",
     "00514.png": "6fa9cf914ff99b36112a49e1f0634a713cdbb55e9fc8f886ee5b6a55512a166e",
-    "00522.png": "4378c4c63722f15ecaa4df836b638fde84e65a62bc17c9fb98d852b5f2e6e0ab"
+    "00522.png": "4378c4c63722f15ecaa4df836b638fde84e65a62bc17c9fb98d852b5f2e6e0ab",
+    "00523.png": "0b281616fa14a955b818b895e771f54f125b948de23bc62ea097db967eaf45c4"
   },
   "atlas": {
     "file": "assets/tibia/atlas.png",
@@ -991,6 +1007,7 @@
       396,
       514,
       522,
+      523,
       531,
       532,
       533,
