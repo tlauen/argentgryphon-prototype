@@ -313,8 +313,9 @@ blir lagra i kartfila og følgjer med ved flytting, angre, import og førehandsv
 ## Standardkart
 
 `data/default-map.json` er kartfila brukaren leverte 21. desember 2026
-(`argent-bibliotek-2026-12-21 (2).json`), kopiert utan endringar. Ho inneheld
-27 nye veggbanner i dei to leverte retningane. `library-map.js`
+(`argent-bibliotek-2026-12-21 (2).json`). Seinare er to ståande lys lagde til
+ved inngangen, på (11,31) og (16,31). Nordveggen i gangen har eitt banner på
+(14,0), rett bak statuen; dei to tidlegare nordbannera er fjerna. `library-map.js`
 lastar og validerer henne før spelet og byggjaren startar. Både den offentlege
 prototypen, ein ny byggjekladd og **Hent standardkartet** bruker denne fila.
 Eksisterande lokale kladdar blir bevarte.

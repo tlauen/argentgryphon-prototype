@@ -36,17 +36,16 @@
       },
       {
         "kind": "wall",
-        "ground": "void",
-        "wallArt": "griffinBanner"
-      },
-      {
-        "kind": "wall",
         "ground": "void"
       },
       {
         "kind": "wall",
         "ground": "void",
         "wallArt": "griffinBanner"
+      },
+      {
+        "kind": "wall",
+        "ground": "void"
       },
       {
         "kind": "wall",
@@ -4908,7 +4907,7 @@
         "wing": "left"
       },
       {
-        "kind": "floor",
+        "kind": "standingLight",
         "ground": "floorLight"
       },
       {
@@ -4934,7 +4933,7 @@
         "carpet": "carpetRight"
       },
       {
-        "kind": "floor",
+        "kind": "standingLight",
         "ground": "floorDark"
       },
       {
