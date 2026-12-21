@@ -398,4 +398,4 @@ Knappane er samla i ei eiga spellgruppe, med aktiv-status og «Utani hur!» over
 figuren ved aktivering. `npm run test:haste` kontrollerer ikon, aktivering, H,
 berøring, lys-uavhengigheit og målt fart med både tastar og klikkrute.
 
-The traveller sits 6 native pixels higher and 6 pixels left on chair tiles; the nameplate and spell speech follow the same offset.
+The traveller sits 6 native pixels higher and 9 pixels left on chair tiles; the nameplate and spell speech follow the same offset.
