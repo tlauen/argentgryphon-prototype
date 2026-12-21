@@ -791,6 +791,24 @@
       "sprites": [
         521
       ]
+    },
+    "wallPost": {
+      "sourceItem": 1283,
+      "dimensions": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        64,
+        63,
+        62,
+        61
+      ]
     }
   },
   "outfits": {
@@ -981,7 +999,11 @@
     "00522.png": "4378c4c63722f15ecaa4df836b638fde84e65a62bc17c9fb98d852b5f2e6e0ab",
     "00523.png": "0b281616fa14a955b818b895e771f54f125b948de23bc62ea097db967eaf45c4",
     "00296.png": "920a62f43679d6c83088835b63a1d3fdfe397d2777374a9087cd8f4bcc2483f5",
-    "00521.png": "6e2ec148581d2ed3204369c68c48c463a8336e0bfab16a56305c3464acecbdb2"
+    "00521.png": "6e2ec148581d2ed3204369c68c48c463a8336e0bfab16a56305c3464acecbdb2",
+    "00061.png": "95575ee65fb00b8a5f8d336473443938f835338adccc1e6b2eb8ed0ed7acfc77",
+    "00062.png": "f5e228bdb88741b1a283c564f787971e2ab3d48884a0ba9da49e86f78d5163c9",
+    "00063.png": "fc11d901631d3413c8940cc710042dbae6be968a452a9f53012a3de7cd5eaa7f",
+    "00064.png": "5ec77ec54433b81cc0f978fe87ce2c62f8a3833d008290a88b021490b57741db"
   },
   "atlas": {
     "file": "assets/tibia/atlas.png",
@@ -998,6 +1020,10 @@
       58,
       59,
       60,
+      61,
+      62,
+      63,
+      64,
       65,
       66,
       67,

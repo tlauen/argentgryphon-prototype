@@ -9,7 +9,10 @@
     {id:'carpet',category:'ground',label:'Raudt teppe',sprite:'carpetCentre',carpet:true},
     {id:'no-carpet',category:'ground',label:'Fjern teppe',sprite:'floorDark',noCarpet:true},
     ...['NW','North','NE','West','Centre','East','SW','South','SE'].map(edge=>({id:'gold-'+edge,category:'ground',label:({NW:'Nordvest',North:'Nordkant',NE:'Nord­aust',West:'Vestkant',Centre:'Midten',East:'Austkant',SW:'Sørvest',South:'Sørkant',SE:'Søraust'})[edge],sprite:'roomFloor'+edge,ground:'roomFloor'+edge})),
-    {id:'wall',category:'building',label:'Kvit vegg',sprite:'wallCorner',kind:'wall'},
+    {id:'wall',category:'building',label:'Kvit vegg · automatisk',sprite:'wallCorner',kind:'wall'},
+    {id:'wall-ns',category:'building',label:'Vegg · nord–sør',sprite:'wallVertical',kind:'wall',wallPiece:'wallVertical'},
+    {id:'wall-ew',category:'building',label:'Vegg · aust–vest',sprite:'wallHorizontal',kind:'wall',wallPiece:'wallHorizontal'},
+    {id:'wall-post',category:'building',label:'Hjørnestolpe · nordvest',sprite:'wallPost',kind:'wall',wallPiece:'wallPost'},
     {id:'gate',category:'building',label:'Dør · sjå tilgang under',sprite:'gateOpen',kind:'gate'},
     {id:'board',category:'building',label:'Tavle på vegg',sprite:'roomBoard',decor:'board'},
     {id:'clear-wall',category:'building',label:'Fjern tavle, lampe og pynt',sprite:'wallVertical',decor:'clear'},
@@ -113,6 +116,10 @@
       if(selected.kind==='statue'&&!statueFits(p)){message('Statuen treng fire ledige ruter: denne, nord, vest og nordvest.');return;}
       removeAt(p);
       const target={...floorOf(cell(p.x,p.y)),kind:selected.kind,...room()};
+      if(selected.kind==='wall'){
+        if(selected.wallPiece)target.wallPiece=selected.wallPiece;
+        if(t?.kind==='wall')for(const key of ['board','wallArt','lampArt'])if(t[key]!==undefined)target[key]=F.clone(t[key]);
+      }
       if(selected.kind==='gate')target.rank=$('rank').value||null;
       if(selected.chairFacing)target.chairFacing=selected.chairFacing;
       if(selected.kind==='archivist'){
@@ -168,7 +175,7 @@
     if(!inside(p))return;
     const t=cell(p.x,p.y);
     $('coordinates').textContent='↑ Nord · '+p.x+' · '+p.y;
-    const name=t?entries.find(e=>e.kind===t.kind)?.label||(t.kind==='floor'?'Golv':t.kind==='statuePart'?'Del av statue':t.kind):'Void';
+    const name=t?(t.wallPiece?entries.find(e=>e.wallPiece===t.wallPiece)?.label:entries.find(e=>e.kind===t.kind)?.label)||(t.kind==='floor'?'Golv':t.kind==='statuePart'?'Del av statue':t.kind):'Void';
     $('selection').textContent=moveSource?'Flytt til ei ledig rute. Escape avbryt.':(tool==='paint'?'Valt: '+selected.label+' · ':'')+'Her: '+name;
   }
   function endStroke(){if(painting){painting=false;lastPoint=null;commit()}pan=null}

@@ -170,7 +170,7 @@ has a separate regression test, `npm test`.
 
 ## User-selected Tibia art
 
-Prototype 02 uses 114 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
+Prototype 02 uses 118 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
 The original PNGs are copied unchanged and remain in `assets/tibia/`, with source-file
 SHA-256 values in `data/tibia-art.json`. Only the selected files are included, rather
 than the entire sprite collection.
@@ -303,3 +303,8 @@ width and height of the display; they are no longer fixed at 384 or 640 pixels w
 Large views can include void beyond the map edges. Short screens use a compact
 control row. `npm run test:start` checks the centred prompt, activation, movement
 gating, light toggling, live resizing and viewport fit at seven screen sizes.
+
+Byggjaren har eigne val for **Vegg · nord–sør**, **Vegg · aust–vest** og
+**Hjørnestolpe · nordvest** (native item 1283). Desse beheld den valde veggdelen
+uavhengig av naboveggane; det automatiske veggvalet finst framleis. `wallPiece`
+blir lagra i kartfila og følgjer med ved flytting, angre, import og førehandsvising.

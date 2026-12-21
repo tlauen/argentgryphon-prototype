@@ -83,6 +83,8 @@ window.ArchiveMap = (() => {
   }
   function wallSprite(map,x,y) {
     const tile=(x,y)=>map[y]?.[x]||null;
+    const chosen=tile(x,y)?.wallPiece;
+    if(chosen)return chosen;
     const joined=(x,y)=>['wall','gate'].includes(tile(x,y)?.kind);
     const north=joined(x,y-1),south=joined(x,y+1),east=joined(x+1,y),west=joined(x-1,y);
     // A south-west terminus has no western arm. A T-join opening east keeps its
