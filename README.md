@@ -1,8 +1,11 @@
 # The Argent Library — interactive concept prototype
 
-A standalone proposal for a first-person medieval library for argentgryphon.com.
+Two standalone, interactive library concepts for argentgryphon.com.
 
-Public preview: https://tlauen.github.io/argentgryphon-prototype/
+Public previews:
+
+- **Prototype 01 — first person:** https://tlauen.github.io/argentgryphon-prototype/
+- **Prototype 02 — overhead pixel RPG:** https://tlauen.github.io/argentgryphon-prototype/prototype-2.html
 
 Source: https://github.com/tlauen/argentgryphon-prototype
 The interface is English to match the existing site. No build system or framework is required.
@@ -46,7 +49,9 @@ For a different computer, change the `cd` path to the copied folder.
 
 - `index.html`: page structure and accessible controls.
 - `style.css`: responsive layout, local fonts and reader styling.
-- `app.js`: renderer, controls, demo access model, pixel books and reader.
+- `app.js`: shared catalogue, demo access model, pixel books and sanitised reader.
+- `hall.js`: first-person raycaster and animation for prototype 01.
+- `prototype-2.html`, `tiles.css`, `tiles.js`: overhead tile world and controls for prototype 02.
 - `data/library.json`: public library snapshot; includes sealed metadata stubs.
 - `data/ranks.json`: existing public rank definitions.
 - `assets/`: locally downloaded crest, fonts and requested spell icon.
@@ -134,3 +139,28 @@ To reproduce this setup:
 
 No npm build step is needed. The demo role selector remains a demonstration on Pages;
 real Discord login and private-text access require the existing authenticated server.
+
+## Prototype 02 — playable pixel library
+
+A character in a green cloak explores the archive from an oblique overhead view inspired
+by classic tile RPGs such as Tibia. All environment and character art is drawn locally
+in Canvas. This is a standalone browser prototype, with no connection to a game server.
+
+- Move in four directions with WASD or the arrow keys. Tap the direction buttons on mobile.
+- Click/tap a floor tile to follow a path there; furniture and walls block movement.
+- Click a bookcase to walk up to it and browse it, or use E / Inspect nearby.
+- The reading desk near the entrance opens a public volume directly.
+- Cast Utevo lux to light the area around the traveller.
+- Public rooms are nearest the entrance. Deeper gates physically block unauthorised demo ranks.
+- A miniature map tracks the traveller. Reading a book preserves the character's position.
+- Switching to an unauthorised role inside a sealed room returns the traveller to the aisle.
+- Prototype switching links are available at the top of both pages.
+
+The tile map, collision/pathfinding and original sprites are in `tiles.js`. The two
+prototypes share public data and the same sanitised book reader through `app.js`.
+No private text is introduced by the second prototype.
+
+Run `npm run test:tiles` while the local HTTP server is running to verify keyboard and
+click navigation, furniture and gate collision, actual touch events in a mobile browser
+context, the chapter reader, rank changes, and the 390 px layout. The original prototype
+has a separate regression test, `npm test`.
