@@ -1,0 +1,103 @@
+{
+  "title": "Ranks",
+  "paths": {
+    "columns": [
+      {
+        "branch": "chancery",
+        "label": "The Chancery",
+        "sublabel": "for lore"
+      },
+      {
+        "branch": "legion",
+        "label": "The Legion",
+        "sublabel": "for hunting"
+      }
+    ],
+    "affiliateLabel": "Affiliate",
+    "note": "Divisions",
+    "spineNote": "Choose your path"
+  },
+  "ranks": [
+    {
+      "name": "Lady Warden",
+      "key": "lwarden",
+      "branch": "none",
+      "discordRoleId": "1380633002073395220",
+      "desc": "Tasked with guiding policy, the Lord or Lady Warden presides over the Warden's Council as first among equals.",
+      "access": "all"
+    },
+    {
+      "name": "Warden",
+      "key": "warden",
+      "branch": "none",
+      "discordRoleId": "1380633581419761805",
+      "desc": "Wardens oversee the Argent Gryphon in all its affairs, bearing responsibility for its purpose.",
+      "access": "all"
+    },
+    {
+      "name": "Oathsworn",
+      "key": "oathsworn",
+      "branch": "chancery",
+      "discordRoleId": "1547650414038614106",
+      "desc": "Oathsworn have mastered the Order's lore and sworn themselves to preserve its traditions and uphold its ancient oaths."
+    },
+    {
+      "name": "Silverheart",
+      "key": "silverheart",
+      "branch": "legion",
+      "discordRoleId": "1547651127179481098",
+      "desc": "Silverhearts have shown exceptional prowess in battle and stand among the finest warriors of the Argent Gryphon."
+    },
+    {
+      "name": "Lorekeeper",
+      "key": "lorekeeper",
+      "branch": "chancery",
+      "discordRoleId": "1547650309441060865",
+      "desc": "Lorekeepers possess a deep knowledge of the Order's history and traditions, entrusted with preserving its lore and passing it on."
+    },
+    {
+      "name": "Chevalier",
+      "key": "chevalier",
+      "branch": "legion",
+      "discordRoleId": "1547650992688857188",
+      "desc": "Chevaliers are seasoned warriors whose skill and experience have earned them the distinction of fighting beneath the Gryphon's banner."
+    },
+    {
+      "name": "Illuminated",
+      "key": "illuminated",
+      "branch": "chancery",
+      "desc": "The Illuminated have begun to uncover the history, traditions and hidden knowledge upon which the Order stands.",
+      "discordRoleId": "1547650146396012684"
+    },
+    {
+      "name": "Vanguard",
+      "key": "vanguard",
+      "branch": "legion",
+      "discordRoleId": "1547650883029049454",
+      "desc": "Vanguards have proven their prowess in battle and earned their place among those who take up arms for the Argent Gryphon.",
+      "section": "illuminated"
+    },
+    {
+      "name": "Shieldbearer",
+      "key": "shieldbearer",
+      "branch": "none",
+      "discordRoleId": "1380637499004682331",
+      "desc": "Shieldbearers are full members of the Order, having proven themselves worthy to bear the Griffin Shield and stand among their fellow Gryphons."
+    },
+    {
+      "name": "Companion",
+      "key": "companion",
+      "branch": "none",
+      "discordRoleId": "1380636846182240307",
+      "desc": "Companions are welcomed friends of the Argent Gryphon who dwell among its members, whether or not they ultimately choose to join the Order."
+    },
+    {
+      "name": "Emissary",
+      "key": "emissary",
+      "branch": "affiliate",
+      "desc": "The Emissary represents another guild within the Argent Gryphon, ensuring both allies stand united against Zathroth.",
+      "discordRoleId": "1531375178481668167",
+      "access": "none"
+    }
+  ]
+}

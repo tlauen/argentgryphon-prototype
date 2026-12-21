@@ -1,0 +1,130 @@
+# The Argent Library — interactive concept prototype
+
+A local, standalone proposal for a first-person medieval library for argentgryphon.com.
+The interface is English to match the existing site. No build system or framework is required.
+
+## Run
+
+On macOS, you can double-click `Start.command`, then open the displayed address.
+
+Or run from Terminal:
+
+```sh
+cd /Users/torbjorn/Downloads/argent-library-prototype
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8765 in a modern browser. Stop with Ctrl+C.
+Serve the folder over HTTP; opening index.html directly does not allow the JSON fetches.
+For a different computer, change the `cd` path to the copied folder.
+
+## Explore
+
+- Start in darkness; click **Utevo lux**, or press **L**, to cast light.
+- **W / Up** walks forward; **S / Down** walks back. Touch buttons are provided.
+- Click a nearby shelf or a named collection to inspect its volumes.
+- **Browse all books** offers a searchable alternative to the spatial view.
+- Public volumes open in a chapter reader. Original-source links are provided.
+- **Explore as** previews how role-bound gates could look. Try Visitor, Companion,
+  Illuminated, Lorekeeper, Oathsworn, and a Legion rank.
+
+## What is implemented
+
+- A low-resolution Canvas software raycaster: floor slabs, wooden ceiling, bookcases,
+  stone piers and pointed arches, transparent iron gates, sconces, dynamic light and drifting dust.
+- A long central aisle with collections on both sides, open shelves nearest the entrance,
+  and role-bound chambers further in.
+- Small original 32×32 pixel inventory books in varied colours with clasps and fittings.
+- A searchable catalogue and a responsive chapter reader using the existing public texts.
+- Keyboard and touch controls, native modal dialogs, and reduced-motion support.
+
+## Source files
+
+- `index.html`: page structure and accessible controls.
+- `style.css`: responsive layout, local fonts and reader styling.
+- `app.js`: renderer, controls, demo access model, pixel books and reader.
+- `data/library.json`: public library snapshot; includes sealed metadata stubs.
+- `data/ranks.json`: existing public rank definitions.
+- `assets/`: locally downloaded crest, fonts and requested spell icon.
+
+The copy of the public library contains **13 open volumes / 32 entries**, and **12 sealed
+metadata entries**. Source HTML is stripped to permitted readable formatting before display.
+No attempt was made to retrieve private texts, authenticate, or modify the live site.
+
+## Handover / production integration
+
+The project is deliberately dependency-free. The existing site owner can use the complete
+prototype or lift the renderer and styling into the current site.
+
+1. Review and approve the look, room arrangement and naming. The grouping of volumes into
+   rooms is a proposed visual organisation, not a claim about the existing physical lore.
+2. Replace the snapshot loader with the current source of public library/rank data.
+3. Replace the demo role picker with the authenticated `/api/me` response, and obtain only
+   authorised private volumes from the existing `/api/sealed` endpoint.
+4. Have the server decide which exact volumes the user can access. The client role simulation
+   is scenery only, not authentication or an access-control boundary.
+5. Confirm the exact role model: Chancery and Legion are distinct branches; the demo models
+   the publicly described rank progression. The Inner Sanctum has separate side gates for
+   Oathsworn and Chevalier (also admitting Silverheart). Individual volumes still require their own server permissions.
+6. Keep a list/catalogue alternative and check keyboard, touch and performance on target devices.
+7. Review asset/content permissions before publication, then integrate into the site's
+   existing deployment. This prototype has not been published.
+
+Changing a demo rank can animate/open the corresponding gate but never supplies private
+text. Even a demo Warden sees only public texts and sealed book metadata.
+
+## Sources and credits
+
+Public snapshots downloaded 2026-12-21:
+
+- Website and crest: https://argentgryphon.com/
+- Library: https://argentgryphon.com/sources/journal.json
+- Ranks: https://argentgryphon.com/sources/ranks.json
+- Existing public code: https://github.com/equoez/AGWeb
+- Local EB Garamond / Cinzel font files: existing site's `/fonts/` directory.
+- Requested Light spell icon: TibiaWiki / Tibia (CipSoft), supplied reference:
+  https://static.wikia.nocookie.net/tibia/images/4/48/Light.gif/revision/latest?cb=20111113182636&path-prefix=en&format=original
+  The image host supplies WebP data despite the `.gif` URL; saved unchanged as `light.gif`.
+- Book art reference supplied by the user: https://tibia.fandom.com/wiki/Books
+  This page refused automated access. Inventory books in this prototype are original
+  procedural pixel drawings, not downloaded Tibia book sprites.
+
+Existing site content, crest and Tibia assets retain their respective owners' rights.
+The public GitHub project had no declared licence when checked. This is an unpublished
+review concept, not a licence grant for the source material.
+
+## Verification
+
+The browser smoke test passed on 2026-12-21 in headless Chromium, covering darkness/light,
+walking, 25 catalogue entries, search, chapter reading/navigation, sealed volumes, role
+previews, both public wings, the Legion gate, keyboard controls and a 390 px mobile layout.
+There were no JavaScript errors or failed network requests during the tested flows.
+Screenshots are in `previews/`.
+
+Optional: rerun the test while the local server is running:
+
+```sh
+npm install
+npx playwright install chromium --only-shell
+npm test
+```
+
+Playwright is a development-only test dependency. The prototype itself needs no npm
+installation. `ARGENT_LIBRARY_URL` can override the local URL. Screenshots go to the
+system temporary directory, or `ARGENT_SCREENSHOT_DIR` when supplied.
+
+## GitHub Pages
+
+The runtime uses relative asset and data URLs and works under a repository subpath.
+The `.nojekyll` file allows GitHub Pages to serve these static files directly.
+
+For a repository named `argentgryphon`:
+
+1. Put `index.html`, `style.css`, `app.js`, `.nojekyll`, `assets/` and `data/` in the
+   repository root, preserving any existing work elsewhere in the repository.
+2. In **Settings → Pages**, select **Deploy from a branch**, then the appropriate
+   branch (usually `main`) and **/ (root)**. Save.
+3. Wait for the Pages build/deployment to complete, then use the URL GitHub displays.
+
+No npm build step is needed. The demo role selector remains a demonstration on Pages;
+real Discord login and private-text access require the existing authenticated server.

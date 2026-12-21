@@ -1,0 +1,12 @@
+{
+  "name": "argent-library-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "First-person pixel library concept for Argent Gryphon",
+  "scripts": {
+    "test": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
