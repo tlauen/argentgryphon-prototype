@@ -15,6 +15,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
     const samples=await p.evaluate(()=>walkSamples);const files=new Set(samples.map(s=>s.file));assert.ok(files.has(stem+'1.png')&&files.has(stem+'2.png'),direction+' uses both supplied frames');assert.equal(samples.at(-1).file,stem+'1.png','standing uses the supplied first frame');
     assert.ok(samples.every(s=>[stem+'1.png',stem+'2.png'].includes(s.file)),'no unrelated character is substituted');
     assert.ok(samples.some(s=>Math.abs(s.x-Math.round(s.x))>.08||Math.abs(s.y-Math.round(s.y))>.08),'visible intermediate tile steps');
+    assert.ok(samples.every(s=>direction==='north'?s.y<=4.03:direction==='south'?s.y>=3.97:direction==='east'?s.x>=3.97:s.x<=4.03),'the first rendered step never jumps backwards');
     assert.ok(samples.every(s=>Math.abs(s.x*4-Math.round(s.x*4))<.07&&Math.abs(s.y*4-Math.round(s.y*4))<.07),'movement uses 8 px advances rather than continuous sliding');assert.deepEqual(errors,[]);await context.close();
   }
   for(const reducedMotion of ['no-preference','reduce']){

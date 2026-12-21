@@ -472,7 +472,7 @@
     }
     // Collision and paths use tile coordinates; only the displayed position
     // glides. Keep the supplied two-frame gait running across consecutive steps.
-    const elapsed=Math.min(1,(now-lastMoveAt)/STEP_MS);
+    const elapsed=Math.max(0,Math.min(1,(now-lastMoveAt)/STEP_MS));
     // Four visible 8 px advances per tile keep the movement deliberately stepped.
     const progress=reduceMotion?1:Math.floor(elapsed*4)/4;
     player.drawX=stepFrom.x+(player.x-stepFrom.x)*progress;
