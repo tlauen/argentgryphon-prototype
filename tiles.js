@@ -71,7 +71,7 @@
     });
     for(const y of [25,19,13,7])for(const x of [11,17])setTile(x,y,'standingLight');
     setTile(14,30,'lectern',{section:0,wing:'left'});
-    setTile(16,31,'archivist');
+    setTile(16,32,'archivist');
     setTile(12,33,'plant');setTile(16,33,'plant');
     for(const [x,y]of [[13,1],[14,1],[13,2]])setTile(x,y,'statuePart');
     setTile(14,2,'statue');
