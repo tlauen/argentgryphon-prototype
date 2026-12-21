@@ -22,8 +22,6 @@
   let previousFrame = 0;
   let spellSpokenUntil = 0;
   let archivistSpeech = null;
-  let stepStarted = -Infinity;
-  let stepFrom = {x:player.x,y:player.y};
   let lastLight = state.light;
   let highlighted = null;
   let notice = '';
@@ -75,7 +73,6 @@
     for(const y of [25,19,13,7])for(const x of [11,17])setTile(x,y,'standingLight');
     setTile(14,30,'lectern',{section:0,wing:'left'});
     setTile(16,32,'archivist');
-    for(const x of [10,18])tile(x,33).shield=true;
     setTile(12,33,'plant');setTile(16,33,'plant');
     for(const [x,y]of [[13,1],[14,1],[13,2]])setTile(x,y,'statuePart');
     setTile(14,2,'statue');
@@ -165,8 +162,6 @@
       if (t?.kind === 'gate') say('Locked · ' + rankName(t.rank) + ' access required.');
       return false;
     }
-    stepFrom={x:player.drawX,y:player.drawY};
-    stepStarted=now;
     player.x = x;
     player.y = y;
     player.moving = true;
@@ -204,7 +199,6 @@
           player.y = roomCentres[currentRoom];
           player.drawX = player.x;
           player.drawY = player.y;
-          stepFrom={x:player.x,y:player.y};stepStarted=-Infinity;player.moving=false;
           say('Your preview rank changed. You are back in the central aisle.');
           refreshHUD();
           return;
@@ -304,7 +298,7 @@
   // Original body frames and dye masks are composed in tibia-art.js.
   function drawCharacter(c, x, y, facing, archivist = false) {
     if (!art) return;
-    const phase = !archivist&&player.moving&&!reduceMotion ? 1+Math.floor((performance.now()-stepStarted)/75)%2 : 0;
+    const phase = 0; // The user selected the standing pose, including during movement.
     const sprite = art.outfit(archivist ? 'archivist' : 'traveller', facing, phase);
     c.drawImage(sprite, Math.round(x), Math.round(y));
   }
@@ -370,10 +364,6 @@
       if(t.wallArt)drawNative(t.wallArt,p);
       if(t.board)drawNative('roomBoard',p);
       if(t.lampArt)drawNative(t.lampArt,p,reduceMotion?0:Math.floor(time/240));
-      if(t.shield){
-        g.save();g.translate(p.x+5,p.y-25);g.transform(1,.75,0,1,0,0);
-        g.drawImage(art.item('wallShield'),0,0,22,28);g.restore();
-      }
     } else if(t.kind==='shelf'){
       const left=tile(x-1,y)?.kind==='shelf',right=tile(x+1,y)?.kind==='shelf';
       drawNative(!left?'shelfLeft':!right?'shelfRight':'shelfMiddle',p);
@@ -485,11 +475,9 @@
         if(!route.length&&pendingInspection){const object=pendingInspection;pendingInspection=null;inspect(object)}
       }
     }
-    // Logical movement keeps whole-tile collision; rendering glides between tiles.
-    const progress=reduceMotion?1:Math.min(1,(now-stepStarted)/140);
-    player.drawX=stepFrom.x+(player.x-stepFrom.x)*progress;
-    player.drawY=stepFrom.y+(player.y-stepFrom.y)*progress;
-    if(progress===1)player.moving=false;
+    // Move by whole tiles with the selected standing pose; no walking animation.
+    player.drawX=player.x;player.drawY=player.y;
+    if(now-lastStep>180)player.moving=false;
     $('scene-note').textContent=now<noticeUntil?notice:state.light?'Tap the floor to walk · E to read nearby books':'The archive is dark. Cast Utevo lux to find your way.';
     $('interact').querySelector('span').textContent=describe(nearestObject());
     draw(now);

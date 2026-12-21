@@ -170,7 +170,7 @@ has a separate regression test, `npm test`.
 
 ## User-selected Tibia art
 
-Prototype 02 uses 128 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
+Prototype 02 uses 91 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
 The original PNGs are copied unchanged and remain in `assets/tibia/`, with source-file
 SHA-256 values in `data/tibia-art.json`. Only the selected files are included, rather
 than the entire sprite collection.
@@ -178,12 +178,11 @@ than the entire sprite collection.
 - Floors: `00208.png` and `00209.png`, laid in a checkerboard; the red carpet is
   restored along the central aisle.
 - Walls: the older white plaster and brown timber set (`00053`–`00068`, selected parts).
-- Bookcases: the requested south-facing `03166`–`03175` family, assembled from native
-  left, middle and right sections.
-- Traveller: the standing pose plus two original walking poses in all four directions
-  (`03410`–`03421` and their `03510`–`03521` dye masks). The coat colour follows the
-  standing sprite. Position rendering interpolates over 140 ms; collision remains on
-  whole tiles. Reduced motion keeps the standing pose and immediate tile movement.
+- Bookcases: the older, coarsely pixelled wooden case (`03223`, `03224`, `03227`, `03230`),
+  finished with the native south-end pieces (`03176`, `03229`, source item 2440).
+- Traveller: the original standing outfit and four directional colour masks. The standing
+  pose is used throughout movement; position changes by whole tiles without a walking
+  animation.
 - Desks, chairs, lamps, plants, wall hangings and inventory books also use supplied art.
 
 `atlas.png` packs the selected PNGs without rescaling or changing their pixels, so normal
@@ -213,10 +212,8 @@ GitHub Pages nor normal visitors need to run this development command.
   (closed) and 1630 (open). The incorrectly selected bamboo-frame family is removed.
   Public-room door objects are present and permanently open; restricted rooms continue
   to use the existing demo rank rules.
-- Two upright shields hang near the entrance. `assets/argent-shield-wall-source.png`
-  is an AI-assisted adaptation of the supplied `00296`, preserving its red/silver
-  gryphon motif and adding a mounting loop. The derived 24×32 sprite is rendered
-  along the wall angle. Original Tibia PNGs remain unchanged.
+- The Argent Gryphon shield (`00296`) and walking-frame animation remain deferred
+  at the user's explicit request. No wall-mounted shield adaptation has been added.
 
 The sprite manifest and atlas requests are revisioned together to prevent old cached
 art from being mixed with a newly deployed scene.
@@ -257,6 +254,3 @@ south, on both sides of the hall. No other boards or wall lamps are placed.
 The hall reading table uses book `01220`; room tables retain `00514`. Ground
 beneath the room-side wall bases matches the yellow room floor. Exposed outer
 south/east wall bases and the exterior use void instead of hall checkerboard.
-
-`node tests/animation.cjs` checks both walking poses, standing reset, furniture
-collision, reduced motion and the wall shields.
