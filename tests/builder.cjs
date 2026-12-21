@@ -47,6 +47,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   await page.locator('[data-tool=erase]').click();await click(0,26);await page.locator('#undo').click();assert.equal((await draft()).cells[26][0].wallPiece,'wallPost');
   await page.locator('[data-tool=move]').click();await click(0,25);await click(0,24);assert.equal((await draft()).cells[24][0].wallPiece,'wallVertical');await page.locator('#undo').click();
   await choose('decoration','griffin-banner');await click(0,25);assert.equal((await draft()).cells[25][0].wallArt,'griffinBanner');
+  await choose('building','wall-ns');await click(0,24);await choose('decoration','griffin-banner-east');await click(0,24);assert.equal((await draft()).cells[24][0].wallArt,'griffinBannerEast');
   await choose('people','spawn');await click(0,28);assert.deepEqual((await draft()).spawn,{x:0,y:28});
   const popupPromise=context.waitForEvent('page');await page.locator('#preview').click();const preview=await popupPromise;
   await preview.waitForFunction(()=>window.libraryWorld&&document.body.dataset.artReady==='true');
@@ -55,6 +56,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   assert.equal(await preview.evaluate(()=>libraryWorld.inspectCell(0,26).wallSprite),'wallPost');
   assert.equal(await preview.evaluate(()=>libraryWorld.inspectCell(0,25).wallSprite),'wallVertical');
   assert.equal(await preview.evaluate(()=>libraryWorld.inspectCell(0,25).wallArt),'griffinBanner');
+  assert.equal(await preview.evaluate(()=>libraryWorld.inspectCell(0,24).wallArt),'griffinBannerEast');
   assert.match(await preview.locator('.builder-preview').textContent(),/Du prøver huset ditt/);
   await preview.locator('#start-light').click();
   await preview.keyboard.press('s');assert.deepEqual(await preview.evaluate(()=>libraryWorld.position),{x:0,y:28},'custom gate blocks visitors');

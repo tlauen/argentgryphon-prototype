@@ -337,3 +337,7 @@ og i tekstfeltet. Heile fotavtrykket kan inspiserast. `tests/scene-details.cjs`
 kontrollerer stabil storleik, proporsjonar, lys, bannerryddejobben, skjolda og
 statueinnskrifta. Byggjartesten kontrollerer nytt banner i kartfil og førehandsvising,
 og at oppryddinga bevarer resten av kladden og kan angrast.
+
+Begge nye bannerretningane finst under Lys og pynt: sør frå
+`griffin banner tibia.png` og aust frå `east64.png`. Begge PNG-filene er brukte
+uendra og blir tekne med ved lagring, import og førehandsvising.

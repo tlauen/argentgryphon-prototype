@@ -36,7 +36,7 @@ window.ArchiveMapFile=(()=>{
         if(t.chairFacing!==undefined){if(!['north','south'].includes(t.chairFacing))throw Error('Ugyldig stolretning.');out.chairFacing=t.chairFacing;}
         if(t.wallPiece!==undefined){if(t.kind!=='wall'||!['wallVertical','wallHorizontal','wallCorner','wallPost'].includes(t.wallPiece))throw Error('Ukjend veggdel.');out.wallPiece=t.wallPiece;}
         if(t.board!==undefined)out.board=room(t.board);
-        if(t.wallArt!==undefined){if(!['banner','wallHangingEast','wallHangingSouth','griffinBanner'].includes(t.wallArt))throw Error('Ukjend veggpynt.');out.wallArt=t.wallArt;}
+        if(t.wallArt!==undefined){if(!['banner','wallHangingEast','wallHangingSouth','griffinBanner','griffinBannerEast'].includes(t.wallArt))throw Error('Ukjend veggpynt.');out.wallArt=t.wallArt;}
         if(t.lampArt!==undefined){if(!['wallLampEast','wallLampSouth'].includes(t.lampArt))throw Error('Ukjend vegglampe.');out.lampArt=t.lampArt;}
         return out;
       });

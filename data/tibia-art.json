@@ -1140,6 +1140,11 @@
       "file": "assets/griffin-banner.png",
       "source": "User-supplied griffin banner tibia.png",
       "sha256": "0e370ac17e4c5008245ca636e572405cd05d03cdb8403065e1e12ae81ffebe00"
+    },
+    "griffinBannerEast": {
+      "file": "assets/griffin-banner-east.png",
+      "source": "User-supplied east64.png",
+      "sha256": "d3c58491ea551abe3ebffb2d65ed5c5fc9b5ecb5f5f57299bb144b91259e8aca"
     }
   }
 }
