@@ -5,7 +5,8 @@
   "description": "Two interactive pixel library concepts for Argent Gryphon",
   "scripts": {
     "test": "node tests/browser.cjs",
-    "test:tiles": "node tests/tiles.cjs"
+    "test:tiles": "node tests/tiles.cjs",
+    "build:atlas": "node scripts/build-sprite-atlas.cjs"
   },
   "devDependencies": {
     "playwright": "1.66.1"

@@ -1,0 +1,501 @@
+{
+  "source": "User-supplied Tibia-sprites folder; original PNG files are copied unchanged.",
+  "items": {
+    "wallVertical": {
+      "sourceItem": 1281,
+      "dimensions": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        60,
+        59,
+        58,
+        57
+      ]
+    },
+    "wallHorizontal": {
+      "sourceItem": 1282,
+      "dimensions": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        56,
+        55,
+        54,
+        53
+      ]
+    },
+    "wallCorner": {
+      "sourceItem": 1285,
+      "dimensions": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        68,
+        67,
+        66,
+        65
+      ]
+    },
+    "shelfHorizontal": {
+      "sourceItem": 2438,
+      "dimensions": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        3230,
+        3227,
+        3224,
+        3223
+      ]
+    },
+    "shelfVertical": {
+      "sourceItem": 2438,
+      "dimensions": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        3230,
+        3227,
+        3224,
+        3223
+      ]
+    },
+    "desk": {
+      "sourceItem": 2315,
+      "dimensions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        5774
+      ]
+    },
+    "chair": {
+      "sourceItem": 2378,
+      "dimensions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        5808
+      ]
+    },
+    "gateClosed": {
+      "sourceItem": 1415,
+      "dimensions": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        5708,
+        5707,
+        5706,
+        5705
+      ]
+    },
+    "gateOpen": {
+      "sourceItem": 1419,
+      "dimensions": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        5712,
+        5711,
+        5710,
+        5709
+      ]
+    },
+    "plant": {
+      "sourceItem": 3870,
+      "dimensions": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        7479,
+        7478,
+        7477,
+        7476
+      ]
+    },
+    "pot": {
+      "sourceSprite": 1182,
+      "dimensions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        1182
+      ]
+    },
+    "banner": {
+      "sourceItem": 2601,
+      "dimensions": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        2967,
+        2966
+      ]
+    },
+    "paper": {
+      "sourceItem": 2820,
+      "dimensions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        2480
+      ]
+    },
+    "candle": {
+      "sourceItem": 3280,
+      "dimensions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "sprites": [
+        203,
+        204
+      ]
+    },
+    "torch": {
+      "sourceItem": 2943,
+      "dimensions": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "sprites": [
+        0,
+        7289,
+        0,
+        7290,
+        0,
+        7289,
+        0,
+        7291
+      ]
+    },
+    "floorDark": {
+      "sourceItem": 1211,
+      "dimensions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        208
+      ]
+    },
+    "floorLight": {
+      "sourceItem": 1210,
+      "dimensions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        209
+      ]
+    }
+  },
+  "outfits": {
+    "traveller": {
+      "sourceOutfit": 128,
+      "dimensions": [
+        1,
+        1,
+        2,
+        4,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        3413,
+        3513,
+        3416,
+        3516,
+        3410,
+        3510,
+        3419,
+        3519
+      ],
+      "colours": {
+        "head": [
+          145,
+          104,
+          64
+        ],
+        "body": [
+          102,
+          135,
+          75
+        ],
+        "legs": [
+          102,
+          86,
+          59
+        ],
+        "feet": [
+          75,
+          57,
+          39
+        ]
+      }
+    },
+    "archivist": {
+      "sourceOutfit": 145,
+      "dimensions": [
+        1,
+        1,
+        1,
+        4,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        11118,
+        11119,
+        11120,
+        11121
+      ]
+    }
+  },
+  "books": [
+    1220,
+    2475,
+    3314,
+    3315,
+    3316,
+    3317,
+    3318,
+    51,
+    52
+  ],
+  "originalFilesSha256": {
+    "00051.png": "0a876293ab3dddefa5de18c6b7c55ca17cbec95856378d2d3a6907c40aa67eeb",
+    "00052.png": "50972b82b7095af2222e8f40b55d818a99da8d11789eb466c3ff48e51ebb0419",
+    "00053.png": "869d43fdae30c989289cb29990ceaf953685fc5e164a1c78fb28e80d3b4542d5",
+    "00054.png": "8fdc53d884ec349261aa383f8239287b690cac37a2e5674eab77da7a8f3f1b47",
+    "00055.png": "d937e57d10bd8b14fc1969bd1e07c242c84cb76e9694b4ee19ff1788cf61b769",
+    "00056.png": "cf4c3956f17369d60d0096a1629f716220714d69da4861d419f3ddc4bc6dac8d",
+    "00057.png": "eb0a01c88e8ba346c73f60f14d5fdd92befd72f6a40e5ce586195c0c94b87ca7",
+    "00058.png": "6e3f8838876641586a199913044e05ca2d15625631f684c505ee127a4e4735c3",
+    "00059.png": "577f89be62904f9d6e2e78527ffa5d4e07cf9a68d14a57a5e3a90135186ea989",
+    "00060.png": "c0462710e7b5fbb1bfbe3048de7bf9f25f6b5c7860d527af18fd96ae945550e2",
+    "00065.png": "5791c2e654495896d23f3164009b9294c4b647937df1d5ff2a1dde41a7a182c5",
+    "00066.png": "31e2422f6d95c2757a4782f8bb073fa9de184913b029a5de46c71df3b31b68f7",
+    "00067.png": "440587961b4ac7d5ee8398b78eca9054ec7a46765aeb88719e203702504fa457",
+    "00068.png": "a753bde13a50ddbd4b9a9c4d86b71f6f506dd3a63dd2c55e8e6d2dd869b4ca06",
+    "00203.png": "238c41ab1647ace98d4dd47a8b9c2e289247749c5ece26bcbee463cfecb06e14",
+    "00204.png": "238c41ab1647ace98d4dd47a8b9c2e289247749c5ece26bcbee463cfecb06e14",
+    "00208.png": "34dc68a26a3462b55db9ef2b52f17def629c563b7b84b556e23f88cbc7ab2107",
+    "00209.png": "165e27857fdc69fa229dc9b1651bd418e0c812669f0ff9a2099a9b501fd7fe7d",
+    "01182.png": "2788427db564cad6e48399955d26f339580ba071c248317f3ac3d16cd9008420",
+    "01220.png": "4f7da34e3ebfe1f2bd427aa347779c5d261dce8d5a4bfe63ea197bcd023df627",
+    "02475.png": "29e121b3389877a481a784b9e94d121e47e63f86c09c629754b09debbf6d4de0",
+    "02480.png": "1d2fe5c32e00bbc0d91550aa6bae9238d819d0ffec61c565a80ed300c98bed37",
+    "02966.png": "364463553bef5d819d7a051750fb2eceb27aff95bb40cec888e625bf54aabcde",
+    "02967.png": "03b197cf877771fe82423c61bd645f11fd7bc998cfab22e2213f1ced14e60fd1",
+    "03223.png": "cd714be75245a3b7f289bbf7fb6b7744656c55399f2f9d1016b3a66ddbf966ff",
+    "03224.png": "7b33b09a8fcfa9ec543097e3190bcbf3bb09de45db8f7dc1cd5c4d56214df609",
+    "03227.png": "5b62245e911e3790983b03b7d91d1250c5d7a460e3e25818e75f4447b490d9d2",
+    "03230.png": "f06753a91d6131822342f87d821e3db7754d1ff00a13b74114f01170f5c4aa11",
+    "03314.png": "3d99b2e6a34501f5941eedab4ce2fe4338f859b48d90ba98189022063a211d03",
+    "03315.png": "1abdcfdc641d9640f0c3c003eeed2cd9b1f28c8436f6a9e0c73473f5d8aa6c43",
+    "03316.png": "ee66f309a1a9a1ab5ce7537c2f7dab497df75d1473ac8c232f2d79b560fc3df4",
+    "03317.png": "4a5cd9d85e7d4ed3f06cf422ec7f22354e5d63fee764843d728d26ec1dcf79a1",
+    "03318.png": "2e9a331db734bb28cba9597df7e4767659da718d948bf16eadbed83f38d5bdde",
+    "03410.png": "fa10c1e9227b8a5f5ac3d3140343a57a32c98786c395eb4aeacd5b60d7f7e709",
+    "03413.png": "ff6d76a0feac0542526c6b77aa122f2f2411525629c9b39c58a869c93a2d6952",
+    "03416.png": "519751e5dc9236835e03c7cb2ce022061f5be46423b4ef1d4c8887b4ad6433b1",
+    "03419.png": "ba2f4baa9a1ba3cd111c276c3e3ea132efaf1264ff5b875af28875ea3eda8be2",
+    "03510.png": "20e05b05e0283d5fa258c9033bdc81daaadf53037c9de13e06c46edf3fe59b91",
+    "03513.png": "b08ce95c5b51e044d4339085e74ad05cde4c171b93a109a2a2efc1036ae3b28b",
+    "03516.png": "5170b6f61b87d4a5874e9e766e6d5a43337a8ed97e4015f252c31486c9062554",
+    "03519.png": "28cc570bd2bb67a567eaa88500ae4606ab55630c265e4a4663c5c9edb05891c3",
+    "05705.png": "d08de0a8d1ea849d3bda6c940d0a21c53a1b0f0744f238217ff45b2579bfc037",
+    "05706.png": "e3af6bb5e31a2e96540a9ffc135703de69a312775f9e8decc6295551dc099ec7",
+    "05707.png": "33d9ae86f660a9887f82bd810d801b2a83654310538c6418870378a48dd20c79",
+    "05708.png": "d9fbf98bc3c5c5bc6bd60b5ff16eab5cb1ba50db3324d188997e44dde586456f",
+    "05709.png": "e49288aed8adac55825317d9656f59557b497aa6bef861c8047eed3a003eaf7d",
+    "05710.png": "abf752fdd1726708f630599adf5e6e92f47a17b26ab41b6e416e9169ac496a22",
+    "05711.png": "3e25f3365ef5811a38d216557a1ef9aef1288378eeba07b366ffdc5ab9a26d4f",
+    "05712.png": "53e1fd5a9f174f701c518f9c33423ebc423157d0cf68ace2296a4fc68ebd29f0",
+    "05774.png": "1fa33b1795bdb444069495ae0cfcfd815595bf67b9ec14a6f528894771b27f01",
+    "05808.png": "6ba6e1ff88a2fed13a6d0dcff8f49a8d8ffc9813022023d9b8275c1b190ffd72",
+    "07289.png": "502f3e34bf696f34bf6c9402f8eb4240ed6f247cba6d47e7c1d43c7f1f4f458c",
+    "07290.png": "426866fa1aa99d98b12869a9689e33e95ca062bd3306264cef590e4c315122ae",
+    "07291.png": "760406c364411a2e869e95f1db28f65e0f8a622607ab170188e185cc4194d2c4",
+    "07476.png": "a0d076aac6f217f0768a04e6bdd9d2370c9bce90e02aea624fb1c1e9d8c423a8",
+    "07477.png": "f159f0e4bf11d184b263e98885d937966a0835cc5dcae09461c92d43586934ea",
+    "07478.png": "44968f35c8f3cdb48c0c9f66dd161a7cdef8512f1404c2551f266e6c06fbc239",
+    "07479.png": "a35a6d9686f1a7d11af3280b6c7a74eca66b425bec7f4f8154a30610051e187b",
+    "11118.png": "d6e78103bc93af367b2a1634f5a85caabb58f23f023e11b6e8ee99934b19cf9e",
+    "11119.png": "14e6eef3199b998c0569bb3d5d75a763d269f61d6f0f68431a63ac6813824841",
+    "11120.png": "077ab80ea38b611ad127b5f3467a7c9aa4bfdd0bef9653d25c1626f52e09d8dd",
+    "11121.png": "98220847a163405be1fcbc50499a6a17e20717c49fc4f0dd3457f4643612a673"
+  },
+  "atlas": {
+    "file": "assets/tibia/atlas.png",
+    "columns": 10,
+    "tileSize": 32,
+    "ids": [
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      65,
+      66,
+      67,
+      68,
+      203,
+      204,
+      208,
+      209,
+      1182,
+      1220,
+      2475,
+      2480,
+      2966,
+      2967,
+      3223,
+      3224,
+      3227,
+      3230,
+      3314,
+      3315,
+      3316,
+      3317,
+      3318,
+      3410,
+      3413,
+      3416,
+      3419,
+      3510,
+      3513,
+      3516,
+      3519,
+      5705,
+      5706,
+      5707,
+      5708,
+      5709,
+      5710,
+      5711,
+      5712,
+      5774,
+      5808,
+      7289,
+      7290,
+      7291,
+      7476,
+      7477,
+      7478,
+      7479,
+      11118,
+      11119,
+      11120,
+      11121
+    ]
+  }
+}

@@ -103,6 +103,7 @@ function renderBooks(){
    Inspired by the Tibia inventory reference, without relying on external image hosts. */
 const covers=['#6a3430','#3b574c','#39516d','#765c31','#664b6b','#476542','#795a39'];
 function bookSprite(seed){
+ if(tileMode&&window.TibiaArt)return window.TibiaArt.bookURL(seed);
  const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');const r=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
  // Tilted top face and stepped edges retain an inventory-sprite silhouette.
  r(4,7,21,19,'#171a15');r(6,5,19,2,'#171a15');r(25,8,2,18,'#171a15');r(6,26,19,2,'#171a15');

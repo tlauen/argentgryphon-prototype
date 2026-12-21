@@ -9,9 +9,10 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   const errors=[],failed=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>failed.push(r.url()));
   await page.goto(base+'prototype-2.html');
-  await page.waitForFunction(()=>window.libraryWorld&&document.getElementById('library-status').textContent.startsWith('13 OPEN'));
+  await page.waitForFunction(()=>window.libraryWorld&&document.body.dataset.artReady==='true'&&document.getElementById('library-status').textContent.startsWith('13 OPEN'));
   await page.evaluate(()=>document.fonts.ready);
   assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:14,y:33});
+  assert.equal(await page.evaluate(()=>TibiaArt.fileCount),62);
   assert.equal(await page.locator('#light').getAttribute('aria-pressed'),'false');
   await page.screenshot({path:path.join(screenshotDir,'argent-tiles-dark.png'),fullPage:true});
   await page.locator('#light').click();await page.waitForTimeout(1000);
@@ -33,6 +34,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   await clickTile(8,26);
   await page.waitForSelector('#shelf-dialog[open]');
   assert.equal(await page.locator('.book-card').count(),6);
+  assert.match(await page.locator('.book-card img').first().getAttribute('src'),/^data:image\/png/);
   assert.ok((await page.evaluate(()=>libraryWorld.position)).x<10);
   await page.screenshot({path:path.join(screenshotDir,'argent-tiles-books.png'),fullPage:true});
   await page.locator('.book-card').first().click();await page.waitForSelector('#reader[open]');assert.ok((await page.locator('#chapter-body').textContent()).length>100);
@@ -58,7 +60,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   await page.locator('#light').click();assert.equal(await page.locator('#light').getAttribute('aria-pressed'),'false');
   const touch=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   touch.on('pageerror',e=>errors.push(e.message));touch.on('requestfailed',r=>failed.push(r.url()));
-  await touch.goto(base+'prototype-2.html');await touch.waitForFunction(()=>window.libraryWorld&&document.getElementById('library-status').textContent.startsWith('13 OPEN'));
+  await touch.goto(base+'prototype-2.html');await touch.waitForFunction(()=>window.libraryWorld&&document.body.dataset.artReady==='true'&&document.getElementById('library-status').textContent.startsWith('13 OPEN'));
   await touch.locator('#light').tap();await touch.locator('#forward').tap();
   assert.deepEqual(await touch.evaluate(()=>libraryWorld.position),{x:14,y:32});
   assert.equal(await touch.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
@@ -66,6 +68,6 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   assert.equal(await touch.locator('#reader-book').textContent(),'Gray Butchers');
   await touch.close();
   assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
-  console.log(JSON.stringify({result:'PASS',checks:['dark entry','light spell','keyboard after button focus','four-way movement','furniture collision','lectern reader','click-to-walk pathfinding','walk into open side room','shelf catalogue','public chapter reader','physical gate collision','rank opens gate','rank revocation returns to aisle','search','mobile canvas and layout','touch controls','mobile touch events and reader','no JavaScript errors','no failed requests']},null,2));
+  console.log(JSON.stringify({result:'PASS',checks:['62 original sprites loaded','native book graphics','dark entry','light spell','keyboard after button focus','four-way movement','furniture collision','lectern reader','click-to-walk pathfinding','walk into open side room','shelf catalogue','public chapter reader','physical gate collision','rank opens gate','rank revocation returns to aisle','search','mobile canvas and layout','touch controls','mobile touch events and reader','no JavaScript errors','no failed requests']},null,2));
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

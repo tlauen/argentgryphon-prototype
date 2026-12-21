@@ -52,6 +52,8 @@ For a different computer, change the `cd` path to the copied folder.
 - `app.js`: shared catalogue, demo access model, pixel books and sanitised reader.
 - `hall.js`: first-person raycaster and animation for prototype 01.
 - `prototype-2.html`, `tiles.css`, `tiles.js`: overhead tile world and controls for prototype 02.
+- `tibia-art.js`, `data/tibia-art.json`, `assets/tibia/`: selected original Tibia sprites,
+  object composition and lossless loading atlas.
 - `data/library.json`: public library snapshot; includes sealed metadata stubs.
 - `data/ranks.json`: existing public rank definitions.
 - `assets/`: locally downloaded crest, fonts and requested spell icon.
@@ -95,8 +97,8 @@ Public snapshots downloaded 2026-12-21:
   https://static.wikia.nocookie.net/tibia/images/4/48/Light.gif/revision/latest?cb=20111113182636&path-prefix=en&format=original
   The image host supplies WebP data despite the `.gif` URL; saved unchanged as `light.gif`.
 - Book art reference supplied by the user: https://tibia.fandom.com/wiki/Books
-  This page refused automated access. Inventory books in this prototype are original
-  procedural pixel drawings, not downloaded Tibia book sprites.
+  This page refused automated access. Prototype 01 retains procedural pixel books. Prototype 02 now uses the original
+  Tibia book PNGs supplied by the user.
 
 Existing site content, crest and Tibia assets retain their respective owners' rights.
 The public GitHub project had no declared licence when checked. This is a review concept, not a licence grant for the source material.
@@ -142,9 +144,9 @@ real Discord login and private-text access require the existing authenticated se
 
 ## Prototype 02 — playable pixel library
 
-A character in a green cloak explores the archive from an oblique overhead view inspired
-by classic tile RPGs such as Tibia. All environment and character art is drawn locally
-in Canvas. This is a standalone browser prototype, with no connection to a game server.
+A traveller explores the archive from an oblique overhead view inspired by classic tile
+RPGs such as Tibia. Environment, character and inventory book art use the original Tibia
+sprites supplied by the user, composed locally in Canvas. This is a standalone browser prototype, with no connection to a game server.
 
 - Move in four directions with WASD or the arrow keys. Tap the direction buttons on mobile.
 - Click/tap a floor tile to follow a path there; furniture and walls block movement.
@@ -156,7 +158,8 @@ in Canvas. This is a standalone browser prototype, with no connection to a game 
 - Switching to an unauthorised role inside a sealed room returns the traveller to the aisle.
 - Prototype switching links are available at the top of both pages.
 
-The tile map, collision/pathfinding and original sprites are in `tiles.js`. The two
+The tile map and collision/pathfinding are in `tiles.js`. Original graphics are loaded
+and assembled by `tibia-art.js` from `data/tibia-art.json` and `assets/tibia/`. The two
 prototypes share public data and the same sanitised book reader through `app.js`.
 No private text is introduced by the second prototype.
 
@@ -164,3 +167,31 @@ Run `npm run test:tiles` while the local HTTP server is running to verify keyboa
 click navigation, furniture and gate collision, actual touch events in a mobile browser
 context, the chapter reader, rank changes, and the 390 px layout. The original prototype
 has a separate regression test, `npm test`.
+
+## User-selected Tibia art
+
+Prototype 02 uses 62 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
+The original PNGs are copied unchanged and remain in `assets/tibia/`, with source-file
+SHA-256 values in `data/tibia-art.json`. Only the selected files are included, rather
+than the entire sprite collection.
+
+- Floors: exactly `00208.png` and `00209.png`, laid in a checkerboard.
+- Walls: the older white plaster and brown timber set (`00053`–`00068`, selected parts).
+- Bookcases: the older, coarsely pixelled wooden case (`03223`, `03224`, `03227`, `03230`).
+- Traveller: the original standing outfit and four directional colour masks. The standing
+  pose is used throughout movement; position changes by whole tiles without a walking
+  animation.
+- Desks, chairs, lamps, plants, wall hangings and inventory books also use supplied art.
+
+`atlas.png` packs the selected PNGs without rescaling or changing their pixels, so normal
+scene startup fetches one image instead of dozens. Composition uses native 32 px cells
+and bottom-right object anchors. Outfit colours are applied with the original dye mask;
+source PNGs are never overwritten. Metadata records the selected source sprite numbers
+and item/outfit identifiers for an implementer to review.
+
+Tibia art belongs to CipSoft. This asset replacement was requested by the user for the
+prototype; source asset rights are unchanged.
+
+To rebuild the lossless atlas from the committed PNGs after installing the test tools,
+run `npm run build:atlas`. The script verifies the source-file hashes first. Neither
+GitHub Pages nor normal visitors need to run this development command.

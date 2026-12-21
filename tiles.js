@@ -1,5 +1,5 @@
 'use strict';
-/* Prototype 02: a tile-based, oblique-overhead library with original pixel art.
+/* Prototype 02: a tile-based, oblique-overhead library using the user-supplied Tibia sprites.
    app.js supplies the public catalogue, sanitised reader and demo rank model.
    No game client, server protocol or proprietary game code is emulated. */
 (() => {
@@ -15,7 +15,7 @@
   const player = { x: 14, y: 33, drawX: 14, drawY: 33, facing: 'north', moving: false };
   const camera = { x: 0, y: 0 };
   const keys = new Set();
-  const sprites = new Map();
+  let art = null;
   let route = [];
   let pendingInspection = null;
   let lastStep = 0;
@@ -262,104 +262,20 @@
     if (!route.length && object) inspect(object);
   });
 
-  function hash(x, y, salt = 0) {
-    return ((Math.imul(x + 83, 374761393) ^ Math.imul(y + 19, 668265263) ^ salt * 7919) >>> 0) / 4294967296;
-  }
   function box(c, x, y, width, height, colour) {
     c.fillStyle = colour;
     c.fillRect(Math.round(x), Math.round(y), width, height);
   }
-  function makeSprite(key, width, height, painter) {
-    const c = document.createElement('canvas'); c.width = width; c.height = height;
-    painter(c.getContext('2d'));
-    sprites.set(key, c);
-  }
-  function buildSprites() {
-    for (let variant = 0; variant < 6; variant++) {
-      makeSprite('floor'+variant,32,32,c=>{
-        box(c,0,0,32,32,'#353c32');
-        for(let row=0;row<2;row++)for(let col=0;col<2;col++){
-          const n=Math.floor(hash(col+variant*8,row+2)*12),x=col*16,y=row*16;
-          box(c,x+1,y+1,15,15,`rgb(${74+n},${80+n},${63+n})`);
-          box(c,x+2,y+1,13,1,'#85887266');box(c,x+15,y+2,1,13,'#272e2366');
-          for(let i=0;i<7;i++)box(c,x+2+Math.floor(hash(i,variant)*12),y+2+Math.floor(hash(variant,i)*12),2,1,i%2?'#b5ae7b22':'#1c281e33');
-        }
-      });
-    }
-    for (let variant=0;variant<3;variant++) {
-      makeSprite('wall'+variant,32,52,c=>{
-        box(c,0,11,32,39,'#22291e');
-        for(let row=0;row<3;row++)for(let col=-1;col<3;col++){
-          const x=col*17+(row%2)*8,y=15+row*11;
-          box(c,x+1,y,16,10,variant===1?'#62654c':'#575e49');box(c,x+2,y,14,1,'#93937a66');box(c,x+15,y+1,1,8,'#26302188');
-        }
-        box(c,0,8,32,7,'#73755a');box(c,0,7,32,2,'#96957a');box(c,0,14,32,2,'#333e2c');
-        box(c,0,47,32,4,'#111b1380');
-      });
-      makeSprite('shelf'+variant,32,48,c=>{
-        box(c,1,7,30,39,'#191d12');box(c,0,5,32,4,'#967343');box(c,1,4,30,2,'#c5a16a');
-        box(c,0,9,3,36,'#63482c');box(c,29,9,3,36,'#4d3b25');
-        const palette=['#886344','#5f7254','#465b6e','#925448','#8e824f','#66536e','#c1a375'];
-        for(let row=0;row<2;row++){
-          let x=4;const base=25+row*17;
-          for(let n=0;x<28;n++){
-            const w=2+Math.floor(hash(n+variant,row+4)*3),h=10+Math.floor(hash(row+variant,n+2)*4);
-            box(c,x,base-h,w,h,palette[(n+variant*2+row)%palette.length]);box(c,x,base-h,1,h,'#efd1a233');
-            box(c,x+1,base-h+2,Math.max(1,w-1),1,'#d8bd7c88');if(w>2)box(c,x+1,base-3,w-1,1,'#c8b47366');x+=w+1;
-          }
-          box(c,2,base,28,3,'#88613a');box(c,3,base,26,1,'#c8a36b');box(c,3,base+3,26,1,'#1b2315');
-        }
-      });
-    }
-    makeSprite('desk',48,40,c=>{
-      box(c,4,15,40,20,'#281e15');box(c,6,29,4,10,'#44321e');box(c,37,29,4,10,'#44321e');
-      box(c,2,10,44,20,'#8c6239');box(c,3,9,42,2,'#c29962');box(c,3,28,42,3,'#4c371f');
-      for(let y=13;y<28;y+=5)box(c,4,y,40,1,'#6a492d');
-      box(c,11,13,11,11,'#ded0a0');box(c,23,13,11,11,'#cbbc8c');box(c,22,13,1,12,'#6e5732');
-      for(let y=15;y<22;y+=3){box(c,13,y,7,1,'#857751');box(c,25,y,7,1,'#857751')}
-      box(c,35,13,5,3,'#bd9952');box(c,37,7,2,7,'#e0c787');box(c,37,4,2,4,'#f5c968');
-    });
-    makeSprite('plant',32,42,c=>{
-      box(c,10,28,13,11,'#765439');box(c,9,27,15,4,'#a07e52');box(c,11,38,11,2,'#3c3824');
-      const leaves=[[12,17,5,15],[6,13,8,6],[19,12,8,6],[13,5,7,12],[4,21,11,5],[18,22,10,5]];
-      leaves.forEach(([x,y,w,h],i)=>{box(c,x,y,w,h,['#3a5331','#527044','#79905a'][i%3]);box(c,x,y,w,1,'#acb87844')});
-    });
-    makeSprite('chair',32,32,c=>{box(c,7,11,19,13,'#4f3823');box(c,6,8,20,5,'#916539');box(c,9,24,3,6,'#41321e');box(c,22,24,3,6,'#41321e');box(c,9,15,14,7,'#7b4a38')});
-    makeSprite('gate',32,52,c=>{
-      box(c,0,8,4,40,'#4b5341');box(c,28,8,4,40,'#4b5341');
-      for(let x=6;x<29;x+=6){box(c,x,7,3,40,'#2a3528');box(c,x,7,1,40,'#9ca184')}
-      for(const y of [15,36]){box(c,2,y,28,4,'#46513b');box(c,3,y,26,1,'#9da37f')}
-      box(c,12,24,9,9,'#b09a52');box(c,15,27,3,5,'#323d27');box(c,14,20,5,4,'#b5ab70');box(c,15,21,3,3,'#303b27');
-    });
-    makeSprite('banner',32,57,c=>{
-      box(c,1,5,30,4,'#9c8750');box(c,5,9,23,37,'#5a2825');box(c,6,10,2,33,'#a8904c');box(c,25,10,2,33,'#a8904c');
-      box(c,8,46,17,5,'#5a2825');box(c,11,51,11,3,'#5a2825');box(c,14,19,6,18,'#c7b776');box(c,9,18,6,10,'#b7a261');box(c,20,17,5,10,'#b7a261');box(c,17,13,6,8,'#d9c98b');box(c,22,16,4,2,'#dfce8d');
-    });
-  }
-
-  // The character is drawn at 32 px: green cloak, leather boots, a silver gorget
-  // and a satchel. A two-frame gait changes legs/arms, not the camera perspective.
-  function drawCharacter(c, x, y, facing, walking, time, archivist=false) {
-    const step=walking&&!reduceMotion?(Math.floor(time/110)%2?1:-1):0;
-    const back=facing==='north',side=facing==='west'?-1:facing==='east'?1:0;
-    const coat=archivist?'#506c78':'#4d6c45',light=archivist?'#7a969a':'#789165';
-    c.fillStyle='#0c150f66';c.beginPath();c.ellipse(x+16,y+29,10,4,0,0,Math.PI*2);c.fill();
-    box(c,x+9,y+24+step,6,7,'#443325');box(c,x+18,y+24-step,6,7,'#443325');
-    box(c,x+9,y+29+step,7,3,'#27271d');box(c,x+18,y+29-step,7,3,'#27271d');
-    box(c,x+8,y+12,17,14,coat);box(c,x+7,y+15,19,9,coat);box(c,x+10,y+24,13,4,'#344c31');
-    box(c,x+8,y+15,3,10,light);box(c,x+21,y+14,4,12,'#2b4532');
-    if(back){box(c,x+11,y+13,10,13,'#58794f');box(c,x+16,y+15,2,11,'#749466')}
-    else {box(c,x+12,y+13,9,5,'#9bada0');box(c,x+12,y+14,9,1,'#d1d2b1');box(c,x+12,y+20,10,3,'#5a4328');box(c,x+15,y+20,3,2,'#c2a65c')}
-    box(c,x+5,y+16-step,4,8,coat);box(c,x+24,y+16+step,4,8,coat);
-    box(c,x+5,y+23-step,4,3,'#b79565');box(c,x+24,y+23+step,4,3,'#b79565');
-    box(c,x+24,y+19,5,7,'#8f683d');box(c,x+25,y+20,3,1,'#c39b5b');
-    box(c,x+11,y+3,11,11,'#3a3023');box(c,x+10,y+2,12,5,'#59422a');box(c,x+12,y+1,8,2,'#725638');
-    if(!back){box(c,x+12+side*2,y+7,8,7,'#c7a67a');box(c,x+12+side*2,y+6,8,2,'#d6bc8f');box(c,x+13+side*3,y+9,2,1,'#292d25');if(!side)box(c,x+18,y+9,2,1,'#292d25');box(c,x+15+side*2,y+13,3,1,'#8e6b4c')}
-    else {box(c,x+11,y+5,11,7,'#59422a');box(c,x+13,y+5,7,2,'#725638')}
+  // Original body frames and dye masks are composed in tibia-art.js.
+  function drawCharacter(c, x, y, facing, archivist = false) {
+    if (!art) return;
+    const phase = 0; // The user selected the standing pose, including during movement.
+    const sprite = art.outfit(archivist ? 'archivist' : 'traveller', facing, phase);
+    c.drawImage(sprite, Math.round(x), Math.round(y));
   }
   function drawPortrait() {
     const c=$('portrait').getContext('2d');c.clearRect(0,0,48,56);c.imageSmoothingEnabled=false;
-    c.save();c.translate(0,4);c.scale(1.5,1.5);drawCharacter(c,0,0,'south',false,0);c.restore();
+    c.save();c.translate(0,4);c.scale(1.5,1.5);drawCharacter(c,0,0,'south');c.restore();
   }
   function resize() {
     const small=scene.getBoundingClientRect().width<580;
@@ -368,38 +284,41 @@
   function screenPosition(x,y) {
     return {x:Math.round((x-camera.x)*TILE),y:Math.round((y-camera.y)*TILE)};
   }
-  function drawGround(x,y,t) {
-    const p=screenPosition(x,y),variant=Math.floor(hash(x,y)*6);
-    g.drawImage(sprites.get('floor'+variant),p.x,p.y);
-    if(x>=13&&x<=15){
-      box(g,p.x,p.y,32,32,'#694f32');box(g,p.x+1,p.y,30,32,'#745b3b');
-      if(x===13) {box(g,p.x+2,p.y,2,32,'#b29a57');box(g,p.x+6,p.y,1,32,'#3d3e25')}
-      if(x===15) {box(g,p.x+28,p.y,2,32,'#b29a57');box(g,p.x+25,p.y,1,32,'#3d3e25')}
-      for(let i=0;i<6;i++)box(g,p.x+7+Math.floor(hash(x+i,y)*17),p.y+Math.floor(hash(y,x+i)*30),2,1,'#b69b5a33');
-    }
-    if((x===11||x===17)&&y%6===4){box(g,p.x+9,p.y+8,14,14,'#3b4433');box(g,p.x+12,p.y+11,8,8,'#8c8b5b')}
-    if(t.wing){const n=t.section;if((x===8||x===20)&&y===roomCentres[n]){box(g,p.x,p.y+8,32,16,'#594432');box(g,p.x,p.y+9,32,1,'#a48a4b');box(g,p.x,p.y+22,32,1,'#a48a4b')}}
+  function drawGround(x, y, t) {
+    const p = screenPosition(x, y);
+    // User-selected original floor PNGs 00208 and 00209, in a checkerboard.
+    g.drawImage(art.item((x + y) % 2 === 0 ? 'floorLight' : 'floorDark'), p.x, p.y);
   }
-  function drawObject(x,y,t,time) {
-    const p=screenPosition(x,y),variant=Math.floor(hash(x,y)*3);
-    if(t.kind==='wall'){
-      g.drawImage(sprites.get('wall'+variant),p.x,p.y-20);
-      // Wall sconces at chamber entrances.
-      if((x===10||x===18)&&roomCentres.some(c=>y===c-1))drawTorch(p.x+16,p.y-2,time,x+y);
-    } else if(t.kind==='shelf')g.drawImage(sprites.get('shelf'+variant),p.x,p.y-16);
-    else if(t.kind==='desk'||t.kind==='lectern')g.drawImage(sprites.get('desk'),p.x-8,p.y-8);
-    else if(t.kind==='chair')g.drawImage(sprites.get('chair'),p.x,p.y);
-    else if(t.kind==='plant')g.drawImage(sprites.get('plant'),p.x,p.y-10);
-    else if(t.kind==='banner')g.drawImage(sprites.get('banner'),p.x,p.y-25);
-    else if(t.kind==='gate'){
-      if(!gateOpen(t))g.drawImage(sprites.get('gate'),p.x,p.y-20);
-      else {box(g,p.x+2,p.y-10,3,38,'#8e9575');box(g,p.x+28,p.y-10,3,38,'#8e9575');box(g,p.x,p.y+26,32,2,'#aaa077')}
-    } else if(t.kind==='archivist')drawCharacter(g,p.x,p.y-6,'south',false,time,true);
+  function drawNative(name, p, frame = 0) {
+    const sprite = art.item(name, frame);
+    // The bottom-right 32 px cell is the object's map anchor in the original art.
+    g.drawImage(sprite, p.x - (sprite.width - TILE), p.y - (sprite.height - TILE));
   }
-  function drawTorch(x,y,time,seed) {
-    box(g,x-3,y+2,6,9,'#4a3926');box(g,x-5,y+8,10,3,'#baa064');box(g,x-1,y-2,3,12,'#c39950');
-    const flicker=reduceMotion?0:Math.floor(Math.sin(time/120+seed)*2);
-    box(g,x-2,y-8+flicker,5,10,'#b97632');box(g,x-1,y-6+flicker,3,7,'#f0c96b');box(g,x,y-5+flicker,1,5,'#fff3be');
+  function drawObject(x, y, t, time) {
+    const p = screenPosition(x, y);
+    if (t.kind === 'wall') {
+      const vertical = tile(x, y + 1)?.kind === 'wall' || tile(x, y - 1)?.kind === 'wall';
+      const horizontal = tile(x + 1, y)?.kind === 'wall' || tile(x - 1, y)?.kind === 'wall';
+      drawNative(vertical && horizontal ? 'wallCorner' : vertical ? 'wallVertical' : 'wallHorizontal', p);
+      if ((x === 10 || x === 18) && roomCentres.some(c => y === c - 1)) drawTorch(p.x + 16, p.y - 2, time);
+    } else if (t.kind === 'shelf') {
+      const outerX = t.wing === 'left' ? 2 : 19;
+      drawNative(x === outerX ? 'shelfVertical' : 'shelfHorizontal', p);
+    } else if (t.kind === 'desk' || t.kind === 'lectern') {
+      drawNative('desk', p);
+      g.drawImage(art.item('paper'), p.x + 5, p.y - 3, 18, 18);
+      g.drawImage(art.item('candle', reduceMotion ? 0 : Math.floor(time / 300)), p.x + 18, p.y - 9, 18, 18);
+    } else if (t.kind === 'chair') drawNative('chair', p);
+    else if (t.kind === 'plant') {
+      g.drawImage(art.item('pot'), p.x + 3, p.y + 8, 26, 26);
+      g.drawImage(art.item('plant'), p.x, p.y - 8);
+    } else if (t.kind === 'banner') drawNative('banner', p);
+    else if (t.kind === 'gate') drawNative(gateOpen(t) ? 'gateOpen' : 'gateClosed', p);
+    else if (t.kind === 'archivist') drawCharacter(g, p.x, p.y - 6, 'south', true);
+  }
+  function drawTorch(x, y, time) {
+    const sprite = art.item('torch', reduceMotion ? 0 : Math.floor(time / 210));
+    g.drawImage(sprite, Math.round(x - 16), Math.round(y - 32));
   }
   function drawMiniMap() {
     const c=mapContext;c.clearRect(0,0,145,180);c.fillStyle='#10180f';c.fillRect(0,0,145,180);
@@ -429,7 +348,7 @@
     objects.push({x:player.drawX,y:player.drawY,t:{kind:'player'}});
     objects.sort((a,b)=>a.y-b.y);
     for(const o of objects){
-      if(o.t.kind==='player'){const p=screenPosition(o.x,o.y);drawCharacter(g,p.x,p.y-7,player.facing,player.moving,time)}
+      if(o.t.kind==='player'){const p=screenPosition(o.x,o.y);drawCharacter(g,p.x,p.y-7,player.facing)}
       else drawObject(o.x,o.y,o.t,time);
     }
     const centre=screenPosition(player.drawX+.5,player.drawY+.4);
@@ -471,16 +390,29 @@
         if(!route.length&&pendingInspection){const object=pendingInspection;pendingInspection=null;inspect(object)}
       }
     }
-    const ease=reduceMotion?1:1-Math.exp(-delta/45);
-    player.drawX+=(player.x-player.drawX)*ease;player.drawY+=(player.y-player.drawY)*ease;
+    // Move by whole tiles with the selected standing pose; no walking animation.
+    player.drawX=player.x;player.drawY=player.y;
     if(now-lastStep>180)player.moving=false;
     $('scene-note').textContent=now<noticeUntil?notice:state.light?'Tap the floor to walk · E to read nearby books':'The archive is dark. Cast Utevo lux to find your way.';
     $('interact').querySelector('span').textContent=describe(nearestObject());
     draw(now);
   }
-  buildMap();buildSprites();drawPortrait();resize();syncLocation();
+  buildMap();resize();syncLocation();
   new ResizeObserver(resize).observe(scene.parentElement);
-  requestAnimationFrame(frame);
+  scene.setAttribute('aria-busy', 'true');
+  window.tibiaArtReady.then(loaded => {
+    art = loaded;
+    drawPortrait();
+    document.body.dataset.artReady = 'true';
+    scene.setAttribute('aria-busy', 'false');
+    requestAnimationFrame(frame);
+  }).catch(error => {
+    say('The Tibia graphics could not be loaded. Please reload the page.', Infinity);
+    $('dark-message').querySelector('h2').textContent = 'The archive graphics could not be loaded.';
+    $('dark-message').querySelector('p').textContent = 'Please reload the page to try again.';
+    scene.setAttribute('aria-busy', 'false');
+    console.error(error);
+  });
   // Read-only state for diagnostics and interaction tests; the map remains local.
   window.libraryWorld=Object.freeze({
     get position(){return {x:player.x,y:player.y}},
