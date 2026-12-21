@@ -41,6 +41,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   assert.deepEqual(await preview.evaluate(()=>libraryWorld.position),{x:0,y:28});
   assert.equal(await preview.evaluate(()=>libraryWorld.inspectCell(0,30).chairFacing),'south');
   assert.match(await preview.locator('.builder-preview').textContent(),/Du prøver huset ditt/);
+  await preview.locator('#start-light').click();
   await preview.keyboard.press('s');assert.deepEqual(await preview.evaluate(()=>libraryWorld.position),{x:0,y:28},'custom gate blocks visitors');
   await preview.locator('#role').selectOption('companion');await preview.keyboard.press('s');assert.deepEqual(await preview.evaluate(()=>libraryWorld.position),{x:0,y:29},'demo role opens a custom gate');
   await preview.locator('#role').selectOption('visitor');assert.deepEqual(await preview.evaluate(()=>libraryWorld.position),{x:0,y:28},'revoking access returns to the custom start');

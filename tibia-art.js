@@ -2,7 +2,7 @@
 /* Load only the selected, unchanged PNGs supplied by the user. Native multi-tile
    objects are assembled bottom-right first, in their original 32 px coordinates. */
 window.tibiaArtReady = (async () => {
-  const revision = '19';
+  const revision = '20';
   const response = await fetch('data/tibia-art.json?v=' + revision);
   if (!response.ok) throw new Error('Tibia sprite manifest could not be loaded.');
   const manifest = await response.json();
@@ -37,8 +37,8 @@ window.tibiaArtReady = (async () => {
     canvas.height = height * 32;
     const context = canvas.getContext('2d');
     context.imageSmoothingEnabled = false;
-    const px = direction === null ? patternX % patternsX : direction % patternsX;
-    const py = patternY % patternsY;
+    const px = direction === null ? (patternX % patternsX + patternsX) % patternsX : direction % patternsX;
+    const py = (patternY % patternsY + patternsY) % patternsY;
     const offset = ((((frame % frames) * patternsZ) * patternsY + py) * patternsX + px) * layers * width * height;
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {

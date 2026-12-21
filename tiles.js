@@ -33,6 +33,7 @@
   const camera = { x: 0, y: 0 };
   const keys = new Set();
   let art = null;
+  let hasStarted = false;
   let route = [];
   let pendingInspection = null;
   let lastStep = 0;
@@ -95,6 +96,7 @@
     openCollection(room.section,room.section===0?room.wing:null,{rank,title});
   }
   function inspect(object = nearestObject()) {
+    if(!hasStarted)return;
     if (!object || Math.hypot(object.x - player.x, object.y - player.y) > 1.5) {
       say('Come a little closer to a shelf or reading desk.');
       return;
@@ -124,6 +126,7 @@
   }
 
   function move(dx, dy, now = performance.now()) {
+    if(!hasStarted)return false;
     player.facing = dx < 0 ? 'west' : dx > 0 ? 'east' : dy < 0 ? 'north' : 'south';
     const x = player.x + dx;
     const y = player.y + dy;
@@ -145,6 +148,11 @@
     updateUI();
   }
   function refreshHUD() {
+    if(state.light&&!hasStarted){
+      hasStarted=true;route=[];keys.clear();
+      $('dark-message').hidden=true;document.body.dataset.started='true';
+      if(document.activeElement===$('start-light'))scene.focus({preventScroll:true});
+    }
     $('place-label').textContent = player.x < 11 ? 'THE WESTERN COLLECTION' : player.x > 17 ? 'THE EASTERN COLLECTION' : currentRoom ? sections[currentRoom].name.toUpperCase() : 'THE OUTER ARCHIVE';
     $('traveller-location').textContent = sections[currentRoom].name;
     $('depth-label').textContent = 'FLOOR I · VANDURA';
@@ -184,6 +192,7 @@
   $('move-west').addEventListener('click', () => { route = []; move(-1, 0); });
   $('move-east').addEventListener('click', () => { route = []; move(1, 0); });
   $('interact').addEventListener('click', () => inspect());
+  $('start-light').addEventListener('click',()=>{if(!state.light)castLight()});
   const movement = { w:[0,-1], ArrowUp:[0,-1], s:[0,1], ArrowDown:[0,1], a:[-1,0], ArrowLeft:[-1,0], d:[1,0], ArrowRight:[1,0] };
   document.addEventListener('keydown', e => {
     if (document.querySelector('dialog[open]') || e.target.matches('input,select,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -252,6 +261,7 @@
   scene.addEventListener('pointermove', e => { highlighted = worldAtPointer(e); });
   scene.addEventListener('pointerleave', () => { highlighted = null; });
   scene.addEventListener('click', e => {
+    if(!hasStarted)return;
     scene.focus({ preventScroll: true });
     const point = boardAtPointer(e)||worldAtPointer(e), t = tile(point.x, point.y);
     const object = interactive(t) ? { ...point, t } : null;
@@ -280,10 +290,21 @@
     c.save();c.translate(0,4);c.scale(1.5,1.5);drawCharacter(c,0,0,'south');c.restore();
   }
   function resize() {
-    const small=scene.getBoundingClientRect().width<580;
-    const bounds=scene.parentElement.getBoundingClientRect();
-    const width=small?384:640;
-    const height=Math.max(320,Math.round(width*bounds.height/bounds.width));
+    const stage=scene.parentElement,controls=document.querySelector('.control-bar');
+    // Use document coordinates so scrolling does not resize the scene beneath
+    // the pointer. Leave room for the controls on the current screen.
+    const top=stage.getBoundingClientRect().top+window.scrollY;
+    const screenHeight=window.visualViewport?.height||window.innerHeight;
+    const small=window.innerWidth<=740;
+    const minimum=128;
+    const heightCSS=Math.round(Math.max(minimum,screenHeight-top-controls.getBoundingClientRect().height-16));
+    if(stage.style.height!==heightCSS+'px')stage.style.height=heightCSS+'px';
+    const bounds=stage.getBoundingClientRect();
+    // Keep the sprites readable while letting wider/taller screens show more
+    // tiles. These are logical canvas pixels, independent of the device DPR.
+    const scale=small?1:1.5;
+    const width=Math.max(1,Math.round(bounds.width/scale));
+    const height=Math.max(1,Math.round(bounds.height/scale));
     if(scene.width!==width||scene.height!==height){scene.width=width;scene.height=height;}
     g.imageSmoothingEnabled=false;
   }
@@ -327,11 +348,11 @@
   }
   function draw(time) {
     const viewX=scene.width/TILE,viewY=scene.height/TILE;
-    camera.x=Math.max(0,Math.min(WIDTH-viewX,player.drawX+.5-viewX/2));
-    camera.y=Math.max(0,Math.min(HEIGHT-viewY,player.drawY+.5-viewY/2));
+    camera.x=viewX>=WIDTH?(WIDTH-viewX)/2:Math.max(0,Math.min(WIDTH-viewX,player.drawX+.5-viewX/2));
+    camera.y=viewY>=HEIGHT?(HEIGHT-viewY)/2:Math.max(0,Math.min(HEIGHT-viewY,player.drawY+.5-viewY/2));
     g.fillStyle='#10160f';g.fillRect(0,0,scene.width,scene.height);
-    const left=Math.max(0,Math.floor(camera.x)-1),right=Math.min(WIDTH-1,Math.ceil(camera.x+viewX)+1);
-    const top=Math.max(0,Math.floor(camera.y)-1),bottom=Math.min(HEIGHT-1,Math.ceil(camera.y+viewY)+2);
+    const left=Math.floor(camera.x)-1,right=Math.ceil(camera.x+viewX)+1;
+    const top=Math.floor(camera.y)-1,bottom=Math.ceil(camera.y+viewY)+2;
     for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){
       const t=tile(x,y);
       if(t)drawGround(x,y,t);
@@ -398,13 +419,18 @@
     draw(now);
   }
   resize();syncLocation();
-  new ResizeObserver(resize).observe(scene.parentElement);
+  const sizing=new ResizeObserver(resize);
+  for(const element of [scene.parentElement,document.querySelector('.control-bar'),document.querySelector('.page-title')])sizing.observe(element);
+  window.addEventListener('resize',resize);
+  window.visualViewport?.addEventListener('resize',resize);
   scene.setAttribute('aria-busy', 'true');
   window.tibiaArtReady.then(loaded => {
     art = loaded;
     worldRenderer=ArchiveMap.createRenderer(art,g,map,screenPosition,gateOpen,reduceMotion);
     drawPortrait();
     document.body.dataset.artReady = 'true';
+    $('start-light').disabled=false;$('start-status').textContent='Click or tap to begin · or press L';
+    if(document.activeElement===document.body)$('start-light').focus({preventScroll:true});
     scene.setAttribute('aria-busy', 'false');
     requestAnimationFrame(frame);
   }).catch(error => {

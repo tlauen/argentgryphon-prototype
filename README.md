@@ -226,8 +226,9 @@ and right sections in `03166`–`03175`. East-room doorways remain clear.
 
 The game area and its controls share one grid column; the sidebar spans both rows. This
 removes the empty strip caused by the taller sidebar holding the controls below the
-shorter game view. The game view has an explicit, responsive taller height, and Canvas
-resolution follows that actual shape so tiles remain square. Mobile retains touch
+shorter game view. The game view uses the available screen height after the header and controls.
+Canvas width and height follow the actual display area, so larger screens can show
+more tiles while every tile stays square. Mobile retains touch
 controls directly below the game view. Layout checks cover 768, 820, 1024 and 1440 px.
 
 ## Room furnishings and table comparison
@@ -288,3 +289,17 @@ Standardkartet er 29 × 36 ruter, og import støttar opptil 64 × 64.
 `npm run test:builder` testar teikning, angre/gjer om, flytting, golv under møblar,
 startstad, tilgang i eiga førehandsvising, uendra offentleg prototype, nedlasting
 og import, ugyldige filer, lagring ved ny lasting, statuar, nullstilling og mobil.
+
+## First light and screen sizing
+
+Prototype 02 opens with a large **Utevo lux** start button in the centre of the
+visible screen. Clicking/tapping it or pressing **L** lights the archive and enables
+movement. The prompt stays gone when the light is later switched off. The normal
+light toggle remains next to the movement controls.
+
+`tiles.js` measures the available screen height and the control bar, including when
+fonts load or the window changes size. Canvas pixel dimensions vary with both the
+width and height of the display; they are no longer fixed at 384 or 640 pixels wide.
+Large views can include void beyond the map edges. Short screens use a compact
+control row. `npm run test:start` checks the centred prompt, activation, movement
+gating, light toggling, live resizing and viewport fit at seven screen sizes.
