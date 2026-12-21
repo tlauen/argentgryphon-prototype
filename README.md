@@ -247,3 +247,6 @@ three table options with that book and candle.
 
 Room chairs use the requested north-facing `00522` (native item 2358), aligned
 south of each reading table. The previous green chair sprite is removed.
+
+Every doorway has one room-catalogue board to its north and one wall lamp to its
+south, on both sides of the hall. No other boards or wall lamps are placed.

@@ -63,10 +63,10 @@
         setTile(start+4,cy,'desk',{section,wing});
         setTile(start+4,cy+1,'chair',{section,wing});
         setTile(wing==='left'?start+1:end-1,cy+1,'plant',{section,wing});
-        // Left of the doorway when approached from the aisle. The board hangs on
-        // the wall; the wall remains a collision cell and a structural wall join.
-        const boardY=cy+(wing==='left'?2:-1);
-        tile(gateX,boardY).board={section,wing,rank:requiredRank(section,wing)};
+        // Both wall sprites are two tiles tall and anchored at the bottom.
+        // Keep their entire visible faces north/south of the doorway.
+        tile(gateX,cy-1).board={section,wing,rank:requiredRank(section,wing)};
+        tile(gateX,cy+2).lampArt='wallLampEast';
       }
     });
     for(const y of [25,19,13,7])for(const x of [11,17])setTile(x,y,'standingLight');
@@ -78,9 +78,6 @@
     // Four wall ornaments in total, spaced along the hall rather than at every door.
     for(const [x,y,name]of [[10,25,'wallHangingEast'],[19,19,'banner'],[10,13,'wallHangingSouth'],[19,7,'banner']]){
       tile(x,y).wallArt=name;
-    }
-    for(const [x,y,name]of [[10,19,'wallLampEast'],[18,13,'wallLampEast'],[8,31,'wallLampSouth'],[21,31,'wallLampSouth']]){
-      tile(x,y).lampArt=name;
     }
   }
   function gateOpen(t) {
