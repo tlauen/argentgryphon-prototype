@@ -283,7 +283,11 @@
   }
   function resize() {
     const small=scene.getBoundingClientRect().width<580;
-    scene.width=small?384:640;scene.height=small?384:480;g.imageSmoothingEnabled=false;
+    const bounds=scene.parentElement.getBoundingClientRect();
+    const width=small?384:640;
+    const height=Math.max(320,Math.round(width*bounds.height/bounds.width));
+    if(scene.width!==width||scene.height!==height){scene.width=width;scene.height=height;}
+    g.imageSmoothingEnabled=false;
   }
   function screenPosition(x,y) {
     return {x:Math.round((x-camera.x)*TILE),y:Math.round((y-camera.y)*TILE)};
@@ -311,8 +315,12 @@
       drawNative(vertical && horizontal ? 'wallCorner' : vertical ? 'wallVertical' : 'wallHorizontal', p);
       if ((x === 10 || x === 18) && roomCentres.some(c => y === c - 1)) drawTorch(p.x + 16, p.y - 2, time);
     } else if (t.kind === 'shelf') {
-      const outerX = t.wing === 'left' ? 2 : 26;
-      drawNative(x === outerX ? 'shelfVertical' : 'shelfHorizontal', p);
+      // Long runs use the native south end. Standalone cases join the original
+      // top and south-end tiles so the bottom is closed without adding a map obstacle.
+      const above=tile(x,y-1)?.kind==='shelf';
+      const below=tile(x,y+1)?.kind==='shelf';
+      const name=above&&!below?'shelfSouth':below?'shelfVertical':'shelfComplete';
+      drawNative(name,p);
     } else if (t.kind === 'desk' || t.kind === 'lectern') {
       drawNative('desk', p);
       g.drawImage(art.item('paper'), p.x + 5, p.y - 3, 18, 18);

@@ -170,7 +170,7 @@ has a separate regression test, `npm test`.
 
 ## User-selected Tibia art
 
-Prototype 02 uses 92 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
+Prototype 02 uses 94 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
 The original PNGs are copied unchanged and remain in `assets/tibia/`, with source-file
 SHA-256 values in `data/tibia-art.json`. Only the selected files are included, rather
 than the entire sprite collection.
@@ -178,7 +178,8 @@ than the entire sprite collection.
 - Floors: `00208.png` and `00209.png`, laid in a checkerboard; the red carpet is
   restored along the central aisle.
 - Walls: the older white plaster and brown timber set (`00053`–`00068`, selected parts).
-- Bookcases: the older, coarsely pixelled wooden case (`03223`, `03224`, `03227`, `03230`).
+- Bookcases: the older, coarsely pixelled wooden case (`03223`, `03224`, `03227`, `03230`),
+  finished with the native south-end pieces (`03176`, `03229`, source item 2440).
 - Traveller: the original standing outfit and four directional colour masks. The standing
   pose is used throughout movement; position changes by whole tiles without a walking
   animation.
@@ -214,3 +215,15 @@ GitHub Pages nor normal visitors need to run this development command.
 
 The sprite manifest and atlas requests are revisioned together to prevent old cached
 art from being mixed with a newly deployed scene.
+
+## Bookcase south ends and taller game area
+
+Vertical shelf runs now end with the original south section (source item 2440). Single
+cases join the original top and south-end pieces for a closed base, with no new collision
+cells. East-room doorways remain clear.
+
+The game area and its controls share one grid column; the sidebar spans both rows. This
+removes the empty strip caused by the taller sidebar holding the controls below the
+shorter game view. The game view has an explicit, responsive taller height, and Canvas
+resolution follows that actual shape so tiles remain square. Mobile retains touch
+controls directly below the game view. Layout checks cover 768, 820, 1024 and 1440 px.

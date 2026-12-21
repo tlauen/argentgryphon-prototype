@@ -473,6 +473,46 @@
       "sprites": [
         2534
       ]
+    },
+    "shelfSouth": {
+      "sourceItem": 2440,
+      "dimensions": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        3176,
+        3229,
+        0,
+        3227
+      ]
+    },
+    "shelfComplete": {
+      "sourceItems": [
+        2438,
+        2440
+      ],
+      "description": "Original top and south-end parts joined for a compact, closed bookcase.",
+      "dimensions": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sprites": [
+        3176,
+        3229,
+        3224,
+        3223
+      ]
     }
   },
   "outfits": {
@@ -616,9 +656,11 @@
     "02534.png": "02d3c01c1324b7733979c318ba990ed2151e7651521e45c34c35145493d38011",
     "02966.png": "364463553bef5d819d7a051750fb2eceb27aff95bb40cec888e625bf54aabcde",
     "02967.png": "03b197cf877771fe82423c61bd645f11fd7bc998cfab22e2213f1ced14e60fd1",
+    "03176.png": "cab4bb67dd4bf1c1b337c95ed54461887e6a668d5a30ffea44508b9a67425583",
     "03223.png": "cd714be75245a3b7f289bbf7fb6b7744656c55399f2f9d1016b3a66ddbf966ff",
     "03224.png": "7b33b09a8fcfa9ec543097e3190bcbf3bb09de45db8f7dc1cd5c4d56214df609",
     "03227.png": "5b62245e911e3790983b03b7d91d1250c5d7a460e3e25818e75f4447b490d9d2",
+    "03229.png": "79d8582eb5b353df9297637bf9a35e03304fc85e1d5807d2fab108efee83ad64",
     "03230.png": "f06753a91d6131822342f87d821e3db7754d1ff00a13b74114f01170f5c4aa11",
     "03314.png": "3d99b2e6a34501f5941eedab4ce2fe4338f859b48d90ba98189022063a211d03",
     "03315.png": "1abdcfdc641d9640f0c3c003eeed2cd9b1f28c8436f6a9e0c73473f5d8aa6c43",
@@ -714,9 +756,11 @@
       2534,
       2966,
       2967,
+      3176,
       3223,
       3224,
       3227,
+      3229,
       3230,
       3314,
       3315,

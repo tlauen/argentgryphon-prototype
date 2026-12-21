@@ -57,6 +57,22 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   assert.equal(await page.evaluate(()=>TibiaArt.item('candle',0).toDataURL()===TibiaArt.item('candle',1).toDataURL()),false);
 
   await page.locator('#catalogue').click();assert.equal(await page.locator('.book-card').count(),25);await page.locator('#search').fill('Gray Butchers');assert.equal(await page.locator('.book-card').count(),1);await page.locator('[data-close=shelf-dialog]').click();
+  for(const width of [1440,1024,820,768]) {
+    await page.setViewportSize({width,height:1000});
+    await page.waitForTimeout(120);
+    const layout=await page.evaluate(()=>{
+      const scene=document.getElementById('scene'),s=scene.getBoundingClientRect();
+      const controls=document.querySelector('.control-bar').getBoundingClientRect();
+      const light=document.getElementById('light').getBoundingClientRect();
+      return {gap:controls.top-s.bottom,buttonGap:light.top-s.bottom,height:s.height,overflow:document.documentElement.scrollWidth>innerWidth,ratioDifference:Math.abs(scene.width/scene.height-s.width/s.height)};
+    });
+    assert.ok(Math.abs(layout.gap)<2,JSON.stringify({width,...layout}));
+    assert.ok(layout.buttonGap<40,JSON.stringify({width,...layout}));
+    assert.ok(layout.height>=600,JSON.stringify({width,...layout}));
+    assert.equal(layout.overflow,false);
+    assert.ok(layout.ratioDifference<.01);
+    if(width===820)await page.screenshot({path:path.join(screenshotDir,'argent-tiles-tablet.png'),fullPage:true});
+  }
   await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);
   assert.equal(await page.locator('#scene').getAttribute('width'),'384');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
@@ -74,6 +90,6 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   assert.equal(await touch.locator('#reader-book').textContent(),'Gray Butchers');
   await touch.close();
   assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
-  console.log(JSON.stringify({result:'PASS',checks:['original sprite atlas loaded','native book graphics','dark entry','light spell','keyboard after button focus','four-way movement','furniture collision','lectern reader','click-to-walk pathfinding','walk into open side room','shelf catalogue','public chapter reader','physical gate collision','rank opens gate','rank revocation returns to aisle','all eastern thresholds clear','walk through eastern doorway','two candle frames','search','mobile canvas and layout','touch controls','mobile touch events and reader','no JavaScript errors','no failed requests']},null,2));
+  console.log(JSON.stringify({result:'PASS',checks:['original sprite atlas loaded','native book graphics','dark entry','light spell','keyboard after button focus','four-way movement','furniture collision','lectern reader','click-to-walk pathfinding','walk into open side room','shelf catalogue','public chapter reader','physical gate collision','rank opens gate','rank revocation returns to aisle','all eastern thresholds clear','walk through eastern doorway','two candle frames','search','no empty gap above controls at four desktop widths','canvas matches taller stage','mobile canvas and layout','touch controls','mobile touch events and reader','no JavaScript errors','no failed requests']},null,2));
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
