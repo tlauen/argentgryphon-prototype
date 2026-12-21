@@ -206,8 +206,8 @@ GitHub Pages nor normal visitors need to run this development command.
 - The end-of-hall statue combines `00531`–`00534` (source item 2027). Its full four-cell
   footprint blocks walking, including the upper part of the pedestal.
 - Outside cells use the supplied `00136`–`00151` void set, instead of solid black.
-- Wall lamps use the original fixed, hangable lamp (source item 5019), with the
-  `00284` / `00285` light frames. The previously used portable candelabrum is removed.
+- Wall lamps use the requested south-facing `02968`–`02971` and east-facing
+  `02973`–`02975` frames. Standing lights use `02664` between the doors.
 - Door frames use the white plaster / brown timber family: source items 1628
   (closed) and 1630 (open). The incorrectly selected bamboo-frame family is removed.
   Public-room door objects are present and permanently open; restricted rooms continue
@@ -220,12 +220,23 @@ art from being mixed with a newly deployed scene.
 
 ## Bookcase south ends and taller game area
 
-Vertical shelf runs now end with the original south section (source item 2440). Single
-cases join the original top and south-end pieces for a closed base, with no new collision
-cells. East-room doorways remain clear.
+Each room has two south-facing shelf rows assembled from the original left, middle
+and right sections in `03166`–`03175`. East-room doorways remain clear.
 
 The game area and its controls share one grid column; the sidebar spans both rows. This
 removes the empty strip caused by the taller sidebar holding the controls below the
 shorter game view. The game view has an explicit, responsive taller height, and Canvas
 resolution follows that actual shape so tiles remain square. Mobile retains touch
 controls directly below the game view. Layout checks cover 768, 820, 1024 and 1440 px.
+
+## Room furnishings and table comparison
+
+Room floors use `02173`–`02181`, with separate edge and corner pieces. Southwest
+wall ends use the original corner. Four hall decorations combine the requested
+banner and wall-hanging families. Chalkboards `02964`/`02965` open a catalogue for
+the room beside them. The stationary archivist uses `03606`, away from the door.
+
+Reading tables use the supplied Small Table image unchanged, with book `00514`
+in place of the paper and the animated candle. `bord-variantar.html` compares that
+table, both native `00375`–`00378` table pairs, and the book alone at the same scale.
+The larger-looking table has not replaced the selected Small Table in the game.

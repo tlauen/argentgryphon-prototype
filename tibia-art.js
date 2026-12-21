@@ -2,13 +2,14 @@
 /* Load only the selected, unchanged PNGs supplied by the user. Native multi-tile
    objects are assembled bottom-right first, in their original 32 px coordinates. */
 window.tibiaArtReady = (async () => {
-  const revision = '6';
+  const revision = '7';
   const response = await fetch('data/tibia-art.json?v=' + revision);
   if (!response.ok) throw new Error('Tibia sprite manifest could not be loaded.');
   const manifest = await response.json();
   const images = new Map();
   const composed = new Map();
   const bookURLs = new Map();
+  const extraImages = new Map();
   // A lossless atlas preserves every original pixel and needs just one request.
   const atlas = new Image();
   atlas.src = manifest.atlas.file + '?v=' + revision;
@@ -21,6 +22,13 @@ window.tibiaArtReady = (async () => {
     context.drawImage(atlas, (index % manifest.atlas.columns) * 32, Math.floor(index / manifest.atlas.columns) * 32, 32, 32, 0, 0, 32, 32);
     images.set(id, canvas);
   });
+
+  await Promise.all(Object.entries(manifest.images || {}).map(async ([name, source]) => {
+    const image = new Image();
+    image.src = source.file + '?v=' + revision;
+    await image.decode();
+    extraImages.set(name, image);
+  }));
 
   function layer(specification, layerIndex, direction, frame, patternX = 0, patternY = 0) {
     const [width, height, layers, patternsX, patternsY, patternsZ, frames] = specification.dimensions;
@@ -41,6 +49,7 @@ window.tibiaArtReady = (async () => {
     return canvas;
   }
   function item(name, frame = 0, patternX = 0, patternY = 0) {
+    if (extraImages.has(name)) return extraImages.get(name);
     const specification = manifest.items[name];
     if (!specification) throw new Error('Unknown library sprite: ' + name);
     const frames = specification.dimensions[6];

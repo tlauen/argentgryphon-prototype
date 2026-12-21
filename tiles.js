@@ -42,43 +42,46 @@
     return ['', '', 'chevalier', 'silverheart', 'warden'][section];
   }
   function buildMap() {
-    // A central north/south aisle connects ten side chambers.
-    for (let y = 0; y < HEIGHT; y++) {
-      for (let x = 10; x <= 18; x++) {
-        setTile(x, y, x === 10 || x === 18 || y === 0 || y === HEIGHT - 1 ? 'wall' : 'floor');
-      }
+    // Central aisle and five paired rooms. Metadata stays on the floor and walls
+    // so their catalogue, trim and decorations follow the same room definition.
+    for(let y=0;y<HEIGHT;y++)for(let x=10;x<=18;x++){
+      setTile(x,y,x===10||x===18||y===0||y===HEIGHT-1?'wall':'floor');
     }
-    roomCentres.forEach((cy, section) => {
-      for (const wing of ['left', 'right']) {
-        const start = wing === 'left' ? 1 : 18;
-        const end = wing === 'left' ? 10 : 27;
-        for (let y = cy - 3; y <= cy + 3; y++) {
-          for (let x = start; x <= end; x++) {
-            const wall = x === start || x === end || y === cy - 3 || y === cy + 3;
-            setTile(x, y, wall ? 'wall' : 'floor', { section, wing });
-          }
+    roomCentres.forEach((cy,section)=>{
+      for(const wing of ['left','right']){
+        const start=wing==='left'?1:18,end=wing==='left'?10:27;
+        for(let y=cy-3;y<=cy+3;y++)for(let x=start;x<=end;x++){
+          const wall=x===start||x===end||y===cy-3||y===cy+3;
+          setTile(x,y,wall?'wall':'floor',{section,wing});
         }
-        const gateX = wing === 'left' ? 10 : 18;
-        setTile(gateX, cy, 'gate', { section, wing, rank: requiredRank(section, wing) });
-        for (const y of [cy - 2, cy + 2]) {
-          for (let x = start + 2; x < end - 1; x++) setTile(x, y, 'shelf', { section, wing });
+        const gateX=wing==='left'?10:18;
+        setTile(gateX,cy,'gate',{section,wing,rank:requiredRank(section,wing)});
+        // Two continuous south-facing bookcase rows, with native left/middle/right ends.
+        for(const y of [cy-2,cy+2])for(let x=start+2;x<end-1;x++){
+          setTile(x,y,'shelf',{section,wing});
         }
-        // Keep the east-room doorway clear: its outer bookcase belongs at x=26,
-        // not immediately inside the threshold at x=19.
-        const outerShelfX = wing === 'left' ? start + 1 : end - 1;
-        setTile(outerShelfX, cy - 1, 'shelf', { section, wing });
-        setTile(outerShelfX, cy, 'shelf', { section, wing });
-        setTile(start + 4, cy, 'desk', { section, wing });
-        setTile(start + 5, cy + 1, 'chair', { section, wing });
-        setTile(outerShelfX, cy + 1, 'plant', { section, wing });
+        setTile(start+4,cy,'desk',{section,wing});
+        setTile(start+5,cy+1,'chair',{section,wing});
+        setTile(wing==='left'?start+1:end-1,cy+1,'plant',{section,wing});
+        // Left of the doorway when approached from the aisle. The board hangs on
+        // the wall; the wall remains a collision cell and a structural wall join.
+        const boardY=cy+(wing==='left'?2:-1);
+        tile(gateX,boardY).board={section,wing,rank:requiredRank(section,wing)};
       }
     });
-    setTile(14, 30, 'lectern', { section: 0, wing: 'left' });
-    setTile(16, 28, 'archivist');
-    setTile(12, 33, 'plant');
-    setTile(16, 33, 'plant');
-    for (const [x,y] of [[13,1],[14,1],[13,2]]) setTile(x,y,'statuePart');
-    setTile(14, 2, 'statue');
+    for(const y of [25,19,13,7])for(const x of [11,17])setTile(x,y,'standingLight');
+    setTile(14,30,'lectern',{section:0,wing:'left'});
+    setTile(16,31,'archivist');
+    setTile(12,33,'plant');setTile(16,33,'plant');
+    for(const [x,y]of [[13,1],[14,1],[13,2]])setTile(x,y,'statuePart');
+    setTile(14,2,'statue');
+    // Four wall ornaments in total, spaced along the hall rather than at every door.
+    for(const [x,y,name]of [[10,25,'wallHangingEast'],[19,19,'banner'],[10,13,'wallHangingSouth'],[19,7,'banner']]){
+      tile(x,y).wallArt=name;
+    }
+    for(const [x,y,name]of [[10,19,'wallLampEast'],[18,13,'wallLampEast'],[8,31,'wallLampSouth'],[21,31,'wallLampSouth']]){
+      tile(x,y).lampArt=name;
+    }
   }
   function gateOpen(t) {
     return t?.kind === 'gate' && canEnter(t.rank);
@@ -88,7 +91,7 @@
     return t && (t.kind === 'floor' || t.kind === 'chair' || gateOpen(t));
   }
   function interactive(t) {
-    return t && ['shelf', 'desk', 'lectern', 'gate', 'archivist'].includes(t.kind);
+    return t && (Boolean(t.board)||['shelf','desk','lectern','gate','archivist'].includes(t.kind));
   }
   function say(text, duration = 3200) {
     notice = text;
@@ -111,10 +114,17 @@
   }
   function describe(object) {
     if (!object) return 'Walk up to a shelf or a reading desk.';
+    if(object.t.board)return 'Read the room catalogue';
     if (object.t.kind === 'archivist') return 'Speak to the archivist';
     if (object.t.kind === 'gate') return gateOpen(object.t) ? 'Inspect the open gate' : rankName(object.t.rank) + ' gate · locked';
-    if (object.t.kind === 'lectern') return 'Read the book on the lectern';
+    if (object.t.kind === 'lectern') return 'Read the book on the table';
     return object.t.section === 0 ? 'Browse the nearby books' : 'Inspect the sealed volumes';
+  }
+  function openRoomCatalogue(room) {
+    const rank=requiredRank(room.section,room.wing);
+    const titles={companion:'The Companions’ Hall',illuminated:'The Illuminated Archive',chevalier:'The Chevaliers’ Archive',lorekeeper:'The Lorekeepers’ Vault',silverheart:'The Silverheart Archive',oathsworn:'The Oathsworn Archive',warden:'The Warden’s Archive'};
+    const title=room.section===0?(room.wing==='left'?'Legends & chronicles':'Poetry & tales'):titles[rank];
+    openCollection(room.section,room.section===0?room.wing:null,{rank,title});
   }
   function inspect(object = nearestObject()) {
     if (!object || Math.hypot(object.x - player.x, object.y - player.y) > 1.5) {
@@ -123,6 +133,7 @@
     }
     route = [];
     pendingInspection = null;
+    if(object.t.board){openRoomCatalogue(object.t.board);return;}
     if (object.t.kind === 'archivist') {
       say('Archivist: “The outer shelves are yours to read. Rank opens the deeper rooms.”', 6500);
       return;
@@ -135,10 +146,11 @@
     if (object.t.kind === 'lectern' && state.books.length) {
       state.collection = 0;
       state.wing = 'left';
+      state.room = null;
       openBook(state.books.find(b => b.slug === 'legends-of-the-argent-gryphon'));
       return;
     }
-    openCollection(object.t.section, object.t.section === 0 ? object.t.wing : null);
+    openRoomCatalogue(object.t);
   }
 
   function move(dx, dy, now = performance.now()) {
@@ -251,11 +263,24 @@
       y: Math.floor((e.clientY - bounds.top) / bounds.height * scene.height / TILE + camera.y)
     };
   }
+  function boardAtPointer(e) {
+    if(!art)return null;
+    const bounds=scene.getBoundingClientRect();
+    const wx=(e.clientX-bounds.left)/bounds.width*scene.width+camera.x*TILE;
+    const wy=(e.clientY-bounds.top)/bounds.height*scene.height+camera.y*TILE;
+    const image=art.item('roomBoard'),context=image.getContext('2d');
+    for(let y=HEIGHT-1;y>=0;y--)for(let x=0;x<WIDTH;x++){
+      const t=tile(x,y);if(!t?.board)continue;
+      const px=Math.floor(wx-x*TILE),py=Math.floor(wy-(y*TILE-(image.height-TILE)));
+      if(px>=0&&py>=0&&px<image.width&&py<image.height&&context.getImageData(px,py,1,1).data[3])return{x,y};
+    }
+    return null;
+  }
   scene.addEventListener('pointermove', e => { highlighted = worldAtPointer(e); });
   scene.addEventListener('pointerleave', () => { highlighted = null; });
   scene.addEventListener('click', e => {
     scene.focus({ preventScroll: true });
-    const point = worldAtPointer(e), t = tile(point.x, point.y);
+    const point = boardAtPointer(e)||worldAtPointer(e), t = tile(point.x, point.y);
     const object = interactive(t) ? { ...point, t } : null;
     const targets = object ? [[0,-1],[-1,0],[1,0],[0,1]].map(([dx,dy])=>({x:point.x+dx,y:point.y+dy})).filter(p=>walkable(p.x,p.y)) : walkable(point.x,point.y) ? [point] : [];
     if (!targets.length) return;
@@ -292,15 +317,31 @@
   function screenPosition(x,y) {
     return {x:Math.round((x-camera.x)*TILE),y:Math.round((y-camera.y)*TILE)};
   }
-  function drawGround(x, y, t) {
-    const p = screenPosition(x, y);
-    // User-selected original floor PNGs 00208 and 00209, in a checkerboard.
-    g.drawImage(art.item((x + y) % 2 === 0 ? 'floorLight' : 'floorDark'), p.x, p.y);
+  function roomFloorAt(x,y,t) {
+    if(!t.wing)return null;
+    const start=t.wing==='left'?1:18,end=t.wing==='left'?10:27,cy=roomCentres[t.section];
+    if(x<=start||x>=end||y<=cy-3||y>=cy+3)return null;
+    const west=x===start+1,east=x===end-1,north=y===cy-2,south=y===cy+2;
+    const edge=north?(west?'NW':east?'NE':'North'):south?(west?'SW':east?'SE':'South'):west?'West':east?'East':'Centre';
+    return 'roomFloor'+edge;
+  }
+  function drawGround(x,y,t) {
+    const p=screenPosition(x,y),roomFloor=roomFloorAt(x,y,t);
+    g.drawImage(art.item(roomFloor||((x+y)%2===0?'floorLight':'floorDark')),p.x,p.y);
     if(x>=13&&x<=15&&y>=1&&y<=34){
       const edge=x===13?'Left':x===15?'Right':'';
       const name=y===1?'carpetTop'+edge:y===34?'carpetBottom'+edge:x===14?'carpetCentre':'carpet'+edge;
       g.drawImage(art.item(name),p.x,p.y);
     }
+  }
+  function wallSpriteAt(x,y) {
+    const joined=(x,y)=>['wall','gate'].includes(tile(x,y)?.kind);
+    const north=joined(x,y-1),south=joined(x,y+1),east=joined(x+1,y),west=joined(x-1,y);
+    // A south-west terminus has no western arm. A T-join opening east keeps its
+    // vertical face; the next horizontal tile supplies the eastward connection.
+    if(north&&east&&!west&&!south)return 'wallSouthWest';
+    if(north&&south&&east&&!west)return 'wallVertical';
+    return (north||south)&&(east||west)?'wallCorner':north||south?'wallVertical':'wallHorizontal';
   }
   function drawNative(name, p, frame = 0) {
     const sprite = art.item(name, frame);
@@ -309,34 +350,27 @@
   }
   function drawObject(x, y, t, time) {
     const p = screenPosition(x, y);
-    if (t.kind === 'wall') {
-      const vertical = tile(x, y + 1)?.kind === 'wall' || tile(x, y - 1)?.kind === 'wall';
-      const horizontal = tile(x + 1, y)?.kind === 'wall' || tile(x - 1, y)?.kind === 'wall';
-      drawNative(vertical && horizontal ? 'wallCorner' : vertical ? 'wallVertical' : 'wallHorizontal', p);
-      if ((x === 10 || x === 18) && roomCentres.some(c => y === c - 1)) drawTorch(p.x + 16, p.y - 2, time);
-    } else if (t.kind === 'shelf') {
-      // Long runs use the native south end. Standalone cases join the original
-      // top and south-end tiles so the bottom is closed without adding a map obstacle.
-      const above=tile(x,y-1)?.kind==='shelf';
-      const below=tile(x,y+1)?.kind==='shelf';
-      const name=above&&!below?'shelfSouth':below?'shelfVertical':'shelfComplete';
-      drawNative(name,p);
+    if(t.kind==='wall'){
+      drawNative(wallSpriteAt(x,y),p);
+      if(t.wallArt)drawNative(t.wallArt,p);
+      if(t.board)drawNative('roomBoard',p);
+      if(t.lampArt)drawNative(t.lampArt,p,reduceMotion?0:Math.floor(time/240));
+    } else if(t.kind==='shelf'){
+      const left=tile(x-1,y)?.kind==='shelf',right=tile(x+1,y)?.kind==='shelf';
+      drawNative(!left?'shelfLeft':!right?'shelfRight':'shelfMiddle',p);
     } else if (t.kind === 'desk' || t.kind === 'lectern') {
       drawNative('desk', p);
-      g.drawImage(art.item('paper'), p.x + 5, p.y - 3, 18, 18);
-      g.drawImage(art.item('candle', reduceMotion ? 0 : Math.floor(time / 300)), p.x + 17, p.y - 12, 22, 22);
+      g.drawImage(art.item('tableBook'),p.x+4,p.y+1,12,12);
+      g.drawImage(art.item('candle',reduceMotion?0:Math.floor(time/300)),p.x+14,p.y-6,16,16);
     } else if (t.kind === 'chair') drawNative('chair', p);
     else if (t.kind === 'plant') {
       g.drawImage(art.item('pot'), p.x + 3, p.y + 8, 26, 26);
       g.drawImage(art.item('plant'), p.x, p.y - 8);
     } else if (t.kind === 'banner') drawNative('banner', p);
     else if (t.kind === 'statue') drawNative('statue', p);
+    else if(t.kind==='standingLight')drawNative('standingLight',p);
     else if (t.kind === 'gate') drawNative(gateOpen(t) ? 'gateOpen' : 'gateClosed', p);
     else if (t.kind === 'archivist') drawCharacter(g, p.x, p.y - 6, 'south', true);
-  }
-  function drawTorch(x, y, time) {
-    const sprite = art.item('torch', reduceMotion ? 0 : Math.floor(time / 210));
-    g.drawImage(sprite, Math.round(x - 16), Math.round(y - 21));
   }
   function drawMiniMap() {
     const c=mapContext;c.clearRect(0,0,145,180);c.fillStyle='#10180f';c.fillRect(0,0,145,180);
@@ -440,6 +474,6 @@
     get position(){return {x:player.x,y:player.y}},
     get camera(){return {...camera}},
     get moving(){return player.moving||route.length>0},
-    inspectCell(x,y){const t=tile(x,y);return t?{...t,walkable:Boolean(walkable(x,y))}:null}
+    inspectCell(x,y){const t=tile(x,y);return t?{...t,walkable:Boolean(walkable(x,y)),wallSprite:t.kind==='wall'?wallSpriteAt(x,y):null,floorSprite:roomFloorAt(x,y,t)}:null}
   });
 })();

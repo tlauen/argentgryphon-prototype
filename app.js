@@ -3,7 +3,7 @@
    Public source data is preserved in data/library.json. Private books are metadata stubs. */
 const $ = id => document.getElementById(id);
 const tileMode = document.body.dataset.view === 'tiles';
-const state = { light:false, brightness:0, position:1.5, target:1.5, role:'visitor', section:0, books:[], ranks:[], collection:null, wing:null, book:null, chapter:0 };
+const state = { light:false, brightness:0, position:1.5, target:1.5, role:'visitor', section:0, books:[], ranks:[], collection:null, wing:null, room:null, book:null, chapter:0 };
 const sections = [
   {name:'The Open Shelves', subtitle:'STORIES FOR EVERY TRAVELLER', rank:null, z:3.5, mark:'♧', desc:'Legends, poetry and chronicles. These shelves are open to every traveller.'},
   {name:'The Companions’ Hall', subtitle:'COMPANION', rank:'companion', z:8.5, mark:'⚑', desc:'The ordinances of the Order, kept beyond the first iron gate.'},
@@ -74,19 +74,25 @@ document.addEventListener('keydown',e=>{
   if(['s','S','ArrowDown'].includes(e.key))walk(-1.1);
   if(['l','L'].includes(e.key)&&!e.repeat)castLight();
 });
-function openCollection(index,wing=null) {
-  state.collection=index;state.wing=wing;$('search').value='';
+function openCollection(index,wing=null,room=null) {
+  state.collection=index;state.wing=wing;state.room=room;$('search').value='';
   const s=index===null?null:sections[index];
   $('shelf-kicker').textContent=s&&!collectionOpen(index)?'BEYOND THE IRON GATE':'THE ARGENT COLLECTION';
   $('shelf-title').textContent=index===0&&wing?(wing==='left'?'Legends & chronicles':'Poetry & tales'):s?s.name:'All volumes';
   $('shelf-description').textContent=s?s.desc+(s.rank&&!collectionOpen(index)?' This gate requires '+gateRequirement(index)+' access.':''):'Browse the public archive and the catalogue of sealed volumes.';
+  if(room){
+    $('shelf-title').textContent=room.title;
+    $('shelf-kicker').textContent='ROOM CATALOGUE';
+    $('shelf-description').textContent='Volumes kept in this room. '+(room.rank?rankName(room.rank)+' collection. Private texts remain sealed in this prototype.':'Open to every traveller.');
+  }
   renderBooks();$('shelf-dialog').showModal();
 }
 function textOnly(html){const d=new DOMParser().parseFromString(html||'','text/html');return d.body.textContent||''}
 function renderBooks(){
   const q=$('search').value.toLowerCase().trim();
   const narrative=new Set(['legends-of-the-argent-gryphon','gray-butchers','the-argent-gryphon','benjen-stonehaze','chronicle-of-an-explorer-druid','hellgate-sidney-s-story']);
-  const books=sectionBooks(state.collection).filter(b=>state.collection!==0||!state.wing||(state.wing==='left'?narrative.has(b.slug):!narrative.has(b.slug))).filter(b=>(b.name+' '+(b.entries||[]).map(e=>e.title+' '+textOnly(e.body)).join(' ')).toLowerCase().includes(q));
+  const available=state.room&&state.room.rank?state.books.filter(b=>state.room.rank==='warden'?b.locked:b.minRank===state.room.rank):sectionBooks(state.collection);
+  const books=available.filter(b=>state.collection!==0||!state.wing||(state.wing==='left'?narrative.has(b.slug):!narrative.has(b.slug))).filter(b=>(b.name+' '+(b.entries||[]).map(e=>e.title+' '+textOnly(e.body)).join(' ')).toLowerCase().includes(q));
   $('book-grid').replaceChildren(...books.map(b=>{
     const button=document.createElement('button');button.className='book-card'+(b.locked?' sealed':'');
     const sprite=document.createElement('img');sprite.className='pixel-book';sprite.src=bookSprite(state.books.indexOf(b));sprite.alt='';
@@ -146,7 +152,7 @@ function renderChapter(){
 }
 $('chapter-prev').addEventListener('click',()=>{if(state.chapter>0){state.chapter--;renderChapter()}});
 $('chapter-next').addEventListener('click',()=>{if(state.chapter<state.book.entries.length-1){state.chapter++;renderChapter()}});
-$('reader-back').addEventListener('click',()=>{$('reader').close();openCollection(state.collection,state.wing)});
+$('reader-back').addEventListener('click',()=>{$('reader').close();openCollection(state.collection,state.wing,state.room)});
 
 async function initialise(){
  try{
