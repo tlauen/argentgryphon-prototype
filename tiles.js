@@ -63,18 +63,22 @@
         for (const y of [cy - 2, cy + 2]) {
           for (let x = start + 2; x < end - 1; x++) setTile(x, y, 'shelf', { section, wing });
         }
-        setTile(start + 1, cy - 1, 'shelf', { section, wing });
-        setTile(start + 1, cy, 'shelf', { section, wing });
+        // Keep the east-room doorway clear: its outer bookcase belongs at x=26,
+        // not immediately inside the threshold at x=19.
+        const outerShelfX = wing === 'left' ? start + 1 : end - 1;
+        setTile(outerShelfX, cy - 1, 'shelf', { section, wing });
+        setTile(outerShelfX, cy, 'shelf', { section, wing });
         setTile(start + 4, cy, 'desk', { section, wing });
         setTile(start + 5, cy + 1, 'chair', { section, wing });
-        setTile(start + 1, cy + 1, 'plant', { section, wing });
+        setTile(outerShelfX, cy + 1, 'plant', { section, wing });
       }
     });
     setTile(14, 30, 'lectern', { section: 0, wing: 'left' });
     setTile(16, 28, 'archivist');
     setTile(12, 33, 'plant');
     setTile(16, 33, 'plant');
-    setTile(14, 1, 'banner');
+    for (const [x,y] of [[13,1],[14,1],[13,2]]) setTile(x,y,'statuePart');
+    setTile(14, 2, 'statue');
   }
   function gateOpen(t) {
     return t?.kind === 'gate' && canEnter(t.rank);
@@ -288,6 +292,11 @@
     const p = screenPosition(x, y);
     // User-selected original floor PNGs 00208 and 00209, in a checkerboard.
     g.drawImage(art.item((x + y) % 2 === 0 ? 'floorLight' : 'floorDark'), p.x, p.y);
+    if(x>=13&&x<=15&&y>=1&&y<=34){
+      const edge=x===13?'Left':x===15?'Right':'';
+      const name=y===1?'carpetTop'+edge:y===34?'carpetBottom'+edge:x===14?'carpetCentre':'carpet'+edge;
+      g.drawImage(art.item(name),p.x,p.y);
+    }
   }
   function drawNative(name, p, frame = 0) {
     const sprite = art.item(name, frame);
@@ -302,23 +311,24 @@
       drawNative(vertical && horizontal ? 'wallCorner' : vertical ? 'wallVertical' : 'wallHorizontal', p);
       if ((x === 10 || x === 18) && roomCentres.some(c => y === c - 1)) drawTorch(p.x + 16, p.y - 2, time);
     } else if (t.kind === 'shelf') {
-      const outerX = t.wing === 'left' ? 2 : 19;
+      const outerX = t.wing === 'left' ? 2 : 26;
       drawNative(x === outerX ? 'shelfVertical' : 'shelfHorizontal', p);
     } else if (t.kind === 'desk' || t.kind === 'lectern') {
       drawNative('desk', p);
       g.drawImage(art.item('paper'), p.x + 5, p.y - 3, 18, 18);
-      g.drawImage(art.item('candle', reduceMotion ? 0 : Math.floor(time / 300)), p.x + 18, p.y - 9, 18, 18);
+      g.drawImage(art.item('candle', reduceMotion ? 0 : Math.floor(time / 300)), p.x + 17, p.y - 12, 22, 22);
     } else if (t.kind === 'chair') drawNative('chair', p);
     else if (t.kind === 'plant') {
       g.drawImage(art.item('pot'), p.x + 3, p.y + 8, 26, 26);
       g.drawImage(art.item('plant'), p.x, p.y - 8);
     } else if (t.kind === 'banner') drawNative('banner', p);
+    else if (t.kind === 'statue') drawNative('statue', p);
     else if (t.kind === 'gate') drawNative(gateOpen(t) ? 'gateOpen' : 'gateClosed', p);
     else if (t.kind === 'archivist') drawCharacter(g, p.x, p.y - 6, 'south', true);
   }
   function drawTorch(x, y, time) {
     const sprite = art.item('torch', reduceMotion ? 0 : Math.floor(time / 210));
-    g.drawImage(sprite, Math.round(x - 16), Math.round(y - 32));
+    g.drawImage(sprite, Math.round(x - 16), Math.round(y - 21));
   }
   function drawMiniMap() {
     const c=mapContext;c.clearRect(0,0,145,180);c.fillStyle='#10180f';c.fillRect(0,0,145,180);
@@ -337,7 +347,11 @@
     g.fillStyle='#10160f';g.fillRect(0,0,scene.width,scene.height);
     const left=Math.max(0,Math.floor(camera.x)-1),right=Math.min(WIDTH-1,Math.ceil(camera.x+viewX)+1);
     const top=Math.max(0,Math.floor(camera.y)-1),bottom=Math.min(HEIGHT-1,Math.ceil(camera.y+viewY)+2);
-    for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){const t=tile(x,y);if(t)drawGround(x,y,t)}
+    for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){
+      const t=tile(x,y);
+      if(t)drawGround(x,y,t);
+      else{const p=screenPosition(x,y);g.drawImage(art.item('void',0,x,y),p.x,p.y)}
+    }
     const now=performance.now();
     if(highlighted&&walkable(highlighted.x,highlighted.y)){
       const p=screenPosition(highlighted.x,highlighted.y);g.strokeStyle='#cdbb7f77';g.lineWidth=1;g.strokeRect(p.x+3,p.y+3,26,26);

@@ -170,12 +170,13 @@ has a separate regression test, `npm test`.
 
 ## User-selected Tibia art
 
-Prototype 02 uses 62 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
+Prototype 02 uses 92 original 32×32 PNG files from the supplied `Tibia-sprites` folder.
 The original PNGs are copied unchanged and remain in `assets/tibia/`, with source-file
 SHA-256 values in `data/tibia-art.json`. Only the selected files are included, rather
 than the entire sprite collection.
 
-- Floors: exactly `00208.png` and `00209.png`, laid in a checkerboard.
+- Floors: `00208.png` and `00209.png`, laid in a checkerboard; the red carpet is
+  restored along the central aisle.
 - Walls: the older white plaster and brown timber set (`00053`–`00068`, selected parts).
 - Bookcases: the older, coarsely pixelled wooden case (`03223`, `03224`, `03227`, `03230`).
 - Traveller: the original standing outfit and four directional colour masks. The standing
@@ -195,3 +196,21 @@ prototype; source asset rights are unchanged.
 To rebuild the lossless atlas from the committed PNGs after installing the test tools,
 run `npm run build:atlas`. The script verifies the source-file hashes first. Neither
 GitHub Pages nor normal visitors need to run this development command.
+
+## Archive furnishings and doorway revision
+
+- The east-room bookcase and plant sit against the outer wall at x=26. All five
+  eastern thresholds at x=19 are clear, including directly after each door.
+- Table lights use the two native `00395` / `00396` frames (source item 2918).
+- The end-of-hall statue combines `00531`–`00534` (source item 2027). Its full four-cell
+  footprint blocks walking, including the upper part of the pedestal.
+- Outside cells use the supplied `00136`–`00151` void set, instead of solid black.
+- The older gold wall lamp uses source item 2927 (`00525` / `00526`).
+- No matching complete metal gate pair was identified confidently. The user-approved
+  fallback is the older timber door set: source items 1698/1699, including `00558`
+  in the closed leaf, with the matching open frame. Gate permissions are unchanged.
+- The Argent Gryphon shield (`00296`) and walking-frame animation remain deferred
+  at the user's explicit request. No wall-mounted shield adaptation has been added.
+
+The sprite manifest and atlas requests are revisioned together to prevent old cached
+art from being mixed with a newly deployed scene.

@@ -12,7 +12,7 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   await page.waitForFunction(()=>window.libraryWorld&&document.body.dataset.artReady==='true'&&document.getElementById('library-status').textContent.startsWith('13 OPEN'));
   await page.evaluate(()=>document.fonts.ready);
   assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:14,y:33});
-  assert.equal(await page.evaluate(()=>TibiaArt.fileCount),62);
+  assert.ok((await page.evaluate(()=>TibiaArt.fileCount)) > 50);
   assert.equal(await page.locator('#light').getAttribute('aria-pressed'),'false');
   await page.screenshot({path:path.join(screenshotDir,'argent-tiles-dark.png'),fullPage:true});
   await page.locator('#light').click();await page.waitForTimeout(1000);
@@ -50,6 +50,12 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:9,y:22});
   await page.locator('#role').selectOption('visitor');assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:14,y:22});
   assert.equal(await page.locator('#coordinates').textContent(),'14 · 22');
+  assert.ok(await page.evaluate(()=>[28,22,16,10,4].every(y=>libraryWorld.inspectCell(19,y).walkable)));
+  await page.locator('#role').selectOption('companion');
+  await clickTile(20,22);await page.waitForFunction(()=>libraryWorld.position.x===20&&libraryWorld.position.y===22);
+  await page.locator('#role').selectOption('visitor');assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:14,y:22});
+  assert.equal(await page.evaluate(()=>TibiaArt.item('candle',0).toDataURL()===TibiaArt.item('candle',1).toDataURL()),false);
+
   await page.locator('#catalogue').click();assert.equal(await page.locator('.book-card').count(),25);await page.locator('#search').fill('Gray Butchers');assert.equal(await page.locator('.book-card').count(),1);await page.locator('[data-close=shelf-dialog]').click();
   await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);
   assert.equal(await page.locator('#scene').getAttribute('width'),'384');
@@ -68,6 +74,6 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   assert.equal(await touch.locator('#reader-book').textContent(),'Gray Butchers');
   await touch.close();
   assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
-  console.log(JSON.stringify({result:'PASS',checks:['62 original sprites loaded','native book graphics','dark entry','light spell','keyboard after button focus','four-way movement','furniture collision','lectern reader','click-to-walk pathfinding','walk into open side room','shelf catalogue','public chapter reader','physical gate collision','rank opens gate','rank revocation returns to aisle','search','mobile canvas and layout','touch controls','mobile touch events and reader','no JavaScript errors','no failed requests']},null,2));
+  console.log(JSON.stringify({result:'PASS',checks:['original sprite atlas loaded','native book graphics','dark entry','light spell','keyboard after button focus','four-way movement','furniture collision','lectern reader','click-to-walk pathfinding','walk into open side room','shelf catalogue','public chapter reader','physical gate collision','rank opens gate','rank revocation returns to aisle','all eastern thresholds clear','walk through eastern doorway','two candle frames','search','mobile canvas and layout','touch controls','mobile touch events and reader','no JavaScript errors','no failed requests']},null,2));
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

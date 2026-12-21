@@ -2,7 +2,8 @@
 /* Load only the selected, unchanged PNGs supplied by the user. Native multi-tile
    objects are assembled bottom-right first, in their original 32 px coordinates. */
 window.tibiaArtReady = (async () => {
-  const response = await fetch('data/tibia-art.json');
+  const revision = '4';
+  const response = await fetch('data/tibia-art.json?v=' + revision);
   if (!response.ok) throw new Error('Tibia sprite manifest could not be loaded.');
   const manifest = await response.json();
   const images = new Map();
@@ -10,7 +11,7 @@ window.tibiaArtReady = (async () => {
   const bookURLs = new Map();
   // A lossless atlas preserves every original pixel and needs just one request.
   const atlas = new Image();
-  atlas.src = manifest.atlas.file;
+  atlas.src = manifest.atlas.file + '?v=' + revision;
   await atlas.decode();
   manifest.atlas.ids.forEach((id, index) => {
     const canvas = document.createElement('canvas');
