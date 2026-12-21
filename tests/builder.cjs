@@ -86,7 +86,8 @@ const base=(process.env.ARGENT_LIBRARY_URL||'http://127.0.0.1:8765/').replace(/\
   await context.close();
   const migration=await browser.newContext({viewport:{width:1100,height:900}});
   const legacy=JSON.parse(JSON.stringify(standard));
-  for(const [x,y,name]of [[10,13,'wallHangingSouth'],[18,7,'banner'],[10,25,'wallHangingEast']])legacy.cells[y][x].wallArt=name;
+  const emptyWalls=[];for(let y=0;y<legacy.height;y++)for(let x=0;x<legacy.width;x++)if(legacy.cells[y][x]?.kind==='wall'&&!legacy.cells[y][x].wallArt)emptyWalls.push({x,y});
+  for(const [i,name]of ['wallHangingSouth','banner','wallHangingEast'].entries()){const {x,y}=emptyWalls[i];legacy.cells[y][x].wallArt=name;}
   await migration.addInitScript(map=>{if(!localStorage.getItem('seeded')){localStorage.setItem('argent-library-builder-v1',JSON.stringify(map));localStorage.setItem('seeded','1')}},legacy);
   const migrated=await migration.newPage();await migrated.goto(base+'builder.html');await migrated.waitForFunction(()=>document.body.dataset.builderReady==='true');
   const migratedMap=await migrated.evaluate(()=>JSON.parse(localStorage.getItem(ArchiveMapFile.draftKey)));

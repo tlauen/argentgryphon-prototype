@@ -12,7 +12,7 @@ window.ArchiveMap = (() => {
   async function loadStandard(){
     for(let attempt=0;attempt<3;attempt++){
       try{
-        const response=await fetch('data/default-map.json?v=24'+(attempt?'&retry='+attempt:''));
+        const response=await fetch('data/default-map.json?v=27'+(attempt?'&retry='+attempt:''));
         if(!response.ok)throw Error('Standardkartet kunne ikkje lastast.');
         standardMap=await response.json();return;
       }catch(error){
