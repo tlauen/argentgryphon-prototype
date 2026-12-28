@@ -399,3 +399,25 @@ figuren ved aktivering. `npm run test:haste` kontrollerer ikon, aktivering, H,
 berøring, lys-uavhengigheit og målt fart med både tastar og klikkrute.
 
 The traveller sits 6 native pixels higher and 9 pixels left on chair tiles; the nameplate and spell speech follow the same offset.
+
+
+## Current authored-library preview
+
+`prototype-2.html` now uses the author's native Argent Library map. The window
+is square, defaults to 608 × 608, and remembers the visitor's preferred size.
+The rank selector sits below the character card and above the minimap. The
+Archivist answers from up to three tiles away; stairs display a speech prompt
+next to Traveller. Lower floors are visible through openings.
+
+The Pages edition is fully static: `data/argent-world.json` and
+`assets/argent-world-atlas.png` provide the map and its referenced sprite pixels.
+`data/argent-books.json` includes the three public volumes (12 texts) and anonymous
+sealed placeholders for the other collections. No member-only text, private
+book title or private slug is included in this export. Preview ranks demonstrate
+the map's doors; they are not Discord authentication.
+
+All visitor-facing controls and guidance are in English. The old browser-builder
+link has been removed from this page; authoring happens in the local map editor.
+
+To smoke-test a static server, run `tests/argent-library.cjs` with
+`ARGENT_STATIC_PREVIEW=1` and `ARGENT_TEST_URL` pointing to the published page.

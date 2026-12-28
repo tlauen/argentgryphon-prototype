@@ -11,6 +11,11 @@
         "branch": "legion",
         "label": "The Legion",
         "sublabel": "for hunting"
+      },
+      {
+        "branch": "hidden",
+        "label": "The Hidden Path",
+        "sublabel": "the concealed third path"
       }
     ],
     "affiliateLabel": "Affiliate",
@@ -98,6 +103,27 @@
       "desc": "The Emissary represents another guild within the Argent Gryphon, ensuring both allies stand united against Zathroth.",
       "discordRoleId": "1531375178481668167",
       "access": "none"
+    },
+    {
+      "name": "Initiate",
+      "key": "initiate",
+      "branch": "hidden",
+      "discordRoleId": "1550795826044084234",
+      "desc": "A degree of the Hidden Path."
+    },
+    {
+      "name": "Adept",
+      "key": "adept",
+      "branch": "hidden",
+      "discordRoleId": "1550795929333006486",
+      "desc": "A degree of the Hidden Path."
+    },
+    {
+      "name": "Devoted",
+      "key": "devoted",
+      "branch": "hidden",
+      "discordRoleId": "1550795979521794140",
+      "desc": "A degree of the Hidden Path."
     }
   ]
 }

@@ -1,0 +1,151 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const url=process.env.ARGENT_TEST_URL||'http://127.0.0.1:8771/studio-preview.html';
+const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ const page=await browser.newPage({viewport:{width:1440,height:1100}}),errors=[],hintScreenshots=new Set();
+ page.on('pageerror',e=>errors.push(e.message));
+ try{
+  const world=await (await fetch(new URL(staticPreview?'data/argent-world.json':'studio/world',url))).json();
+  const catalogue=staticPreview?await(await fetch(new URL('data/argent-books.json',url))).json():null;
+  const tiles=new Map(world.tiles.map(t=>[[t.x,t.y,t.z].join(','),t]));
+  await page.goto(url);
+  await page.waitForFunction(()=>window.libraryWorld&&state.nativeLibrary&&state.books.every(b=>b.rooms)&&state.books.length===3,null,{timeout:60000});
+  await page.locator('#light').click();
+  assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:32394,y:32707,z:6});
+  async function role(name){
+   await page.locator('#role').selectOption(name);
+   const expected=staticPreview?catalogue.filter(b=>b.rooms.some(r=>world.accessGrants[name].includes(r))):await (await fetch(new URL('studio/library?role='+name,url))).json();
+   await page.waitForFunction(n=>state.books.length===n&&state.books.every(b=>b.rooms),expected.length);
+   assert.equal(await page.evaluate(()=>state.role),name);
+  }
+  async function route(targets){
+   const actions=await page.evaluate(targets=>{
+    const key=p=>[p.x,p.y,p.z].join(','),start=libraryWorld.position,q=[start],prev=new Map([[key(start),null]]),wanted=new Set(targets.map(p=>[p[0],p[1],p[2]].join(',')));
+    let found;
+    for(let n=0;n<q.length;n++){
+     const p=q[n],k=key(p);if(wanted.has(k)){found=k;break;}
+     let next=[];
+     for(const[dx,dy,action]of[[0,-1,'ArrowUp'],[0,1,'ArrowDown'],[-1,0,'ArrowLeft'],[1,0,'ArrowRight']])next.push({x:p.x+dx,y:p.y+dy,z:p.z,action});
+     const t=libraryWorld.inspectCell(p.x,p.y,p.z);
+     for(const i of [t?.ground,...(t?.items||[])])if(i?.destination&&(!i.secret||libraryWorld.secretRevealed)){const[x,y,z]=i.destination;next.push({x,y,z,action:'e'});}
+     for(const a of next){const id=key(a);if(!prev.has(id)&&libraryWorld.inspectCell(a.x,a.y,a.z)?.walkable){prev.set(id,{from:k,action:a.action,to:{x:a.x,y:a.y,z:a.z}});q.push(a);}}
+    }
+    if(!found)return null;
+    const out=[];while(prev.get(found)){const a=prev.get(found);out.push(a);found=a.from;}return out.reverse();
+   },targets);
+   assert.ok(actions,'reachable target '+JSON.stringify(targets)+' for '+await page.evaluate(()=>state.role));
+   await page.locator('#scene').focus();
+   for(const a of actions){
+    if(a.action==='e'){
+     const z=await page.evaluate(()=>libraryWorld.floor),direction=a.to.z<z?'up':'down';
+     await page.waitForFunction(text=>!document.getElementById('traveller-speech').hidden&&document.getElementById('traveller-speech').textContent===text,'Hit E to go '+direction);
+     assert.equal(await page.locator('#interact span').innerText(),'Go '+direction);
+     assert.doesNotMatch(await page.locator('#scene-note').innerText(),/^Hit E/,'stair hint belongs next to Traveller');
+     const bubble=await page.locator('#traveller-speech').boundingBox(),view=await page.locator('.viewport').boundingBox();
+     assert.ok(bubble.x>=view.x&&bubble.x+bubble.width<=view.x+view.width&&bubble.y>=view.y&&bubble.y+bubble.height<=view.y+view.height,'speech bubble stays inside the game');
+     if(!hintScreenshots.has(direction)){hintScreenshots.add(direction);await page.screenshot({path:`previews/argent-library-speech-${direction}.png`,fullPage:true});}
+    }
+    await page.keyboard.press(a.action);assert.deepEqual(await page.evaluate(()=>libraryWorld.position),a.to,'movement '+a.action);
+   }
+  }
+  async function go(x,y,z){await route([[x,y,z]]);}
+  async function clickCell(x,y){
+   await page.waitForTimeout(80);
+   const position=await page.evaluate(({x,y})=>{const c=document.getElementById('scene'),r=c.getBoundingClientRect(),camera=libraryWorld.camera;return{x:(x+.5-camera.x)*32*r.width/c.width,y:(y+.5-camera.y)*32*r.height/c.height};},{x,y});
+   await page.locator('#scene').click({position});
+  }
+  async function read(x,y,z){
+   const neighbours=[];for(const dx of [-1,0,1])for(const dy of [-1,0,1])if(tiles.has([x+dx,y+dy,z].join(',')))neighbours.push([x+dx,y+dy,z]);
+   await route(neighbours);await page.waitForTimeout(80);
+   const position=await page.evaluate(({x,y})=>{const c=document.getElementById('scene'),r=c.getBoundingClientRect(),camera=libraryWorld.camera;return{x:(x+.5-camera.x)*32*r.width/c.width,y:(y+.5-camera.y)*32*r.height/c.height};},{x,y});
+   await page.locator('#scene').click({position});
+   await page.locator('#shelf-dialog').waitFor({state:'visible'});
+   return await page.locator('.book-card').count();
+  }
+  async function close(){await page.locator('[data-close="shelf-dialog"]').click();}
+  async function blocked(x,y,z){assert.equal(await page.evaluate(p=>libraryWorld.inspectCell(...p).walkable,[x,y,z]),false);}
+
+  assert.equal(await read(32393,32714,6),3,'Public Large book reads the room');
+  await page.locator('.book-card').first().click();await page.locator('#reader').waitFor({state:'visible'});
+  if((await page.locator('#chapter-body').innerText()).length<100)await page.locator('#chapter-next').click();
+  assert.ok((await page.locator('#chapter-body').innerText()).length>100,'real source book text');
+  await page.locator('[data-close="reader"]').click();
+  assert.equal(await read(32389,32711,6),3,'Public alchemistic bookstand shares the catalogue');await close();
+  await blocked(32392,32708,6);
+  console.log('PASS public entrance, door, both reading fixtures and source text');
+
+  await go(32394,32708,6);await blocked(32397,32709,6);
+  await page.waitForFunction(()=>document.querySelector('#interact span').textContent==='Talk to The Archivist');
+  await page.keyboard.press('e');await page.locator('#archivist-speech').waitFor({state:'visible'});
+  assert.match(await page.locator('#archivist-message').innerText(),/Welcome, Traveller/);
+  await page.locator('#archivist-guide').click();assert.match(await page.locator('#archivist-message').innerText(),/public library is south/i);
+  assert.doesNotMatch(await page.locator('#archivist-message').innerText(),/hidden|trapdoor/i,'visitor guidance reveals no hidden entrance');
+  await page.screenshot({path:'previews/argent-library-archivist.png',fullPage:true});
+  await page.locator('#archivist-books').click();await page.locator('#shelf-dialog').waitFor({state:'visible'});
+  assert.equal(await page.locator('.book-card').count(),3,'Archivist opens permitted public books');await close();
+  const beforeNpcClick=await page.evaluate(()=>libraryWorld.position);
+  await clickCell(32397,32709);await page.locator('#archivist-speech').waitFor({state:'visible'});
+  assert.deepEqual(await page.evaluate(()=>libraryWorld.position),beforeNpcClick,'NPC responds from three tiles without walking closer');
+  await page.locator('#archivist-close').click();assert.equal(await page.locator('#archivist-speech').isVisible(),false);
+  console.log('PASS Archivist E/click conversation, guidance, permitted catalogue and solid NPC tile');
+
+  await role('companion');assert.equal(await read(32395,32707,5),0,'Companion collection intentionally empty');await close();
+  await go(32389,32707,8);assert.equal(await page.evaluate(()=>libraryWorld.secretRevealed),false);
+  await go(32391,32707,8);await page.waitForTimeout(50);
+  assert.equal(await page.locator('#traveller-speech').isVisible(),false,'covered trapdoor reveals no stair prompt');
+  await blocked(32389,32709,7);await blocked(32392,32710,5);
+  console.log('PASS Companion stair and ladder chain; no Legion, Chancery or hidden access');
+
+  for(const [name,reader,count,forbidden] of [
+   ['vanguard',[32391,32710,7],1,[32392,32713,7]],
+   ['chevalier',[32394,32711,7],3,[32396,32710,7]],
+   ['silverheart',[32393,32708,7],2,[32392,32710,5]],
+   ['illuminated',[32391,32712,5],1,[32390,32715,5]],
+   ['lorekeeper',[32395,32711,5],5,[32390,32715,5]],
+   ['oathsworn',[32389,32711,5],1,[32389,32709,7]],
+  ]){
+   await role(name);assert.equal(await read(...reader),count,name+' exact room books');await close();await blocked(...forbidden);
+   console.log('PASS '+name+' room, bookstand and forbidden door');
+  }
+  await role('warden');assert.equal(await read(32390,32708,4),0,"Wardens' Tower is intentionally empty");await close();
+  await go(32389,32707,3);await go(32389,32707,8);assert.equal(await page.evaluate(()=>libraryWorld.secretRevealed),false,'Warden rank reveals no Hidden Path');
+  console.log('PASS Warden tower stairs and trapdoor secrecy');
+
+  for(const[name,reader,count,forbidden]of[
+   ['initiate',[32391,32706,9],1,[32388,32708,9]],
+   ['adept',[32386,32708,9],3,[32395,32708,9]],
+   ['devoted',[32398,32708,9],4,[32389,32709,7]],
+  ]){
+   await role(name);assert.equal(await page.evaluate(()=>libraryWorld.secretRevealed),true);
+   assert.equal(await read(...reader),count,name+' exact room books');await close();await blocked(...forbidden);
+   console.log('PASS '+name+' trapdoor, room access and real books');
+  }
+  await page.screenshot({path:'previews/argent-library-devoted.png',fullPage:true});
+  await role('visitor');assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:32394,y:32707,z:6});
+  assert.equal(await page.evaluate(()=>state.books.every(b=>b.rooms.includes('public'))),true,'downgrade drops restricted books');
+  await page.locator('#reload-map').click();await page.waitForFunction(()=>!document.getElementById('reload-map').disabled);
+  if(staticPreview){
+   assert.doesNotMatch(await page.locator('body').innerText(),/Bygg huset|Prøv kartet|Lagre kartet|Last inn|Spelvindauge|Tilpass skjermen|Local test/);
+   assert.equal(await page.locator('a[href="builder.html"]').count(),0);
+   const order=await page.evaluate(()=>{const card=document.querySelector('.traveller-card'),role=document.querySelector('.role-preview'),map=document.querySelector('#minimap');return Boolean(card.compareDocumentPosition(role)&Node.DOCUMENT_POSITION_FOLLOWING)&&Boolean(role.compareDocumentPosition(map)&Node.DOCUMENT_POSITION_FOLLOWING);});
+   assert.equal(order,true,'role selector is between the character and minimap');
+  }
+  await page.screenshot({path:'previews/argent-library-public.png',fullPage:true});
+  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(100);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  await page.screenshot({path:'previews/argent-library-mobile.png',fullPage:true});
+  await role('companion');await go(32390,32707,6);
+  await page.locator('#traveller-speech').waitFor({state:'visible'});
+  assert.equal(await page.locator('#traveller-speech').innerText(),'Hit E to go up');
+  await go(32397,32708,6);await page.keyboard.press('e');await page.locator('#archivist-speech').waitFor({state:'visible'});
+  const speech=await page.locator('#archivist-speech').boundingBox(),viewport=await page.locator('.viewport').boundingBox();
+  assert.ok(speech.x>=viewport.x&&speech.x+speech.width<=viewport.x+viewport.width&&speech.y>=viewport.y&&speech.y+speech.height<=viewport.y+viewport.height,'mobile NPC dialogue stays in the square viewport');
+  await page.screenshot({path:'previews/argent-library-archivist-mobile.png',fullPage:true});
+  await role('visitor');assert.equal(await page.locator('#archivist-speech').isVisible(),false,'role changes close the old conversation');
+  assert.deepEqual(errors,[]);
+  console.log('PASS rank downgrade, saved OTBM reload, mobile layout and no browser errors');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1)});

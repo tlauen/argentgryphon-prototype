@@ -3,7 +3,24 @@
    objects are assembled bottom-right first, in their original 32 px coordinates. */
 window.tibiaArtReady = (async () => {
   const revision = '29';
-  const response = await fetch('data/tibia-art.json?v=' + revision);
+  // A local preview can reset a connection during its initial burst of images.
+  // Retry network failures without changing or replacing the supplied artwork.
+  async function loadImage(image,source){
+    for(let attempt=0;attempt<3;attempt++){
+      try{
+        image.src=source+(attempt?'&retry='+attempt:'');
+        await image.decode();return;
+      }catch(error){
+        if(attempt===2)throw error;
+        await new Promise(resolve=>setTimeout(resolve,150*(attempt+1)));
+      }
+    }
+  }
+  let response;
+  for(let attempt=0;attempt<3;attempt++){
+    try{response=await fetch('data/tibia-art.json?v='+revision);break;}
+    catch(error){if(attempt===2)throw error;await new Promise(resolve=>setTimeout(resolve,150*(attempt+1)));}
+  }
   if (!response.ok) throw new Error('Tibia sprite manifest could not be loaded.');
   const manifest = await response.json();
   const images = new Map();
@@ -12,8 +29,7 @@ window.tibiaArtReady = (async () => {
   const extraImages = new Map();
   // A lossless atlas preserves every original pixel and needs just one request.
   const atlas = new Image();
-  atlas.src = manifest.atlas.file + '?v=' + revision;
-  await atlas.decode();
+  await loadImage(atlas,manifest.atlas.file+'?v='+revision);
   manifest.atlas.ids.forEach((id, index) => {
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 32;
@@ -25,8 +41,7 @@ window.tibiaArtReady = (async () => {
 
   await Promise.all(Object.entries(manifest.images || {}).map(async ([name, source]) => {
     const image = new Image();
-    image.src = source.file + '?v=' + revision;
-    await image.decode();
+    await loadImage(image,source.file+'?v='+revision);
     extraImages.set(name, image);
   }));
 
