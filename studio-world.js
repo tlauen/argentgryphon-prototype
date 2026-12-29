@@ -12,6 +12,7 @@
   let route=[],pending=null,lastMove=0,haste=false,secret=false,lastRole=state.role,notice='',noticeUntil=0,loading=false;
   let requestGeneration=0;
   let conversation=null;
+  let archivistLines;
   let staticBooks=null;
   const staticPreview=document.body.dataset.staticLibrary==='true';
   const isArchivist=npc=>/^(?:the\s+)?archivist$/i.test(npc.name.trim());
@@ -47,18 +48,18 @@
   function talkToArchivist(npc){
     conversation=npc;
     if(!archivistSpeech)return;
-    $('archivist-message').textContent='Welcome, Traveller. The public shelves are yours to read. Your rank opens the other rooms. How may I help?';
+    $('archivist-message').textContent=archivistLines['Welcome'];
     archivistSpeech.hidden=false;
     placeSpeech(archivistSpeech,npc);
   }
   function archivistGuide(){
     const role=state.role;
-    if(secretDegrees.includes(role))return 'Your degree reveals the hidden trapdoor on floor 8. Follow it down to floor 9. Each degree opens its own collection.';
-    if(['warden','lwarden'].includes(role))return "Wardens’ Tower is reached from the small north-western room on floor 5. Your rank also opens the Legion and Chancery rooms.";
-    if(['vanguard','chevalier','silverheart'].includes(role))return 'The Legion is downstairs on floor 7. Enter through Vanguard; the doors beyond follow your rank.';
-    if(['illuminated','lorekeeper','oathsworn'].includes(role))return 'The Chancery is upstairs on floor 5. The middle room is Illuminated; the rooms beyond belong to Lorekeeper and Oathsworn.';
-    if(canEnter('companion'))return 'The western room leads to the shared stairs and ladders. Stand on a stair or ladder and press E to use it. The other doors follow your rank.';
-    return 'The public library is south of this entrance. Read its Large book or an alchemistic bookstand to browse every book in the room. Press E, or click the reading stand.';
+    if(secretDegrees.includes(role))return archivistLines['The Hidden Path'];
+    if(['warden','lwarden'].includes(role))return archivistLines['Wardens'];
+    if(['vanguard','chevalier','silverheart'].includes(role))return archivistLines['Legion'];
+    if(['illuminated','lorekeeper','oathsworn'].includes(role))return archivistLines['Chancery'];
+    if(canEnter('companion'))return archivistLines['Companions'];
+    return archivistLines['Public'];
   }
   if(archivistSpeech){
     $('archivist-guide').onclick=()=>{$('archivist-message').textContent=archivistGuide();if(conversation)placeSpeech(archivistSpeech,conversation);scene.focus({preventScroll:true});};
@@ -114,15 +115,31 @@
     bounds={left:Math.min(...floor.map(t=>t.x))-1,top:Math.min(...floor.map(t=>t.y))-1,
       right:Math.max(...floor.map(t=>t.x))+2,bottom:Math.max(...floor.map(t=>t.y))+2};
   }
+  function parseArchivistDialogue(markdown){
+    const headings=[...markdown.matchAll(/^##[ \t]+(.+?)\s*$/gm)],result={};
+    headings.forEach((heading,index)=>{
+      result[heading[1].trim()]=markdown.slice(heading.index+heading[0].length,headings[index+1]?.index??markdown.length).trim();
+    });
+    for(const name of ['Welcome','The Hidden Path','Wardens','Legion','Chancery','Companions','Public','Button: directions','Button: books','Button: goodbye']){
+      if(!result[name])throw Error('The Archivist text is missing: '+name+'. Check content/archivist.md.');
+    }
+    return result;
+  }
   async function load(){
     if(loading)return;loading=true;$('reload-map').disabled=true;
     const generation=++requestGeneration;
     try{
       const response=await fetch(document.body.dataset.worldUrl||'studio/world',{cache:'no-store'}),next=await response.json();
       if(!response.ok)throw Error(next.error||'The saved map could not be loaded.');
+      const dialogueResponse=await fetch('content/archivist.md',{cache:'no-store'});
+      if(!dialogueResponse.ok)throw Error('The Archivist dialogue could not be loaded.');
+      const dialogue=parseArchivistDialogue(await dialogueResponse.text());
       const image=new Image();image.src=(document.body.dataset.atlasUrl||'studio/atlas.png')+'?revision='+encodeURIComponent(next.clientRevision);await image.decode();
       if(generation!==requestGeneration)return;
-      world=next;definitions=next.definitions;atlas=image;
+      world=next;definitions=next.definitions;atlas=image;archivistLines=dialogue;
+      $('archivist-guide').textContent=dialogue['Button: directions'];
+      $('archivist-books').textContent=dialogue['Button: books'];
+      $('archivist-close').textContent=dialogue['Button: goodbye'];
       closeConversation();
       if(next.integration==='argent-library-v2'){
         state.nativeLibrary=true;state.nativeGrants=next.accessGrants;state.nativeRooms=next.rooms;
