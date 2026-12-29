@@ -38,3 +38,8 @@
  [data-studio-preview] .window-controls label{flex:1 1 100%}
  [data-studio-preview] .window-controls input{flex:1;min-width:120px;width:auto}
 }
+
+#inscription{width:min(480px,calc(100vw - 32px));text-align:center;padding:42px 30px;background:#1c261b;color:#f0e8cd;border:3px solid #776344}
+#inscription h2{font-size:22px}
+#inscription-text{white-space:pre-line;font:22px/1.8 Georgia,serif;margin:24px 0 0;overflow-wrap:anywhere}
+#inscription .close{position:absolute;top:12px;right:12px}

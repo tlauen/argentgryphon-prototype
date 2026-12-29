@@ -58,6 +58,15 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
    const position=await page.evaluate(({x,y})=>{const c=document.getElementById('scene'),r=c.getBoundingClientRect(),camera=libraryWorld.camera;return{x:(x+.5-camera.x)*32*r.width/c.width,y:(y+.5-camera.y)*32*r.height/c.height};},{x,y});
    await page.locator('#scene').click({position});
   }
+  async function inscription(tile,text,title){
+   const targets=[];
+   for(const dx of [-1,0,1])for(const dy of [-1,0,1])if(dx||dy)targets.push([tile.x+dx,tile.y+dy,tile.z]);
+   await route(targets);await clickCell(tile.x,tile.y);
+   await page.locator('#inscription').waitFor({state:'visible'});
+   assert.equal(await page.locator('#inscription-title').innerText(),title);
+   assert.equal(await page.locator('#inscription-text').innerText(),text);
+   await page.locator('[data-close="inscription"]').click();
+  }
   async function read(x,y,z){
    const neighbours=[];for(const dx of [-1,0,1])for(const dy of [-1,0,1])if(tiles.has([x+dx,y+dy,z].join(',')))neighbours.push([x+dx,y+dy,z]);
    await route(neighbours);await page.waitForTimeout(80);
@@ -113,11 +122,19 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
   console.log('PASS Archivist E/click conversation, guidance, permitted catalogue and solid NPC tile');
 
   await role('companion');
+  const statue=world.tiles.find(t=>[t.ground,...t.items].some(i=>i?.inscriptionTitle==='Roderic Rivershaw'));
+  assert.ok(statue,'Roderic statue has a readable inscription');
+  await inscription(statue,'Roderic Rivershaw\nFounder & Keeper of Records','Roderic Rivershaw');
+  const boards=world.tiles.filter(t=>[t.ground,...t.items].some(i=>i?.inscriptionTitle==='Blackboard'));
+  assert.ok(boards.some(t=>t.z===6)&&boards.some(t=>t.z===5),'both directional blackboards are present');
+  for(const tile of boards)await inscription(tile,tile.z===6?'Upstairs: Chancery\nDownstairs Legion':"Wardens' Tower\nRestricted Access!",'Blackboard');
+  console.log('PASS both blackboards and Roderic statue inscription');
   for(const point of [[32391,32707,6],[32390,32708,6],[32391,32708,6]]){
    await go(...point);await page.keyboard.press('e');
    assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:point[0],y:point[1],z:point[2]},'adjacent or diagonal E must not use a ladder');
    assert.equal(await page.locator('#traveller-speech').isVisible(),false);
    if(await page.locator('#shelf-dialog').isVisible())await close();
+   if(await page.locator('#inscription').isVisible())await page.locator('[data-close="inscription"]').click();
   }
   await go(32391,32707,6);await clickCell(32390,32707);
   await page.waitForFunction(()=>libraryWorld.position.x===32390&&libraryWorld.position.y===32707);
@@ -126,9 +143,31 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
   await page.keyboard.press('e');assert.equal(await page.evaluate(()=>libraryWorld.floor),5,'E on the ladder changes floor');
   console.log('PASS stairs and ladders require the exact tile, including click-to-walk');
   assert.equal(await read(32395,32707,5),0,'Companion collection intentionally empty');await close();
-  await go(32389,32707,8);assert.equal(await page.evaluate(()=>libraryWorld.secretRevealed),false);
+  await go(32389,32707,8);await blocked(32388,32708,8);
+  await clickCell(32388,32708);await page.waitForFunction(()=>document.getElementById('scene-note').textContent==='The door is locked.');
+  assert.equal(await page.evaluate(()=>libraryWorld.secretRevealed),false);
   await go(32391,32707,8);await page.waitForTimeout(50);
   assert.equal(await page.locator('#traveller-speech').isVisible(),false,'covered trapdoor reveals no stair prompt');
+  const earthCover=await page.evaluate(()=>new Promise(resolve=>{
+   const canvas=document.getElementById('scene'),context=canvas.getContext('2d'),original=context.drawImage;
+   const timer=setTimeout(()=>{context.drawImage=original;resolve(null)},2000);
+   context.drawImage=function(image,...args){
+    if(image instanceof HTMLCanvasElement&&image.width===canvas.width&&image.height===canvas.height&&args.length===2){
+     const c=libraryWorld.camera;
+     const pixels=[...context.getImageData(Math.round((32390-c.x)*32)+13,Math.round((32709-c.y)*32)+13,6,6).data];
+     context.drawImage=original;clearTimeout(timer);resolve(pixels);
+    }return original.call(this,image,...args);
+   };
+  }));
+  const earthExpected=await page.evaluate(async world=>{
+   const tile=world.tiles.find(t=>t.x===32391&&t.y===32710&&t.z===8),d=world.definitions[tile.ground.id];
+   const index=((tile.y%d.patternY)*d.patternX+tile.x%d.patternX)*d.width*d.height+3,id=d.sprites[index];
+   const atlas=new Image();atlas.src='assets/argent-world-atlas.png?revision='+world.clientRevision;await atlas.decode();
+   const c=document.createElement('canvas');c.width=c.height=6;const g=c.getContext('2d');g.drawImage(atlas,(id%128)*32+13,Math.floor(id/128)*32+13,6,6,0,0,6,6);return [...g.getImageData(0,0,6,6).data];
+  },world);
+  assert.deepEqual(earthCover,earthExpected,'native raised earth covers the south basement wall up to the ceiling');
+  await page.screenshot({path:'previews/argent-library-basement.png',fullPage:true});
+  console.log('PASS actual canvas pixels: basement earth covers the rear wall');
   await blocked(32389,32709,7);await blocked(32392,32710,5);
   console.log('PASS Companion stair and ladder chain; no Legion, Chancery or hidden access');
 
@@ -140,10 +179,10 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
    ['lorekeeper',[32395,32711,5],5,[32390,32715,5]],
    ['oathsworn',[32389,32711,5],1,[32389,32709,7]],
   ]){
-   await role(name);assert.equal(await read(...reader),count,name+' exact room books');await close();await blocked(...forbidden);
+   await role(name);await blocked(32388,32708,8);assert.equal(await read(...reader),count,name+' exact room books');await close();await blocked(...forbidden);
    console.log('PASS '+name+' room, bookstand and forbidden door');
   }
-  await role('warden');
+  await role('warden');await blocked(32388,32708,8);
   await blocked(32390,32708,4);await blocked(32391,32708,4);
   await checkRaisedPosition(32390,32707,4);
   await go(32390,32709,4);await page.keyboard.press('ArrowUp');
@@ -160,7 +199,7 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
    ['adept',[32386,32708,9],3,[32395,32708,9]],
    ['devoted',[32398,32708,9],4,[32389,32709,7]],
   ]){
-   await role(name);assert.equal(await page.evaluate(()=>libraryWorld.secretRevealed),true);
+   await role(name);await blocked(32388,32708,8);assert.equal(await page.evaluate(()=>libraryWorld.secretRevealed),true);
    assert.equal(await read(...reader),count,name+' exact room books');await close();await blocked(...forbidden);
    console.log('PASS '+name+' trapdoor, room access and real books');
   }

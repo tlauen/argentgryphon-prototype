@@ -34,6 +34,7 @@
     const t=at(x,y,z);if(!t?.ground||!permitted(t))return false;
     if(world.creatures.some(npc=>isArchivist(npc)&&npc.x===x&&npc.y===y&&npc.z===z))return false;
     return allItems(t).every(item=>{
+      if(item.alwaysLocked)return false;
       if(item.secret)return true; // ordinary covered floor for non-initiates
       if(isSecretStep(item))return secret&&canEnter('initiate');
       if(item.destination)return true;
@@ -173,6 +174,7 @@
       if(!canEnter(rankOf(t))){say(rankName(rankOf(t))+' access required.');return;}
       talkToArchivist(npc);return;
     }
+    if(item.alwaysLocked){say('The door is locked.');return;}
     if(item.aid===62000){
       if(canEnter('initiate')){secret=true;say('Stone grinds behind Roderic. The hidden stair is revealed.',9000);}
       else say(item.text||'Roderic Rivershaw, Founder & Keeper of Records',9000);
@@ -194,7 +196,7 @@
       const title=world.rooms.find(r=>r.rank===room)?.title||rankName(room);
       openCollection(null,null,{rank:room,title: title+(item.shelf?' · Bookshelf':''),bookIds:item.bookIds||[]});return;
     }
-    if(item.text){say(item.text,10000);return;}
+    if(item.text){$('inscription-title').textContent=item.inscriptionTitle||'Inscription';$('inscription-text').textContent=item.text;$('inscription').showModal();return;}
     if(item.id===2821){const book=state.books.find(b=>b.slug==='legends-of-the-argent-gryphon');if(book){openBook(book);return;}}
     if(secretDegrees.includes(rank))openCollection(null,null,{rank,title:rankName(rank)+' · The Hidden Path'});
     else if(rank)openCollection(null,null,{rank,title:rankName(rank)+' collection'});
@@ -259,7 +261,7 @@
   function sprite(id,x,y){if(id)g.drawImage(atlas,(id%128)*32,Math.floor(id/128)*32,32,32,Math.round(x),Math.round(y),32,32);}
   function drawItem(item,t,time,elevation=0){
     if(!item.secret&&isSecretStep(item)&&!secret)return;
-    const id=item.secret&&!secretVisible()?item.coverId:isGate(item)&&canEnter(rankOf(t))?(item.openId||1630):item.id,d=definitions[id]||definitions[item.id];if(!d)return;
+    const id=item.secret&&!secretVisible()?item.coverId:isGate(item)&&!item.alwaysLocked&&canEnter(rankOf(t))?(item.openId||1630):item.id,d=definitions[id]||definitions[item.id];if(!d)return;
     const px=((t.x%d.patternX)+d.patternX)%d.patternX,py=((t.y%d.patternY)+d.patternY)%d.patternY;
     const frame=reduced?0:Math.floor(time/300)%Math.max(1,d.frames);
     const depth=t.z-player.z;
@@ -317,20 +319,20 @@
       camera.x=Math.max(bounds.left,Math.min(bounds.right-vw,player.x+.5-vw/2));camera.y=Math.max(bounds.top,Math.min(bounds.bottom-vh,player.y+.5-vh/2));
       g.fillStyle='#080d09';g.fillRect(0,0,scene.width,scene.height);
       // Tibia floors recede one tile down/right per level. Paint distant
-      // floors first: opaque floors and walls in front naturally cover them.
+      // floors first. Within each floor, paint complete tiles in order so
+      // raised earth covers the walls behind it, as in the native client.
       const lastFloor=player.z<=7?7:Math.min(15,player.z+2);
       let currentVisible=[];
       for(const z of world.floors.filter(z=>z>=player.z&&z<=lastFloor).sort((a,b)=>b-a)){
         if(state.nativeLibrary&&z===9&&z>player.z&&!canEnter('initiate'))continue;
         const depth=z-player.z;
         const visible=world.tiles.filter(t=>t.z===z&&t.x+depth>=camera.x-3&&t.x+depth<=camera.x+vw+3&&t.y+depth>=camera.y-3&&t.y+depth<=camera.y+vh+3).sort((a,b)=>a.y-b.y||a.x-b.x);
-        for(const t of visible)if(t.ground)drawItem(t.ground,t,now);
         const objects=visible.map(t=>({x:t.x,y:t.y,t}));
         if(z===player.z){currentVisible=visible;objects.push({x:player.x,y:player.y,traveller:true});}
         objects.sort((a,b)=>a.y-b.y||a.x-b.x||Number(a.traveller)-Number(b.traveller));
         for(const o of objects){
           if(o.traveller){const moving=now-lastMove<210,frame=moving&&!reduced?art.animationFrame('traveller',player.facing,now):0;g.drawImage(art.outfit('traveller',player.facing,frame),(player.x-camera.x)*TILE-32+playerOffset.x,(player.y-camera.y)*TILE-39+playerOffset.y);}
-          else {let elevation=0;for(const item of o.t.items){drawItem(item,o.t,now,elevation);elevation=Math.min(24,elevation+(definitions[item.id]?.props.height||0));}}
+          else {if(o.t.ground)drawItem(o.t.ground,o.t,now);let elevation=definitions[o.t.ground?.id]?.props.height||0;for(const item of o.t.items){drawItem(item,o.t,now,elevation);elevation=Math.min(24,elevation+(definitions[item.id]?.props.height||0));}}
         }
         for(const npc of world.creatures){if(npc.z===z&&isArchivist(npc))g.drawImage(art.outfit('archivist','west'),(npc.x+depth-camera.x)*TILE-32,(npc.y+depth-camera.y)*TILE-38);}
         if(z>player.z){g.fillStyle='rgba(3,8,6,.28)';g.fillRect(0,0,scene.width,scene.height);}
@@ -350,7 +352,7 @@
         if(conversation.z!==player.z||Math.max(Math.abs(conversation.x-player.x),Math.abs(conversation.y-player.y))>3)closeConversation();
         else placeSpeech(archivistSpeech,conversation);
       }
-      const near=nearby();$('interact').querySelector('span').textContent=direction?'Go '+direction:near?.npc?'Talk to The Archivist':near?.item?.destination?'Use stairs':near?.item?.shelf||near?.item?.readingPoint?'Read books':near?.item?.aid===62000?'Inspect Roderic':'Inspect nearby';
+      const near=nearby();$('interact').querySelector('span').textContent=direction?'Go '+direction:near?.npc?'Talk to The Archivist':near?.item?.destination?'Use stairs':near?.item?.shelf||near?.item?.readingPoint?'Read books':near?.item?.aid===62000?'Inspect Roderic':near?.item?.text?(near.item.inscriptionTitle==='Blackboard'?'Read blackboard':'Read inscription'):'Inspect nearby';
       $('scene-note').textContent=now<noticeUntil?notice:'WASD or arrow keys to walk · E to read, use stairs, or speak to The Archivist';
     }
     requestAnimationFrame(draw);
