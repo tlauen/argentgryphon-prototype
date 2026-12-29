@@ -130,7 +130,7 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
   await role('companion');
   const statue=world.tiles.find(t=>[t.ground,...t.items].some(i=>i?.inscriptionTitle==='Roderic Rivershaw'));
   assert.ok(statue,'Roderic statue has a readable inscription');
-  await inscription(statue,'Roderic Rivershaw\nFounder & Keeper of Records','Roderic Rivershaw');
+  await inscription(statue,'Founder & Keeper of Records','Roderic Rivershaw');
   const boards=world.tiles.filter(t=>[t.ground,...t.items].some(i=>i?.inscriptionTitle==='Blackboard'));
   assert.ok(boards.some(t=>t.z===6)&&boards.some(t=>t.z===5),'both directional blackboards are present');
   for(const tile of boards)await inscription(tile,tile.z===6?'Upstairs: Chancery\nDownstairs Legion':"Wardens' Tower\nRestricted Access!",'Blackboard');
