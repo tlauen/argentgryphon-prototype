@@ -82,6 +82,40 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
   }
   async function close(){await page.locator('[data-close="shelf-dialog"]').click();}
   async function blocked(x,y,z){assert.equal(await page.evaluate(p=>libraryWorld.inspectCell(...p).walkable,[x,y,z]),false);}
+  async function checkDoorDepth(x,y,z){
+   await go(x,y,z);await page.waitForTimeout(250);
+   const pixels=await page.evaluate(async world=>{
+    const p=libraryWorld.position,camera=libraryWorld.camera,t=world.tiles.find(t=>t.x===p.x&&t.y===p.y&&t.z===p.z),door=t.items.find(i=>i.door),d=world.definitions[door.openId];
+    const expected=document.createElement('canvas');expected.width=d.width*32;expected.height=d.height*32;const eg=expected.getContext('2d');
+    const atlas=new Image();atlas.src='assets/argent-world-atlas.png?revision='+world.clientRevision;await atlas.decode();
+    const offset=((t.y%d.patternY)*d.patternX+t.x%d.patternX)*d.layers*d.width*d.height;
+    for(let y=0;y<d.height;y++)for(let x=0;x<d.width;x++){const id=d.sprites[offset+y*d.width+x];if(id)eg.drawImage(atlas,(id%128)*32,Math.floor(id/128)*32,32,32,(d.width-1-x)*32,(d.height-1-y)*32,32,32);}
+    const a=document.createElement('canvas');a.width=a.height=64;const ag=a.getContext('2d');ag.drawImage(TibiaArt.outfit('traveller',libraryWorld.facing,0),0,0);
+    const cover=eg.getImageData(0,0,expected.width,expected.height).data,avatar=ag.getImageData(0,0,64,64).data;
+    const scene=document.getElementById('scene'),g=scene.getContext('2d'),draw=g.drawImage;
+    return new Promise(resolve=>{
+     let withoutTraveller=null;
+     const timer=setTimeout(()=>{g.drawImage=draw;resolve(null)},2000);
+     g.drawImage=function(image,...args){
+      if(!withoutTraveller&&image instanceof HTMLImageElement&&image.src.includes('/outfits/traveller-'))return;
+      if(image instanceof HTMLCanvasElement&&image.width===scene.width&&image.height===scene.height&&args.length===2){
+       const left=Math.round((p.x-camera.x-d.width+1)*32-(d.props.offsetX||0)),top=Math.round((p.y-camera.y-d.height+1)*32-(d.props.offsetY||0));
+       const actual=g.getImageData(left,top,expected.width,expected.height).data;
+       if(!withoutTraveller){withoutTraveller=actual;return draw.call(this,image,...args);}
+       let overlaps=0,matches=0;
+       for(let y=0;y<expected.height;y++)for(let x=0;x<expected.width;x++){
+        const i=(y*expected.width+x)*4,ax=x+(2-d.width)*32-(d.props.offsetX||0),ay=y+(2-d.height)*32+7-(d.props.offsetY||0);
+        if(cover[i+3]===255&&ax>=0&&ax<64&&ay>=0&&ay<64&&avatar[(ay*64+ax)*4+3]&&[0,1,2,3].every(ch=>withoutTraveller[i+ch]===cover[i+ch])){overlaps++;if([0,1,2,3].every(ch=>actual[i+ch]===cover[i+ch]))matches++;}
+       }
+       g.drawImage=draw;clearTimeout(timer);resolve({overlaps,matches});
+      }return draw.call(this,image,...args);
+     };
+    });
+   },world);
+   assert.ok(pixels?.overlaps>0,'door frame overlaps the standing character');
+   assert.equal(pixels.matches,pixels.overlaps,'native door pixels are in front of every overlapping character pixel');
+   await page.screenshot({path:`previews/argent-door-depth-${x}-${y}-${z}.png`,fullPage:true});
+  }
   async function checkRaisedPosition(x,y,z){
    await go(x,y,z);await page.waitForTimeout(80);
    const drawing=await page.evaluate(()=>new Promise(resolve=>{
@@ -135,10 +169,13 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
   assert.ok(boards.some(t=>t.z===6)&&boards.some(t=>t.z===5),'both directional blackboards are present');
   for(const tile of boards)await inscription(tile,tile.z===6?'Upstairs: Chancery\nDownstairs Legion':"Wardens' Tower\nRestricted Access!",'Blackboard');
   console.log('PASS both blackboards and Roderic statue inscription');
+  await checkDoorDepth(32392,32708,6);
+  await checkDoorDepth(32394,32706,6);
+  console.log('PASS actual canvas pixels: east/west and north/south doors cover the character');
   for(const point of [[32391,32707,6],[32390,32708,6],[32391,32708,6]]){
    await go(...point);await page.keyboard.press('e');
    assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:point[0],y:point[1],z:point[2]},'adjacent or diagonal E must not use a ladder');
-   assert.equal(await page.locator('#traveller-speech').isVisible(),false);
+   await page.locator('#traveller-speech').waitFor({state:'hidden'});
    if(await page.locator('#shelf-dialog').isVisible())await close();
    if(await page.locator('#inscription').isVisible())await page.locator('#inscription-close').click();
   }
@@ -189,6 +226,7 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
    console.log('PASS '+name+' room, bookstand and forbidden door');
   }
   await role('warden');await blocked(32388,32708,8);
+  await checkDoorDepth(32389,32709,5);
   await blocked(32390,32708,4);await blocked(32391,32708,4);
   await checkRaisedPosition(32390,32707,4);
   await go(32390,32709,4);await page.keyboard.press('ArrowUp');

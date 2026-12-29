@@ -280,9 +280,11 @@
     route=path;pending=npc?{t,npc}:item?{t,item}:null;if(!route.length&&pending){const object=pending;pending=null;inspect(object);}
   };
   function sprite(id,x,y){if(id)g.drawImage(atlas,(id%128)*32,Math.floor(id/128)*32,32,32,Math.round(x),Math.round(y),32,32);}
+  const displayedId=(item,t)=>item.secret&&!secretVisible()?item.coverId:isGate(item)&&!item.alwaysLocked&&canEnter(rankOf(t))?(item.openId||1630):item.id;
+  const topItem=(item,t)=>Boolean((definitions[displayedId(item,t)]||definitions[item.id])?.props.top);
   function drawItem(item,t,time,elevation=0){
     if(!item.secret&&isSecretStep(item)&&!secret)return;
-    const id=item.secret&&!secretVisible()?item.coverId:isGate(item)&&!item.alwaysLocked&&canEnter(rankOf(t))?(item.openId||1630):item.id,d=definitions[id]||definitions[item.id];if(!d)return;
+    const id=displayedId(item,t),d=definitions[id]||definitions[item.id];if(!d)return;
     const px=((t.x%d.patternX)+d.patternX)%d.patternX,py=((t.y%d.patternY)+d.patternY)%d.patternY;
     const frame=reduced?0:Math.floor(time/300)%Math.max(1,d.frames);
     const depth=t.z-player.z;
@@ -348,12 +350,13 @@
         if(state.nativeLibrary&&z===9&&z>player.z&&!canEnter('initiate'))continue;
         const depth=z-player.z;
         const visible=world.tiles.filter(t=>t.z===z&&t.x+depth>=camera.x-3&&t.x+depth<=camera.x+vw+3&&t.y+depth>=camera.y-3&&t.y+depth<=camera.y+vh+3).sort((a,b)=>a.y-b.y||a.x-b.x);
-        const objects=visible.map(t=>({x:t.x,y:t.y,t}));
+        // The client's top-order sprites (including open doors) cover actors on the same tile.
+        const objects=visible.flatMap(t=>[{x:t.x,y:t.y,t},{x:t.x,y:t.y,t,top:true}]);
         if(z===player.z){currentVisible=visible;objects.push({x:player.x,y:player.y,traveller:true});}
-        objects.sort((a,b)=>a.y-b.y||a.x-b.x||Number(a.traveller)-Number(b.traveller));
+        objects.sort((a,b)=>a.y-b.y||a.x-b.x||(a.top?2:a.traveller?1:0)-(b.top?2:b.traveller?1:0));
         for(const o of objects){
           if(o.traveller){const moving=now-lastMove<210,frame=moving&&!reduced?art.animationFrame('traveller',player.facing,now):0;g.drawImage(art.outfit('traveller',player.facing,frame),(player.x-camera.x)*TILE-32+playerOffset.x,(player.y-camera.y)*TILE-39+playerOffset.y);}
-          else {if(o.t.ground)drawItem(o.t.ground,o.t,now);let elevation=definitions[o.t.ground?.id]?.props.height||0;for(const item of o.t.items){drawItem(item,o.t,now,elevation);elevation=Math.min(24,elevation+(definitions[item.id]?.props.height||0));}}
+          else {if(!o.top&&o.t.ground)drawItem(o.t.ground,o.t,now);let elevation=definitions[o.t.ground?.id]?.props.height||0;for(const item of o.t.items){if(topItem(item,o.t)===Boolean(o.top))drawItem(item,o.t,now,elevation);elevation=Math.min(24,elevation+(definitions[item.id]?.props.height||0));}}
         }
         for(const npc of world.creatures){if(npc.z===z&&isArchivist(npc))g.drawImage(art.outfit('archivist','west'),(npc.x+depth-camera.x)*TILE-32,(npc.y+depth-camera.y)*TILE-38);}
         if(z>player.z){g.fillStyle='rgba(3,8,6,.28)';g.fillRect(0,0,scene.width,scene.height);}
