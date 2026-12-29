@@ -14,7 +14,8 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
   await page.goto(url);
   await page.waitForFunction(()=>window.libraryWorld&&state.nativeLibrary&&state.books.every(b=>b.rooms)&&state.books.length===3,null,{timeout:60000});
   await page.locator('#light').click();
-  assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:32394,y:32707,z:6});
+  assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:32394,y:32705,z:6});
+  assert.equal(await page.evaluate(()=>libraryWorld.facing),'south','Traveller starts facing the entrance');
   async function role(name){
    await page.locator('#role').selectOption(name);
    const expected=staticPreview?catalogue.filter(b=>b.rooms.some(r=>world.accessGrants[name].includes(r))):await (await fetch(new URL('studio/library?role='+name,url))).json();
@@ -112,10 +113,11 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
   console.log('PASS Archivist E/click conversation, guidance, permitted catalogue and solid NPC tile');
 
   await role('companion');
-  for(const point of [[32391,32707,6],[32389,32707,6],[32391,32708,6]]){
+  for(const point of [[32391,32707,6],[32390,32708,6],[32391,32708,6]]){
    await go(...point);await page.keyboard.press('e');
    assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:point[0],y:point[1],z:point[2]},'adjacent or diagonal E must not use a ladder');
    assert.equal(await page.locator('#traveller-speech').isVisible(),false);
+   if(await page.locator('#shelf-dialog').isVisible())await close();
   }
   await go(32391,32707,6);await clickCell(32390,32707);
   await page.waitForFunction(()=>libraryWorld.position.x===32390&&libraryWorld.position.y===32707);
@@ -163,7 +165,7 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
    console.log('PASS '+name+' trapdoor, room access and real books');
   }
   await page.screenshot({path:'previews/argent-library-devoted.png',fullPage:true});
-  await role('visitor');assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:32394,y:32707,z:6});
+  await role('visitor');assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:32394,y:32705,z:6});
   assert.equal(await page.evaluate(()=>state.books.every(b=>b.rooms.includes('public'))),true,'downgrade drops restricted books');
   await page.locator('#reload-map').click();await page.waitForFunction(()=>!document.getElementById('reload-map').disabled);
   if(staticPreview){

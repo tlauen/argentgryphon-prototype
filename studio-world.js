@@ -93,7 +93,7 @@
       }
       if(!canEnter('initiate'))secret=false;
       if(!walkable(player.x,player.y)){
-        const [x,y,z]=world.spawn;player={...player,x,y,z};
+        const [x,y,z]=world.spawn;player={...player,x,y,z,facing:world.spawnFacing||'south'};
         updateBounds();state.floor=z>7?1:0;
         say('Your rank has changed. You return to the entrance.');
         queueMicrotask(updateUI);
@@ -130,7 +130,7 @@
       }
       tiles=new Map(world.tiles.map(t=>[key(t.x,t.y,t.z),t]));route=[];pending=null;keys.clear();
       if(!player||!walkable(player.x,player.y,player.z)){
-        const [x,y,z]=world.spawn;player={x,y,z,facing:'north'};
+        const [x,y,z]=world.spawn;player={x,y,z,facing:world.spawnFacing||'south'};
         if(!walkable(x,y,z))throw Error('The entrance is not accessible. Please reload the library.');
       }
       updateBounds();locationChanged();
@@ -355,7 +355,7 @@
     }
     requestAnimationFrame(draw);
   }
-  window.libraryWorld=Object.freeze({get position(){return player?{x:player.x,y:player.y,z:player.z}:null;},get camera(){return {...camera};},get floor(){return player?.z;},get secretRevealed(){return secretVisible();},
+  window.libraryWorld=Object.freeze({get position(){return player?{x:player.x,y:player.y,z:player.z}:null;},get facing(){return player?.facing;},get camera(){return {...camera};},get floor(){return player?.z;},get secretRevealed(){return secretVisible();},
     inspectCell(x,y,z=player?.z){const t=at(x,y,z);return t?{...t,walkable:Boolean(walkable(x,y,z)),rank:rankOf(t)}:null;}});
   try{art=await window.tibiaArtReady;const portrait=$('portrait').getContext('2d');portrait.imageSmoothingEnabled=false;portrait.drawImage(art.outfit('traveller','south'),-24,-17);await load();requestAnimationFrame(draw);}
   catch(error){$('start-status').textContent=error.message;$('dark-message').hidden=false;}
