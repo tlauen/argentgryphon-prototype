@@ -67,6 +67,25 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
   }
   async function close(){await page.locator('[data-close="shelf-dialog"]').click();}
   async function blocked(x,y,z){assert.equal(await page.evaluate(p=>libraryWorld.inspectCell(...p).walkable,[x,y,z]),false);}
+  async function checkRaisedPosition(x,y,z){
+   await go(x,y,z);await page.waitForTimeout(80);
+   const drawing=await page.evaluate(()=>new Promise(resolve=>{
+    const context=document.getElementById('scene').getContext('2d'),draw=context.drawImage,text=context.fillText;
+    const images=[];
+    const finish=result=>{context.drawImage=draw;context.fillText=text;clearTimeout(timer);resolve(result);};
+    context.drawImage=function(...args){if(args.length===3)images.push([args[1],args[2]]);return draw.apply(this,args);};
+    context.fillText=function(label,x,y,...rest){
+     const result=text.call(this,label,x,y,...rest);
+     if(label==='Traveller'){
+      const p=libraryWorld.position,c=libraryWorld.camera;
+      finish({image:images.some(([a,b])=>Math.abs(a-((p.x-c.x)*32-9))<.001&&Math.abs(b-((p.y-c.y)*32-13))<.001),name:Math.abs(x-((p.x+.5-c.x)*32-9))<.001&&Math.abs(y-((p.y-c.y)*32-20))<.001,position:p});
+     }return result;
+    };
+    const timer=setTimeout(()=>finish(null),1000);
+   }));
+   assert.ok(drawing?.image&&drawing?.name,'sprite and nameplate shift 9px left and 6px up');
+   assert.deepEqual(drawing.position,{x,y,z},'visual offset does not move the map position');
+  }
 
   assert.equal(await read(32393,32714,6),3,'Public Large book reads the room');
   await page.locator('.book-card').first().click();await page.locator('#reader').waitFor({state:'visible'});
@@ -92,7 +111,19 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
   await page.locator('#archivist-close').click();assert.equal(await page.locator('#archivist-speech').isVisible(),false);
   console.log('PASS Archivist E/click conversation, guidance, permitted catalogue and solid NPC tile');
 
-  await role('companion');assert.equal(await read(32395,32707,5),0,'Companion collection intentionally empty');await close();
+  await role('companion');
+  for(const point of [[32391,32707,6],[32389,32707,6],[32391,32708,6]]){
+   await go(...point);await page.keyboard.press('e');
+   assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:point[0],y:point[1],z:point[2]},'adjacent or diagonal E must not use a ladder');
+   assert.equal(await page.locator('#traveller-speech').isVisible(),false);
+  }
+  await go(32391,32707,6);await clickCell(32390,32707);
+  await page.waitForFunction(()=>libraryWorld.position.x===32390&&libraryWorld.position.y===32707);
+  await page.waitForTimeout(250);
+  assert.equal(await page.evaluate(()=>libraryWorld.floor),6,'click walks onto a ladder without auto-changing floor');
+  await page.keyboard.press('e');assert.equal(await page.evaluate(()=>libraryWorld.floor),5,'E on the ladder changes floor');
+  console.log('PASS stairs and ladders require the exact tile, including click-to-walk');
+  assert.equal(await read(32395,32707,5),0,'Companion collection intentionally empty');await close();
   await go(32389,32707,8);assert.equal(await page.evaluate(()=>libraryWorld.secretRevealed),false);
   await go(32391,32707,8);await page.waitForTimeout(50);
   assert.equal(await page.locator('#traveller-speech').isVisible(),false,'covered trapdoor reveals no stair prompt');
@@ -110,7 +141,15 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
    await role(name);assert.equal(await read(...reader),count,name+' exact room books');await close();await blocked(...forbidden);
    console.log('PASS '+name+' room, bookstand and forbidden door');
   }
-  await role('warden');assert.equal(await read(32390,32708,4),0,"Wardens' Tower is intentionally empty");await close();
+  await role('warden');
+  await blocked(32390,32708,4);await blocked(32391,32708,4);
+  await checkRaisedPosition(32390,32707,4);
+  await go(32390,32709,4);await page.keyboard.press('ArrowUp');
+  assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:32390,y:32709,z:4},'Knightly table blocks walking');
+  assert.equal(await read(32390,32708,4),0,"Wardens' Tower is intentionally empty");await close();
+  await checkRaisedPosition(32388,32708,4);
+  await page.screenshot({path:'previews/argent-library-raised-stairs.png',fullPage:true});
+  console.log('PASS Knightly table collision and raised chair/stair rendering');
   await go(32389,32707,3);await go(32389,32707,8);assert.equal(await page.evaluate(()=>libraryWorld.secretRevealed),false,'Warden rank reveals no Hidden Path');
   console.log('PASS Warden tower stairs and trapdoor secrecy');
 

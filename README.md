@@ -421,3 +421,8 @@ link has been removed from this page; authoring happens in the local map editor.
 
 To smoke-test a static server, run `tests/argent-library.cjs` with
 `ARGENT_STATIC_PREVIEW=1` and `ARGENT_TEST_URL` pointing to the published page.
+
+Stairs and ladders require standing on their exact tile before E can change
+floor. Clicking a stair walks onto it without activating it. Knightly tables
+block movement; Knightly chairs and stairs raise Traveller, the nameplate and
+the speech anchor 6 pixels up and 9 pixels left without changing map coordinates.

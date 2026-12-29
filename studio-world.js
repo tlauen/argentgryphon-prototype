@@ -18,6 +18,12 @@
   const key=(x,y,z)=>`${x},${y},${z}`;
   const at=(x,y,z=player?.z)=>tiles.get(key(x,y,z));
   const allItems=t=>t?[t.ground,...t.items].filter(Boolean):[];
+  const onPlayerTile=t=>t?.x===player?.x&&t?.y===player?.y&&t?.z===player?.z;
+  const solid=item=>item.blocksMovement||/\bknightly table\b/i.test(item.name||'')||definitions[item.id]?.props.blocking;
+  function travellerOffset(){
+    const raised=allItems(at(player?.x,player?.y)).some(i=>/\bknightly chair\b|\bstairs\b/i.test(i.name||''));
+    return {x:raised?-9:0,y:raised?-6:0};
+  }
   const rankOf=t=>t?.rank||(t?.zones||[]).map(id=>(world.zones[id]||'').toLowerCase()).find(name=>state.ranks.some(r=>r.key===name))||null;
   const isGate=item=>item.door||item.id===1628||item.id===1630;
   const isSecretStep=item=>item.secret||item.aid===62001;
@@ -32,7 +38,7 @@
       if(isSecretStep(item))return secret&&canEnter('initiate');
       if(item.destination)return true;
       if(isGate(item))return canEnter(rankOf(t));
-      return !definitions[item.id]?.props.blocking;
+      return !solid(item);
     });
   }
   function say(text,duration=5000){notice=text;noticeUntil=performance.now()+duration;$('scene-note').textContent=text;}
@@ -141,7 +147,8 @@
     let best=null;
     for(const [dx,dy]of [[0,-1],[-1,0],[1,0],[0,1],[0,0],[-1,-1],[1,-1],[-1,1],[1,1]]){
       const t=at(player.x+dx,player.y+dy);if(!t)continue;
-      const item=allItems(t).find(i=>interactive(i)&&(i.aid===62000||i.destination||i.readingPoint||i.shelf||i.text))||allItems(t).find(interactive);
+      const candidates=allItems(t).filter(i=>interactive(i)&&(!i.destination||onPlayerTile(t)));
+      const item=candidates.find(i=>i.aid===62000||i.destination||i.readingPoint||i.shelf||i.text)||candidates[0];
       if(!item)continue;
       const distance=Math.hypot(dx,dy),facing=player.facing==='north'?dy<0:player.facing==='south'?dy>0:player.facing==='west'?dx<0:dx>0;
       const score=distance-(facing?.4:0);
@@ -172,6 +179,7 @@
       return;
     }
     if(item.destination){
+      if(!onPlayerTile(t)){say('Stand on the stairs or ladder, then press E.');return;}
       if(item.secret&&!secretVisible())return;
       if(!item.secret&&isSecretStep(item)&&(!secret||!canEnter('initiate'))){say('Only cold stone lies behind the statue.');return;}
       const [x,y,z]=item.destination;
@@ -238,6 +246,11 @@
     const npc=world.creatures.find(n=>isArchivist(n)&&n.x===x&&n.y===y&&n.z===player.z);
     if(npc&&Math.max(Math.abs(x-player.x),Math.abs(y-player.y))<=3){inspect({t,npc});return;}
     const item=allItems(t).find(interactive);
+    if(item?.destination){
+      const path=walkable(x,y)?pathTo([{x,y}]):null;
+      if(path===null){say('There is no open path.');return;}
+      route=path;pending=null;return;
+    }
     const offsets=npc?Array.from({length:49},(_,n)=>[n%7-3,Math.floor(n/7)-3]):[[0,-1],[-1,0],[1,0],[0,1]];
     const targets=item||npc?offsets.map(([dx,dy])=>({x:x+dx,y:y+dy})).filter(p=>walkable(p.x,p.y)):walkable(x,y)?[{x,y}]:[];
     const path=pathTo(targets);if(path===null){say('There is no open path.');return;}
@@ -271,7 +284,8 @@
       shade.globalCompositeOperation='destination-out';shade.fillStyle=grad;shade.fillRect(x-radius,y-radius,radius*2,radius*2);
     }
     const underground=player.z>7;
-    glow((player.x+.5-camera.x)*TILE,(player.y+.4-camera.y)*TILE,state.light?(underground?155:265):60,state.light?.98:.4);
+    const offset=travellerOffset();
+    glow((player.x+.5-camera.x)*TILE+offset.x,(player.y+.4-camera.y)*TILE+offset.y,state.light?(underground?155:265):60,state.light?.98:.4);
     for(const t of visible)for(const item of allItems(t)){
       const p=definitions[item.id]?.props;if(p?.light)glow((t.x+.5-camera.x)*TILE,(t.y-camera.y)*TILE,(underground?60:100)+(p.lightLevel||1)*5,.9);
     }
@@ -279,9 +293,9 @@
   }
   function resize(){const r=scene.getBoundingClientRect(),scale=innerWidth<=740?1:1.5;scene.width=Math.max(1,Math.round(r.width/scale));scene.height=Math.max(1,Math.round(r.height/scale));g.imageSmoothingEnabled=false;}
   new ResizeObserver(resize).observe(scene);resize();
-  function placeSpeech(element,position){
+  function placeSpeech(element,position,offset={x:0,y:0}){
     const rect=scene.getBoundingClientRect(),scaleX=rect.width/scene.width,scaleY=rect.height/scene.height;
-    const x=(position.x+.5-camera.x)*TILE*scaleX,y=(position.y-camera.y)*TILE*scaleY-29*scaleY;
+    const x=((position.x+.5-camera.x)*TILE+offset.x)*scaleX,y=((position.y-camera.y)*TILE-29+offset.y)*scaleY;
     const width=element.offsetWidth,height=element.offsetHeight;
     const left=Math.max(10,Math.min(rect.width-width-10,x-width/2));
     const below=y-height-10<40;
@@ -299,6 +313,7 @@
         else if(pending){const object=pending;pending=null;inspect(object);}
       }
       const vw=scene.width/TILE,vh=scene.height/TILE;
+      const playerOffset=travellerOffset();
       camera.x=Math.max(bounds.left,Math.min(bounds.right-vw,player.x+.5-vw/2));camera.y=Math.max(bounds.top,Math.min(bounds.bottom-vh,player.y+.5-vh/2));
       g.fillStyle='#080d09';g.fillRect(0,0,scene.width,scene.height);
       // Tibia floors recede one tile down/right per level. Paint distant
@@ -314,14 +329,14 @@
         if(z===player.z){currentVisible=visible;objects.push({x:player.x,y:player.y,traveller:true});}
         objects.sort((a,b)=>a.y-b.y||a.x-b.x||Number(a.traveller)-Number(b.traveller));
         for(const o of objects){
-          if(o.traveller){const moving=now-lastMove<210,frame=moving&&!reduced?art.animationFrame('traveller',player.facing,now):0;g.drawImage(art.outfit('traveller',player.facing,frame),(player.x-camera.x)*TILE,(player.y-camera.y)*TILE-7);}
+          if(o.traveller){const moving=now-lastMove<210,frame=moving&&!reduced?art.animationFrame('traveller',player.facing,now):0;g.drawImage(art.outfit('traveller',player.facing,frame),(player.x-camera.x)*TILE+playerOffset.x,(player.y-camera.y)*TILE-7+playerOffset.y);}
           else {let elevation=0;for(const item of o.t.items){drawItem(item,o.t,now,elevation);elevation=Math.min(24,elevation+(definitions[item.id]?.props.height||0));}}
         }
         for(const npc of world.creatures){if(npc.z===z&&isArchivist(npc))g.drawImage(art.outfit('archivist','south'),(npc.x+depth-camera.x)*TILE,(npc.y+depth-camera.y)*TILE-6);}
         if(z>player.z){g.fillStyle='rgba(3,8,6,.28)';g.fillRect(0,0,scene.width,scene.height);}
       }
       light(now,currentVisible);drawMini();
-      g.font='bold 8px monospace';g.textAlign='center';g.fillStyle='#cbd28f';g.fillText('Traveller',(player.x+.5-camera.x)*TILE,(player.y-camera.y)*TILE-14);
+      g.font='bold 8px monospace';g.textAlign='center';g.fillStyle='#cbd28f';g.fillText('Traveller',(player.x+.5-camera.x)*TILE+playerOffset.x,(player.y-camera.y)*TILE-14+playerOffset.y);
       for(const npc of world.creatures)if(npc.z===player.z&&isArchivist(npc)){
         g.fillStyle='#cbd28f';g.fillText('The Archivist',(npc.x+.5-camera.x)*TILE,(npc.y-camera.y)*TILE-14);
       }
@@ -329,7 +344,7 @@
       const direction=currentStep?.destination[2]<player.z?'up':currentStep?.destination[2]>player.z?'down':null;
       if(travellerSpeech){
         travellerSpeech.hidden=!direction;
-        if(direction){const text='Hit E to go '+direction;if(travellerSpeech.textContent!==text)travellerSpeech.textContent=text;placeSpeech(travellerSpeech,player);}
+        if(direction){const text='Hit E to go '+direction;if(travellerSpeech.textContent!==text)travellerSpeech.textContent=text;placeSpeech(travellerSpeech,player,playerOffset);}
       }
       if(conversation&&archivistSpeech){
         if(conversation.z!==player.z||Math.max(Math.abs(conversation.x-player.x),Math.abs(conversation.y-player.y))>3)closeConversation();
