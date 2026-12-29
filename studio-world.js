@@ -5,13 +5,13 @@
   const scene=$('scene'),g=scene.getContext('2d',{alpha:false});
   const mini=$('minimap'),mg=mini.getContext('2d');
   const mask=document.createElement('canvas'),shade=mask.getContext('2d');
-  const travellerSpeech=$('traveller-speech'),archivistSpeech=$('archivist-speech');
+  const travellerSpeech=$('traveller-speech'),archivistSpeech=$('archivist-speech'),inscriptionSpeech=$('inscription');
   const TILE=32,keys=new Set(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const secretDegrees=['initiate','adept','devoted'];
   let world,atlas,art,tiles=new Map(),definitions={},bounds,player,camera={x:0,y:0};
   let route=[],pending=null,lastMove=0,haste=false,secret=false,lastRole=state.role,notice='',noticeUntil=0,loading=false;
   let requestGeneration=0;
-  let conversation=null;
+  let conversation=null,inscription=null;
   let archivistLines;
   let staticBooks=null;
   const staticPreview=document.body.dataset.staticLibrary==='true';
@@ -45,7 +45,10 @@
   }
   function say(text,duration=5000){notice=text;noticeUntil=performance.now()+duration;$('scene-note').textContent=text;}
   function closeConversation(){conversation=null;if(archivistSpeech)archivistSpeech.hidden=true;}
+  function closeInscription(){inscription=null;if(inscriptionSpeech)inscriptionSpeech.hidden=true;}
+  if(inscriptionSpeech)$('inscription-close').onclick=()=>{closeInscription();scene.focus({preventScroll:true});};
   function talkToArchivist(npc){
+    closeInscription();
     conversation=npc;
     if(!archivistSpeech)return;
     $('archivist-message').textContent=archivistLines['Welcome'];
@@ -87,7 +90,7 @@
     if(!world||!player)return;
     if(lastRole!==state.role){
       lastRole=state.role;route=[];pending=null;
-      closeConversation();
+      closeConversation();closeInscription();
       if(state.nativeLibrary){
         state.books=[];state.book=null;state.room=null;
         document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());
@@ -140,7 +143,7 @@
       $('archivist-guide').textContent=dialogue['Button: directions'];
       $('archivist-books').textContent=dialogue['Button: books'];
       $('archivist-close').textContent=dialogue['Button: goodbye'];
-      closeConversation();
+      closeConversation();closeInscription();
       if(next.integration==='argent-library-v2'){
         state.nativeLibrary=true;state.nativeGrants=next.accessGrants;state.nativeRooms=next.rooms;
         
@@ -213,7 +216,7 @@
       const title=world.rooms.find(r=>r.rank===room)?.title||rankName(room);
       openCollection(null,null,{rank:room,title: title+(item.shelf?' · Bookshelf':''),bookIds:item.bookIds||[]});return;
     }
-    if(item.text){$('inscription-title').textContent=item.inscriptionTitle||'Inscription';$('inscription-text').textContent=item.text;$('inscription').showModal();return;}
+    if(item.text){closeConversation();inscription=t;$('inscription-title').textContent=item.inscriptionTitle||'Inscription';$('inscription-text').textContent=item.text;inscriptionSpeech.hidden=false;placeSpeech(inscriptionSpeech,t);scene.focus({preventScroll:true});return;}
     if(item.id===2821){const book=state.books.find(b=>b.slug==='legends-of-the-argent-gryphon');if(book){openBook(book);return;}}
     if(secretDegrees.includes(rank))openCollection(null,null,{rank,title:rankName(rank)+' · The Hidden Path'});
     else if(rank)openCollection(null,null,{rank,title:rankName(rank)+' collection'});
@@ -243,6 +246,7 @@
   }
   const directions={w:[0,-1],ArrowUp:[0,-1],s:[0,1],ArrowDown:[0,1],a:[-1,0],ArrowLeft:[-1,0],d:[1,0],ArrowRight:[1,0]};
   document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&inscription){e.preventDefault();closeInscription();scene.focus({preventScroll:true});return;}
     if(document.querySelector('dialog[open]')||e.target.matches('input,textarea,select,button,a')||e.metaKey||e.ctrlKey||e.altKey)return;
     const k=e.key.length===1?e.key.toLowerCase():e.key;
     if(directions[k]){e.preventDefault();keys.add(k);route=[];pending=null;if(!e.repeat)move(...directions[k]);}
@@ -368,6 +372,10 @@
       if(conversation&&archivistSpeech){
         if(conversation.z!==player.z||Math.max(Math.abs(conversation.x-player.x),Math.abs(conversation.y-player.y))>3)closeConversation();
         else placeSpeech(archivistSpeech,conversation);
+      }
+      if(inscription&&inscriptionSpeech){
+        if(inscription.z!==player.z||Math.hypot(inscription.x-player.x,inscription.y-player.y)>1.5||!permitted(inscription))closeInscription();
+        else placeSpeech(inscriptionSpeech,inscription);
       }
       const near=nearby();$('interact').querySelector('span').textContent=direction?'Go '+direction:near?.npc?'Talk to The Archivist':near?.item?.destination?'Use stairs':near?.item?.shelf||near?.item?.readingPoint?'Read books':near?.item?.aid===62000?'Inspect Roderic':near?.item?.text?(near.item.inscriptionTitle==='Blackboard'?'Read blackboard':'Read inscription'):'Inspect nearby';
       $('scene-note').textContent=now<noticeUntil?notice:'WASD or arrow keys to walk · E to read, use stairs, or speak to The Archivist';

@@ -65,7 +65,12 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
    await page.locator('#inscription').waitFor({state:'visible'});
    assert.equal(await page.locator('#inscription-title').innerText(),title);
    assert.equal(await page.locator('#inscription-text').innerText(),text);
-   await page.locator('[data-close="inscription"]').click();
+   const bubble=await page.locator('#inscription').boundingBox(),viewport=await page.locator('.viewport').boundingBox();
+   assert.ok(bubble.x>=viewport.x&&bubble.x+bubble.width<=viewport.x+viewport.width&&bubble.y>=viewport.y&&bubble.y+bubble.height<=viewport.y+viewport.height,'inscription bubble stays in the game window');
+   assert.equal(await page.evaluate(()=>document.querySelector(':modal')!==null),false,'inscriptions never blur or block the page');
+   assert.equal(await page.locator('#inscription').evaluate(e=>getComputedStyle(e,'::after').width),'10px','bubble has an arrow towards the object');
+   await page.screenshot({path:`previews/argent-inscription-${tile.z}.png`,fullPage:true});
+   await page.locator('#inscription-close').click();
   }
   async function read(x,y,z){
    const neighbours=[];for(const dx of [-1,0,1])for(const dy of [-1,0,1])if(tiles.has([x+dx,y+dy,z].join(',')))neighbours.push([x+dx,y+dy,z]);
@@ -109,8 +114,9 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
   await go(32394,32708,6);await blocked(32397,32709,6);
   await page.waitForFunction(()=>document.querySelector('#interact span').textContent==='Talk to The Archivist');
   await page.keyboard.press('e');await page.locator('#archivist-speech').waitFor({state:'visible'});
-  assert.match(await page.locator('#archivist-message').innerText(),/Welcome, Traveller/);
-  await page.locator('#archivist-guide').click();assert.match(await page.locator('#archivist-message').innerText(),/public library is south/i);
+  const dialogue=await(await fetch(new URL('content/archivist.md',url))).text();
+  assert.equal(await page.locator('#archivist-message').innerText(),dialogue.split('## Welcome')[1].split('## ')[0].trim());
+  await page.locator('#archivist-guide').click();assert.equal(await page.locator('#archivist-message').innerText(),dialogue.split('## Public')[1].split('## ')[0].trim());
   assert.doesNotMatch(await page.locator('#archivist-message').innerText(),/hidden|trapdoor/i,'visitor guidance reveals no hidden entrance');
   await page.screenshot({path:'previews/argent-library-archivist.png',fullPage:true});
   await page.locator('#archivist-books').click();await page.locator('#shelf-dialog').waitFor({state:'visible'});
@@ -134,7 +140,7 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
    assert.deepEqual(await page.evaluate(()=>libraryWorld.position),{x:point[0],y:point[1],z:point[2]},'adjacent or diagonal E must not use a ladder');
    assert.equal(await page.locator('#traveller-speech').isVisible(),false);
    if(await page.locator('#shelf-dialog').isVisible())await close();
-   if(await page.locator('#inscription').isVisible())await page.locator('[data-close="inscription"]').click();
+   if(await page.locator('#inscription').isVisible())await page.locator('#inscription-close').click();
   }
   await go(32391,32707,6);await clickCell(32390,32707);
   await page.waitForFunction(()=>libraryWorld.position.x===32390&&libraryWorld.position.y===32707);
