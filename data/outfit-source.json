@@ -1,0 +1,72 @@
+{
+  "source": "User-provided Tibia 15.40 client",
+  "sprSha256": "ff16b74fd6269c3b45a72acb0742588be28be7352ac3b9e6ac0247af5adefcf2",
+  "outfits": {
+    "traveller": {
+      "lookType": 128,
+      "addons": 0,
+      "palette": {
+        "head": 97,
+        "primary": 106,
+        "secondary": 116,
+        "detail": 115
+      },
+      "rgb": [
+        [
+          191,
+          127,
+          0
+        ],
+        [
+          0,
+          63,
+          191
+        ],
+        [
+          127,
+          85,
+          0
+        ],
+        [
+          127,
+          42,
+          0
+        ]
+      ],
+      "facing": "movement"
+    },
+    "archivist": {
+      "lookType": 873,
+      "addons": 2,
+      "palette": {
+        "head": 20,
+        "primary": 132,
+        "secondary": 132,
+        "detail": 38
+      },
+      "rgb": [
+        [
+          191,
+          159,
+          143
+        ],
+        [
+          127,
+          0,
+          0
+        ],
+        [
+          127,
+          0,
+          0
+        ],
+        [
+          182,
+          182,
+          182
+        ]
+      ],
+      "facing": "west"
+    }
+  }
+}

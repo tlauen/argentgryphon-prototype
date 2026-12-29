@@ -329,10 +329,10 @@
         if(z===player.z){currentVisible=visible;objects.push({x:player.x,y:player.y,traveller:true});}
         objects.sort((a,b)=>a.y-b.y||a.x-b.x||Number(a.traveller)-Number(b.traveller));
         for(const o of objects){
-          if(o.traveller){const moving=now-lastMove<210,frame=moving&&!reduced?art.animationFrame('traveller',player.facing,now):0;g.drawImage(art.outfit('traveller',player.facing,frame),(player.x-camera.x)*TILE+playerOffset.x,(player.y-camera.y)*TILE-7+playerOffset.y);}
+          if(o.traveller){const moving=now-lastMove<210,frame=moving&&!reduced?art.animationFrame('traveller',player.facing,now):0;g.drawImage(art.outfit('traveller',player.facing,frame),(player.x-camera.x)*TILE-32+playerOffset.x,(player.y-camera.y)*TILE-39+playerOffset.y);}
           else {let elevation=0;for(const item of o.t.items){drawItem(item,o.t,now,elevation);elevation=Math.min(24,elevation+(definitions[item.id]?.props.height||0));}}
         }
-        for(const npc of world.creatures){if(npc.z===z&&isArchivist(npc))g.drawImage(art.outfit('archivist','south'),(npc.x+depth-camera.x)*TILE,(npc.y+depth-camera.y)*TILE-6);}
+        for(const npc of world.creatures){if(npc.z===z&&isArchivist(npc))g.drawImage(art.outfit('archivist','west'),(npc.x+depth-camera.x)*TILE-32,(npc.y+depth-camera.y)*TILE-38);}
         if(z>player.z){g.fillStyle='rgba(3,8,6,.28)';g.fillRect(0,0,scene.width,scene.height);}
       }
       light(now,currentVisible);drawMini();
@@ -357,6 +357,6 @@
   }
   window.libraryWorld=Object.freeze({get position(){return player?{x:player.x,y:player.y,z:player.z}:null;},get camera(){return {...camera};},get floor(){return player?.z;},get secretRevealed(){return secretVisible();},
     inspectCell(x,y,z=player?.z){const t=at(x,y,z);return t?{...t,walkable:Boolean(walkable(x,y,z)),rank:rankOf(t)}:null;}});
-  try{art=await window.tibiaArtReady;const portrait=$('portrait').getContext('2d');portrait.imageSmoothingEnabled=false;portrait.drawImage(art.outfit('traveller','south'),8,15);await load();requestAnimationFrame(draw);}
+  try{art=await window.tibiaArtReady;const portrait=$('portrait').getContext('2d');portrait.imageSmoothingEnabled=false;portrait.drawImage(art.outfit('traveller','south'),-24,-17);await load();requestAnimationFrame(draw);}
   catch(error){$('start-status').textContent=error.message;$('dark-message').hidden=false;}
 })();

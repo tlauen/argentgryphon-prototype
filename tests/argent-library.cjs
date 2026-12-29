@@ -78,7 +78,7 @@ const staticPreview=process.env.ARGENT_STATIC_PREVIEW==='1';
      const result=text.call(this,label,x,y,...rest);
      if(label==='Traveller'){
       const p=libraryWorld.position,c=libraryWorld.camera;
-      finish({image:images.some(([a,b])=>Math.abs(a-((p.x-c.x)*32-9))<.001&&Math.abs(b-((p.y-c.y)*32-13))<.001),name:Math.abs(x-((p.x+.5-c.x)*32-9))<.001&&Math.abs(y-((p.y-c.y)*32-20))<.001,position:p});
+      finish({image:images.some(([a,b])=>Math.abs(a-((p.x-c.x)*32-41))<.001&&Math.abs(b-((p.y-c.y)*32-45))<.001),name:Math.abs(x-((p.x+.5-c.x)*32-9))<.001&&Math.abs(y-((p.y-c.y)*32-20))<.001,position:p});
      }return result;
     };
     const timer=setTimeout(()=>finish(null),1000);

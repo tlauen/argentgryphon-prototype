@@ -2,7 +2,7 @@
 /* Load only the selected, unchanged PNGs supplied by the user. Native multi-tile
    objects are assembled bottom-right first, in their original 32 px coordinates. */
 window.tibiaArtReady = (async () => {
-  const revision = '29';
+  const revision = 'outfits-20261229';
   // A local preview can reset a connection during its initial burst of images.
   // Retry network failures without changing or replacing the supplied artwork.
   async function loadImage(image,source){

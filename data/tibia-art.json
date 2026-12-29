@@ -1087,66 +1087,192 @@
       "sha256": "d3c58491ea551abe3ebffb2d65ed5c5fc9b5ecb5f5f57299bb144b91259e8aca"
     },
     "traveller-north-1": {
-      "file": "assets/character-animation/nord1.png",
-      "source": "User-supplied karakter animasjon/nord1.png",
-      "sha256": "ea76b8a83fc4496663d045de5823500909ea84a31738a667612f645e3fea883c"
+      "file": "assets/outfits/traveller-north-1.png"
     },
     "traveller-north-2": {
-      "file": "assets/character-animation/nord2.png",
-      "source": "User-supplied karakter animasjon/nord2.png",
-      "sha256": "7c3129864b67fc07920d3108af81d0f7b58a89d7f9c63b92c391244b622ed050"
+      "file": "assets/outfits/traveller-north-2.png"
     },
     "traveller-south-1": {
-      "file": "assets/character-animation/sor1.png",
-      "source": "User-supplied karakter animasjon/sor1.png",
-      "sha256": "b7910803155b72dedbddc2e8ce8f2a10cc7d5ad136aa84dece53592eb1f37251"
+      "file": "assets/outfits/traveller-south-1.png"
     },
     "traveller-south-2": {
-      "file": "assets/character-animation/sor2.png",
-      "source": "User-supplied karakter animasjon/sor2.png",
-      "sha256": "e54ce03cc620e27e6d37b0a029cb1639eaa336dba1c733598ee8554c708ec05e"
+      "file": "assets/outfits/traveller-south-2.png"
     },
     "traveller-east-1": {
-      "file": "assets/character-animation/aust1.png",
-      "source": "User-supplied karakter animasjon/aust1.png",
-      "sha256": "b81072bc40f68ea625f77cfa6b122f589e55b7129be2212c7fb9d42ac7e80312"
+      "file": "assets/outfits/traveller-east-1.png"
     },
     "traveller-east-2": {
-      "file": "assets/character-animation/aust2.png",
-      "source": "User-supplied karakter animasjon/aust2.png",
-      "sha256": "f9b084bfca7f624d4b1421f8ac00467ba1269edecf33e7972c3236d8f6c0fed0"
+      "file": "assets/outfits/traveller-east-2.png"
     },
     "traveller-west-1": {
-      "file": "assets/character-animation/vest1.png",
-      "source": "User-supplied karakter animasjon/vest1.png",
-      "sha256": "96ae4ad2368174436151c49bb80d65863f68fd790e26cb771ad3b339a2fee7ad"
+      "file": "assets/outfits/traveller-west-1.png"
     },
     "traveller-west-2": {
-      "file": "assets/character-animation/vest2.png",
-      "source": "User-supplied karakter animasjon/vest2.png",
-      "sha256": "f7b96ed704ecd61d275c1705dae2463369afc9f92e415680f17b20280b79949e"
+      "file": "assets/outfits/traveller-west-2.png"
+    },
+    "traveller-north-0": {
+      "file": "assets/outfits/traveller-north-0.png"
+    },
+    "traveller-north-3": {
+      "file": "assets/outfits/traveller-north-3.png"
+    },
+    "traveller-north-4": {
+      "file": "assets/outfits/traveller-north-4.png"
+    },
+    "traveller-north-5": {
+      "file": "assets/outfits/traveller-north-5.png"
+    },
+    "traveller-north-6": {
+      "file": "assets/outfits/traveller-north-6.png"
+    },
+    "traveller-north-7": {
+      "file": "assets/outfits/traveller-north-7.png"
+    },
+    "traveller-north-8": {
+      "file": "assets/outfits/traveller-north-8.png"
+    },
+    "traveller-east-0": {
+      "file": "assets/outfits/traveller-east-0.png"
+    },
+    "traveller-east-3": {
+      "file": "assets/outfits/traveller-east-3.png"
+    },
+    "traveller-east-4": {
+      "file": "assets/outfits/traveller-east-4.png"
+    },
+    "traveller-east-5": {
+      "file": "assets/outfits/traveller-east-5.png"
+    },
+    "traveller-east-6": {
+      "file": "assets/outfits/traveller-east-6.png"
+    },
+    "traveller-east-7": {
+      "file": "assets/outfits/traveller-east-7.png"
+    },
+    "traveller-east-8": {
+      "file": "assets/outfits/traveller-east-8.png"
+    },
+    "traveller-south-0": {
+      "file": "assets/outfits/traveller-south-0.png"
+    },
+    "traveller-south-3": {
+      "file": "assets/outfits/traveller-south-3.png"
+    },
+    "traveller-south-4": {
+      "file": "assets/outfits/traveller-south-4.png"
+    },
+    "traveller-south-5": {
+      "file": "assets/outfits/traveller-south-5.png"
+    },
+    "traveller-south-6": {
+      "file": "assets/outfits/traveller-south-6.png"
+    },
+    "traveller-south-7": {
+      "file": "assets/outfits/traveller-south-7.png"
+    },
+    "traveller-south-8": {
+      "file": "assets/outfits/traveller-south-8.png"
+    },
+    "traveller-west-0": {
+      "file": "assets/outfits/traveller-west-0.png"
+    },
+    "traveller-west-3": {
+      "file": "assets/outfits/traveller-west-3.png"
+    },
+    "traveller-west-4": {
+      "file": "assets/outfits/traveller-west-4.png"
+    },
+    "traveller-west-5": {
+      "file": "assets/outfits/traveller-west-5.png"
+    },
+    "traveller-west-6": {
+      "file": "assets/outfits/traveller-west-6.png"
+    },
+    "traveller-west-7": {
+      "file": "assets/outfits/traveller-west-7.png"
+    },
+    "traveller-west-8": {
+      "file": "assets/outfits/traveller-west-8.png"
+    },
+    "archivist-north-0": {
+      "file": "assets/outfits/archivist-north-0.png"
+    },
+    "archivist-east-0": {
+      "file": "assets/outfits/archivist-east-0.png"
+    },
+    "archivist-south-0": {
+      "file": "assets/outfits/archivist-south-0.png"
+    },
+    "archivist-west-0": {
+      "file": "assets/outfits/archivist-west-0.png"
     }
   },
   "animations": {
     "traveller": {
-      "source": "User-provided character animation PNG frames; GIF timing is 210 ms per frame.",
-      "frameDurationMs": 210,
+      "source": "Modern Tibia 128; native palette [97, 106, 116, 115]; addons 0",
+      "frameDurationMs": 150,
       "frames": {
         "north": [
+          "traveller-north-0",
           "traveller-north-1",
-          "traveller-north-2"
-        ],
-        "south": [
-          "traveller-south-1",
-          "traveller-south-2"
+          "traveller-north-2",
+          "traveller-north-3",
+          "traveller-north-4",
+          "traveller-north-5",
+          "traveller-north-6",
+          "traveller-north-7",
+          "traveller-north-8"
         ],
         "east": [
+          "traveller-east-0",
           "traveller-east-1",
-          "traveller-east-2"
+          "traveller-east-2",
+          "traveller-east-3",
+          "traveller-east-4",
+          "traveller-east-5",
+          "traveller-east-6",
+          "traveller-east-7",
+          "traveller-east-8"
+        ],
+        "south": [
+          "traveller-south-0",
+          "traveller-south-1",
+          "traveller-south-2",
+          "traveller-south-3",
+          "traveller-south-4",
+          "traveller-south-5",
+          "traveller-south-6",
+          "traveller-south-7",
+          "traveller-south-8"
         ],
         "west": [
+          "traveller-west-0",
           "traveller-west-1",
-          "traveller-west-2"
+          "traveller-west-2",
+          "traveller-west-3",
+          "traveller-west-4",
+          "traveller-west-5",
+          "traveller-west-6",
+          "traveller-west-7",
+          "traveller-west-8"
+        ]
+      }
+    },
+    "archivist": {
+      "source": "Modern Tibia 873; native palette [20, 132, 132, 38]; addons 2",
+      "frameDurationMs": 150,
+      "frames": {
+        "north": [
+          "archivist-north-0"
+        ],
+        "east": [
+          "archivist-east-0"
+        ],
+        "south": [
+          "archivist-south-0"
+        ],
+        "west": [
+          "archivist-west-0"
         ]
       }
     }
